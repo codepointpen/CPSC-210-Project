@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Random;
+
 public class Player {
 
     public static final int INITIAL_ENERGY = 100;
@@ -31,6 +33,9 @@ public class Player {
     private int kindness, intimidation;
     private double health, charisma, hygiene, intelligence, winRate; 
     private double healthMod, charismaMod, intelligenceMod, winRateMod; 
+
+    private Random rankChange;
+    private Random winOrLose;
 
     // EFFECTS: contructs a player with given name, initial grades, rank, 
     //          rankName, winRate, skill stats, and skill stat modifiers
@@ -75,6 +80,16 @@ public class Player {
     //          will no longer increase if winRate = 1
     public void game(){
         energy -= 20;
+        rankChange = new Random();
+        winOrLose = new Random();
+
+        if(winOrLose.nextDouble() > winRate){
+            rank += rankChange.nextInt(30);
+        }
+        else {
+            rank -= rankChange.nextInt(30);
+        }
+
         if(winRate < 1 && ((winRate * winRateMod) <= 1)){
             winRate = winRate * winRateMod;
         }
