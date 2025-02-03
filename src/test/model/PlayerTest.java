@@ -213,11 +213,21 @@ public class PlayerTest {
         assertEquals(100, player.getIntelligence());
     }
 
-    // NOTE: IMPLEMENT TESTING LATER AFTER RANK MECHANIC IS ADDED
-    // @Test
-    // void testGame() {
-    //     
-    // }
+    @Test
+    void testGame() {
+        player.setWinRate(0.5);
+        player.setRank(300);
+        player.game();
+        assertEquals(0.5 * player.getWinRateMod(), player.getWinRate());
+        assertEquals(Player.INITIAL_ENERGY - 20, player.getEnergy());
+        assertTrue(player.getRank() >= 270 && player.getRank() <= 330); // Ensures rank changes within expected range
+
+        player.setWinRate(1);
+        player.setRank(500);
+        player.game();
+        assertEquals(1, player.getWinRate());
+        assertTrue(player.getRank() >= 470 && player.getRank() <= 530);
+    }
 
     @Test
     void testSocialize() {
