@@ -1,4 +1,14 @@
-# My Personal Project
+# Ranked or Rated
+
+## Premise
+
+A role-playing game (RPG) where the user plays as a student who has to manage their time and energy. Throughout the game, the user can choose to invest their time in different areas (such as charisma) to reach different outcomes. The game is to entertain the user and simulate the authentic struggles of a computer science student. 
+
+[You are a struggling college student who attends on a grades-dependent scholarship. As a result, you are often the top of your class and usually work very hard to maintain the grades you have in order to maintain your place in the classroom. However, recently you have gotten into a hit 5-person shooter game, causing your time on it to increase and your grades to decrease. Your teacher calls you in one day from class to tell you that, if you want to stay at your college, you need to improve your grades and get at least top 5 in the class by the end of the semester to keep the scholarship. 
+
+Unfortunately, a new season of the game just started and you promised your only friend that you would rank up to Diamond or else they would stop being your friend forever. If you want to stay in your school, but you also want to keep the only friend you have, you have to find a way to manage your time in both studying and playing competitive ranked.]
+
+As this project gives me a lot of creative freedom, I'm excited to mix comedic storytelling with coding to produce a complete project by the end of this. I've made video games in the past, but never directly inside Java before. I hope to learn a lot from this project! 
 
 ## A subtitle
 
