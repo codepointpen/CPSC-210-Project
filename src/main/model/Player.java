@@ -27,7 +27,7 @@ public class Player {
     private int grades, rank;
     private String rankName; 
     private int kindness, intimidation;
-    private int health, charisma, hygiene, intelligence, winRate; 
+    private double health, charisma, hygiene, intelligence, winRate; 
     private double healthMod, charismaMod, intelligenceMod, winRateMod; 
 
     // EFFECTS: contructs a player with initial grades, rank, 
@@ -102,120 +102,136 @@ public class Player {
         return -1;
     }
 
-    public int getHealth(){
+    public double getHealth(){
         return -1;
     }
 
-    public int getCharisma(){
+    public double getCharisma(){
         return -1;
     }
 
-    public int getHygiene(){
+    public double getHygiene(){
         return -1;
     }
 
-    public int getIntelligence(){
+    public double getIntelligence(){
         return -1;
     }
 
-    public int getWinRate(){
+    public double getWinRate(){
+        return -1;
+    }
+
+    public double getHealthMod(){
+        return -1;
+    }
+
+    public double getCharismaMod(){
+        return -1;
+    }
+
+    public double getIntelligenceMod(){
+        return -1;
+    }
+
+    public double getWinRateMod(){
         return -1;
     }
 
     // REQUIRES: energy >= 0
     // MODIFIES: this
-    // EFFECTs: this.energy set to energy
+    // EFFECTs: this.energy set to energy and caps at 100
     public void setEnergy(int energy){
 
     }
 
     // REQUIRES: grade >= 0
     // MODIFIES: this
-    // EFFECTs: this.grade set to grade
+    // EFFECTs: this.grade set to grade and caps at 100
     public void setGrade(int grade){
 
     }
 
     // REQUIRES: rank >= 0
     // MODIFIES: this
-    // EFFECTs: this.rank set to rank
+    // EFFECTs: this.rank set to rank and caps at 1000
     public void setRank(int rank){
 
     }
 
     // REQUIRES: kindness >= 0
     // MODIFIES: this
-    // EFFECTs: this.kindness set to kindness
+    // EFFECTs: this.kindness set to kindness and caps at 100
     public void setKindness(int kindness){
 
     }
     // REQUIRES: intimidation >= 0
     // MODIFIES: this
-    // EFFECTs: this.intimidation set to intimidation
+    // EFFECTs: this.intimidation set to intimidation and caps at 100
     public void setIntimidation(int intimidation){
 
     }
 
     // REQUIRES: health >= 0
     // MODIFIES: this
-    // EFFECTs: this.health set to health
-    public void setHealth(int health){
+    // EFFECTs: this.health set to health and caps at 100
+    public void setHealth(double health){
 
     }
 
     // REQUIRES: charisma >= 0
     // MODIFIES: this
-    // EFFECTs: this.charisma set to charisma
-    public void setCharisma(int charisma){
+    // EFFECTs: this.charisma set to charisma and caps at 100
+    public void setCharisma(double charisma){
 
     }
 
     // REQUIRES: hygiene >= 0
     // MODIFIES: this
-    // EFFECTs: this.hygiene set to hygiene
-    public void setHygiene(int hygiene){
+    // EFFECTs: this.hygiene set to hygiene and caps at 100
+    public void setHygiene(double hygiene){
 
     }
 
     // REQUIRES: intelligence >= 0
     // MODIFIES: this
-    // EFFECTs: this.intelligence set to intelligence
-    public void setIntelligence(int intelligence){
+    // EFFECTs: this.intelligence set to intelligence and caps at 100
+    public void setIntelligence(double intelligence){
 
     }
 
     // REQUIRES: winRate >= 0
     // MODIFIES: this
-    // EFFECTs: this.winRate set to winRate
-    public void setWinRate(int winRate){
+    // EFFECTs: this.winRate set to winRate and caps at 100
+    public void setWinRate(double winRate){
 
     }
 
-    // REQUIRES: healthMod >= 0
+    // REQUIRES: healthMod >= 1
     // MODIFIES: this
     // EFFECTs: this.healthMod set to healthMod
-    public void setHealthMod(int healthMod){
+    public void setHealthMod(double healthMod){
 
     }
 
-    // REQUIRES: charismaMod >= 0
+    // REQUIRES: charismaMod >= 1
     // MODIFIES: this
     // EFFECTs: this.charismaMod set to charismaMod
-    public void setCharismaMod(int charismaMod){
+    public void setCharismaMod(double charismaMod){
 
     }
 
-    // REQUIRES: intelligenceMod >= 0
+    // REQUIRES: intelligenceMod >= 1
     // MODIFIES: this
     // EFFECTs: this.intelligenceMod set to intelligenceMod
-    public void setIntelligenceMod(int intelligenceMod){
+    public void setIntelligenceMod(double intelligenceMod){
 
     }
 
-    // REQUIRES: winRateMod >= 0
+    // REQUIRES: winRateMod >= 1
     // MODIFIES: this
     // EFFECTs: this.winRateMod set to winRateMod
-    public void setWinRateMod(int winRateMod){
+    public void setWinRateMod(double winRateMod){
 
     }
 
