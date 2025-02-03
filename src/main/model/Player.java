@@ -159,6 +159,8 @@ public class Player {
         return rank;
     }
 
+    // MODIFIES: this
+    // EFFECTS: changes rankName based on rank and returns rankName
     public String getRankName(int rank){
         if (rank >= 800) {
             rankName = "Radiant";
