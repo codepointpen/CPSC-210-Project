@@ -9,74 +9,111 @@ public class NPC {
 
     // EFFECTS: constructs NPC with name, trait, and INITIAL_FRIENDSHIP
     public NPC(String name, String trait){
-
+        this.name = name;
+        this.trait = trait;
+        this.friendship = INITIAL_FRIENDSHIP;
     }
 
     public String getName(){
-        return null;
+        return name;
     }
 
     public String getTrait(){
-        return null;
+        return trait;
     }
 
     public int getFriendship(){
-        return -1;
+        return friendship;
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 30
     //          friendship must stay between -50 and 100
     public void greatChoice(){
-        
+        if((friendship + 30) <= 100){
+            friendship += 30;
+        }
+        else{
+            friendship = 100;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 20
     //          friendship must stay between -50 and 100
     public void goodChoice(){
-
+        if((friendship + 20) <= 100){
+            friendship += 20;
+        }
+        else{
+            friendship = 100;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 10
     //          friendship must stay between -50 and 100
     public void fairChoice(){
-
+        if((friendship + 10) <= 100){
+            friendship += 10;
+        }
+        else{
+            friendship = 100;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 10
     //          friendship must stay between -50 and 100
     public void questionableChoice(){
-        
+        if((friendship - 10) >= -50){
+            friendship -= 10;
+        }
+        else{
+            friendship = -50;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 20
     //          friendship must stay between -50 and 100
     public void poorChoice(){
-        
+        if((friendship - 20) >= -50){
+            friendship -= 20;
+        }
+        else{
+            friendship = -50;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 30
     //          friendship must stay between -50 and 100
     public void badChoice(){
-        
+        if((friendship - 30) >= -50){
+            friendship -= 30;
+        }
+        else{
+            friendship = -50;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 70
     //          friendship must stay between -50 and 100
     public void horribleChoice(){
-        
+        if((friendship - 70) >= -50){
+            friendship -= 70;
+        }
+        else{
+            friendship = -50;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship reset to INITIAL_FRIENDSHIP
     public void resetFriendship(){
-
+        friendship = INITIAL_FRIENDSHIP;
     }
 
     // REQUIRES: friendship >= -50 and friendship <= 100
@@ -84,7 +121,7 @@ public class NPC {
     // EFFECTS: this.friendship set to friendship
     //          friendship must stay between -50 and 100
     public void setFriendship(int friendship){
-
+        this.friendship = friendship;
     }
 
 
