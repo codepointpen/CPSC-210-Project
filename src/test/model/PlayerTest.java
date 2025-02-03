@@ -12,11 +12,12 @@ public class PlayerTest {
 
     @BeforeEach
     void setUp() {
-        player = new Player();
+        player = new Player("John");
     }
 
     @Test
     void testConstructor() {
+        assertEquals("John", player.getName());
         assertEquals(Player.INITIAL_ENERGY, player.getEnergy());
         assertEquals(Player.INITIAL_GRADE, player.getGrade());
         assertEquals(Player.INITIAL_RANK, player.getRank());
@@ -26,6 +27,7 @@ public class PlayerTest {
         assertEquals(Player.INITIAL_CHARISMA, player.getCharisma());
         assertEquals(Player.INITIAL_HYGIENE, player.getHygiene());
         assertEquals(Player.INITIAL_INTELLIGENCE, player.getIntelligence());
+        assertEquals(Player.INITIAL_WIN_RATE, player.getWinRate());
         assertEquals(Player.INITIAL_HEALTH_MODIFIER, player.getHealthMod());
         assertEquals(Player.INITIAL_CHARISMA_MODIFIER, player.getCharismaMod());
         assertEquals(Player.INITIAL_INTELLIGENCE_MODIFIER, player.getIntelligenceMod());
@@ -77,12 +79,33 @@ public class PlayerTest {
         player.setHygiene(100);
         assertEquals(100, player.getHygiene());
 
+        player.setIntimidation(0);
+        assertEquals(0, player.getIntimidation());
+        player.setIntimidation(50);
+        assertEquals(50, player.getIntimidation());
+        player.setIntimidation(100);
+        assertEquals(100, player.getIntimidation());
+
+        player.setKindness(0);
+        assertEquals(0, player.getKindness());
+        player.setKindness(50);
+        assertEquals(50, player.getKindness());
+        player.setKindness(100);
+        assertEquals(100, player.getKindness());
+
         player.setIntelligence(0);
         assertEquals(0, player.getIntelligence());
         player.setIntelligence(50);
         assertEquals(50, player.getIntelligence());
         player.setIntelligence(100);
         assertEquals(100, player.getIntelligence());
+
+        player.setWinRate(0);
+        assertEquals(0, player.getWinRate());
+        player.setWinRate(0.5);
+        assertEquals(0.5, player.getWinRate());
+        player.setWinRate(1);
+        assertEquals(1, player.getWinRate());
 
         player.setHealthMod(1);
         assertEquals(1, player.getHealthMod());
@@ -111,6 +134,71 @@ public class PlayerTest {
         assertEquals(1.5, player.getWinRateMod());
         player.setWinRateMod(2);
         assertEquals(2, player.getWinRateMod());
+
+
+    }
+
+    @Test
+    void testGetRankName() {
+        player.setRank(0);
+        assertEquals("Iron", player.getRankName(player.getRank()));
+        player.setRank(50);
+        assertEquals("Iron", player.getRankName(player.getRank()));
+        player.setRank(99);
+        assertEquals("Iron", player.getRankName(player.getRank()));
+
+        player.setRank(100);
+        assertEquals("Bronze", player.getRankName(player.getRank()));
+        player.setRank(150);
+        assertEquals("Bronze", player.getRankName(player.getRank()));
+        player.setRank(199);
+        assertEquals("Bronze", player.getRankName(player.getRank()));
+
+        player.setRank(200);
+        assertEquals("Silver", player.getRankName(player.getRank()));
+        player.setRank(250);
+        assertEquals("Silver", player.getRankName(player.getRank()));
+        player.setRank(299);
+        assertEquals("Silver", player.getRankName(player.getRank()));
+
+        player.setRank(300);
+        assertEquals("Gold", player.getRankName(player.getRank()));
+        player.setRank(350);
+        assertEquals("Gold", player.getRankName(player.getRank()));
+        player.setRank(399);
+        assertEquals("Gold", player.getRankName(player.getRank()));
+
+        player.setRank(400);
+        assertEquals("Platinum", player.getRankName(player.getRank()));
+        player.setRank(450);
+        assertEquals("Platinum", player.getRankName(player.getRank()));
+        player.setRank(499);
+        assertEquals("Platinum", player.getRankName(player.getRank()));
+
+        player.setRank(500);
+        assertEquals("Diamond", player.getRankName(player.getRank()));
+        player.setRank(550);
+        assertEquals("Diamond", player.getRankName(player.getRank()));
+        player.setRank(599);
+        assertEquals("Diamond", player.getRankName(player.getRank()));
+
+        player.setRank(600);
+        assertEquals("Ascendant", player.getRankName(player.getRank()));
+        player.setRank(650);
+        assertEquals("Ascendant", player.getRankName(player.getRank()));
+        player.setRank(699);
+        assertEquals("Ascendant", player.getRankName(player.getRank()));
+
+        player.setRank(700);
+        assertEquals("Immortal", player.getRankName(player.getRank()));
+        player.setRank(750);
+        assertEquals("Immortal", player.getRankName(player.getRank()));
+        player.setRank(799);
+        assertEquals("Immortal", player.getRankName(player.getRank()));
+
+        player.setRank(800);
+        assertEquals("Radiant", player.getRankName(player.getRank()));
+
     }
 
     @Test
@@ -120,23 +208,25 @@ public class PlayerTest {
         player.setIntelligence(100);
         player.study();
         assertEquals(100, player.getIntelligence());
+        player.setIntelligence(97);
+        player.study();
+        assertEquals(100, player.getIntelligence());
     }
 
-    @Test
-    void testGame() {
-        int initialRank = player.getRank();
-        player.game();
-        assertTrue(player.getRank() >= initialRank);
-        player.setWinRate(1);
-        player.game();
-        assertEquals(initialRank, player.getRank());
-    }
+    // NOTE: IMPLEMENT TESTING LATER AFTER RANK MECHANIC IS ADDED
+    // @Test
+    // void testGame() {
+    //     
+    // }
 
     @Test
     void testSocialize() {
         player.socialize();
         assertEquals((Player.INITIAL_CHARISMA * Player.INITIAL_CHARISMA_MODIFIER)/1, player.getCharisma());
         player.setCharisma(100);
+        player.socialize();
+        assertEquals(100, player.getCharisma());
+        player.setCharisma(97);
         player.socialize();
         assertEquals(100, player.getCharisma());
     }
@@ -148,6 +238,12 @@ public class PlayerTest {
         player.setHygiene(90);
         player.shower();
         assertEquals(100, player.getHygiene());
+        player.setHygiene(85);
+        player.shower();
+        assertEquals(100, player.getHygiene());
+        player.setHygiene(100);
+        player.shower();
+        assertEquals(100, player.getHygiene());
     }
 
     @Test
@@ -155,6 +251,9 @@ public class PlayerTest {
         player.excercise();
         assertEquals((Player.INITIAL_HEALTH * Player.INITIAL_HEALTH_MODIFIER)/1, player.getHealth());
         player.setHealth(100);
+        player.excercise();
+        assertEquals(100, player.getHealth());
+        player.setHealth(97);
         player.excercise();
         assertEquals(100, player.getHealth());
     }
