@@ -6,33 +6,34 @@ public class Note {
 
     // EFFECTS: constructs a note with given title and content 
     public Note(String title, String content){
-        
+        this.title = title;
+        this.content = content;
     }
 
     public String getTitle(){
-        return null;
+        return title;
     }
 
     public String getContent(){
-        return null;
+        return content;
     }
 
     // MODIFIES: this 
     // EFFECTS: adds newContent to content by adding a bullet point to the note
     public void addContent(String newContent){
-
+        content = content + " " + newContent;
     }
 
     // MODIFIES: this
     // EFFECTS: title is replaced with newTitle
     public void replaceTitle(String newTitle){
-        
+        title = newTitle;
     }
 
     // MODIFIES: this
     // EFFECTS: content is replaced with newContent
     public void replaceContent(String newContent){
-        
+        content = newContent;
     }
     
 }
