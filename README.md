@@ -10,11 +10,11 @@ Unfortunately, a new season of the game just started and you promised your only 
 
 As this project gives me a lot of creative freedom, I'm excited to mix comedic storytelling with coding to produce a complete project by the end of this. I've made video games in the past, but never directly inside Java before. I hope to learn a lot from this project! 
 
-## A subtitle
+## User Stories
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
-
-An example of text with **bold** and *italic* fonts.  
+This application will have the following user stories: 
+- As a user, I want to be able to create a sticky note collection and specify its name. 
+- As a user, I want to be able to create a sticky note and specify its topic and content.  
+- As a user, I want to be able to select a sticky note collection and view a list of the sticky notes, organized by topic.
+- As a user, I want to be able to select a sticky note and edit the topic or content after the note has been created.
+- As a user, I want to be able to select a sticky note and view its contents. 
