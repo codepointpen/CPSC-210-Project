@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 
-class NPCManagerTest {
+class CharacterManagerTest {
     private CharacterManager npcManager;
     private Player testPlayer;
     private Character studyNPC;
@@ -40,18 +40,18 @@ class NPCManagerTest {
 
     @Test
     void testCheckNewNPC() {
-        assertTrue(npcManager.checkNewNPC(50, testPlayer, studyNPC)); 
-        assertFalse(npcManager.checkNewNPC(30, testPlayer, sportyNPC)); 
-        assertFalse(npcManager.checkNewNPC(30, testPlayer, meanNPC)); 
+        assertTrue(npcManager.checkNewCharacter(50, testPlayer, studyNPC)); 
+        assertFalse(npcManager.checkNewCharacter(30, testPlayer, sportyNPC)); 
+        assertFalse(npcManager.checkNewCharacter(30, testPlayer, meanNPC)); 
     }
 
     @Test
     void testGetNewNPCS() {
-        npcManager.checkNewNPC(50, testPlayer, studyNPC); 
-        npcManager.checkNewNPC(30, testPlayer, sportyNPC);
-        npcManager.checkNewNPC(70, testPlayer, meanNPC);
+        npcManager.checkNewCharacter(50, testPlayer, studyNPC); 
+        npcManager.checkNewCharacter(30, testPlayer, sportyNPC);
+        npcManager.checkNewCharacter(70, testPlayer, meanNPC);
 
-        ArrayList<Character> newNPCS = npcManager.getNewNPCS(testPlayer, allNPCS);
+        ArrayList<Character> newNPCS = npcManager.getNewCharacters(testPlayer, allNPCS);
 
         assertEquals(2, newNPCS.size()); 
     }
