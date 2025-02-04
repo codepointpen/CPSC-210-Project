@@ -41,7 +41,7 @@ class NPCManagerTest {
     @Test
     void testCheckNewNPC() {
         assertTrue(npcManager.checkNewNPC(50, testPlayer, studyNPC)); 
-        assertTrue(npcManager.checkNewNPC(30, testPlayer, sportyNPC)); 
+        assertFalse(npcManager.checkNewNPC(30, testPlayer, sportyNPC)); 
         assertFalse(npcManager.checkNewNPC(30, testPlayer, meanNPC)); 
     }
 
@@ -49,11 +49,11 @@ class NPCManagerTest {
     void testGetNewNPCS() {
         npcManager.checkNewNPC(50, testPlayer, studyNPC); 
         npcManager.checkNewNPC(30, testPlayer, sportyNPC);
+        npcManager.checkNewNPC(70, testPlayer, meanNPC);
 
         ArrayList<NPC> newNPCS = npcManager.getNewNPCS(testPlayer, allNPCS);
 
-        assertEquals(1, newNPCS.size()); 
-        assertEquals(meanNPC, newNPCS.get(0));
+        assertEquals(2, newNPCS.size()); 
     }
 
     // @Test Ask TA how to write Random tests

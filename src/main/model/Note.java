@@ -35,10 +35,5 @@ public class Note {
     public void replaceContent(String newContent){
         content = newContent;
     }
-
-    public void addNote(String string, String string2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addNote'");
-    }
     
 }

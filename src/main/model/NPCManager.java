@@ -49,12 +49,18 @@ public class NPCManager {
     // MODIFIES: this
     // EFFECTS: returns true if NPC is unlocked for the player
     public boolean checkNewNPC(int threshold, Player player, NPC npc){
+        if(getPlayerStat(player, npc.getTrait()) >= threshold){
+            metNPCS.add(npc);
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: triggers NPC event based on randomly chosen NPC 
     public void triggerNPCEvent(){
-        
+        Random random = new Random();
+        NPC chosenNPC = metNPCS.get(random.nextInt(metNPCS.size()));
+
     }
 
 }
