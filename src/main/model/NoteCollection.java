@@ -29,6 +29,7 @@ public class NoteCollection {
     }
 
     // REQUIRES: given index must be within the index of noteCollection
+    //           noteCollection must not be an empty list
     // MODIFIES: this
     // EFFECTS: removes a note from noteCollection at given index
     public void removeNote(int index){
@@ -40,7 +41,8 @@ public class NoteCollection {
     public void replaceTitle(String newTitle){
         title = newTitle;
     }
-
+    
+    // REQUIRES: index1 and index2 must be within the index of noteFolder
     // MODIFIES: this
     // EFFECTS: puts the note at index1 into index2, and vice versa
     public void swapNoteOrder(int index1, int index2){
