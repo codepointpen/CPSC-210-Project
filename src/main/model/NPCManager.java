@@ -10,7 +10,7 @@ public class NPCManager {
 
     // EFFECTS: constructs two new ArrayList<NPC> newNPCS and metNPCS
     public NPCManager(){
-
+        
     }
 
     // MODIFIES: this
