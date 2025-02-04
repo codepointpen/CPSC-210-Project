@@ -8,12 +8,12 @@ import org.junit.jupiter.api.Test;
 
 public class NPCTest {
 
-    private NPC npc1;
-    private NPC npc2;
+    private Character npc1;
+    private Character npc2;
 
     @BeforeEach
     void setUp() {
-        npc1 = new NPC("Medea Musk", "mean");
+        npc1 = new Character("Medea Musk", "mean");
         //npc2 = new NPC("Carter Smurf", "roommate");
 
     }
@@ -22,7 +22,7 @@ public class NPCTest {
     void testConstructor() {
         assertEquals("Medea Musk", npc1.getName());
         assertEquals("mean", npc1.getTrait());
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
     }
 
     @Test
@@ -39,9 +39,9 @@ public class NPCTest {
         // public int getFriendship()
 
         npc1.greatChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP + 30, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP + 30, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(60);
         npc1.greatChoice();
         assertEquals(90, npc1.getFriendship());
@@ -55,12 +55,12 @@ public class NPCTest {
         npc1.greatChoice();
         assertEquals(100, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.goodChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP + 20, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP + 20, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(70);
         npc1.goodChoice();
         assertEquals(90, npc1.getFriendship());
@@ -74,12 +74,12 @@ public class NPCTest {
         npc1.goodChoice();
         assertEquals(100, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.fairChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP + 10, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP + 10, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(80);
         npc1.fairChoice();
         assertEquals(90, npc1.getFriendship());
@@ -93,12 +93,12 @@ public class NPCTest {
         npc1.fairChoice();
         assertEquals(100, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.questionableChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP - 10, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP - 10, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(-30);
         npc1.questionableChoice();
         assertEquals(-40, npc1.getFriendship());
@@ -112,12 +112,12 @@ public class NPCTest {
         npc1.questionableChoice();
         assertEquals(-50, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.poorChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP - 20, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP - 20, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(-20);
         npc1.poorChoice();
         assertEquals(-40, npc1.getFriendship());
@@ -131,12 +131,12 @@ public class NPCTest {
         npc1.poorChoice();
         assertEquals(-50, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.badChoice();
-        assertEquals(NPC.INITIAL_FRIENDSHIP - 30, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP - 30, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(-10);
         npc1.badChoice();
         assertEquals(-40, npc1.getFriendship());
@@ -150,12 +150,12 @@ public class NPCTest {
         npc1.badChoice();
         assertEquals(-50, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
         npc1.horribleChoice();
         assertEquals(-50, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
         npc1.setFriendship(30);
         npc1.horribleChoice();
         assertEquals(-40, npc1.getFriendship());
@@ -169,7 +169,7 @@ public class NPCTest {
         npc1.horribleChoice();
         assertEquals(-50, npc1.getFriendship());
         npc1.resetFriendship();
-        assertEquals(NPC.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
     }
 }

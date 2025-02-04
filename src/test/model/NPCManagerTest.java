@@ -6,21 +6,21 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 
 class NPCManagerTest {
-    private NPCManager npcManager;
+    private CharacterManager npcManager;
     private Player testPlayer;
-    private NPC studyNPC;
-    private NPC sportyNPC;
-    private NPC meanNPC;
-    private ArrayList<NPC> allNPCS;
+    private Character studyNPC;
+    private Character sportyNPC;
+    private Character meanNPC;
+    private ArrayList<Character> allNPCS;
 
     @BeforeEach
     void setUp() {
-        npcManager = new NPCManager();
+        npcManager = new CharacterManager();
         testPlayer = new Player("John"); 
 
-        studyNPC = new NPC("a", "intelligence");
-        sportyNPC = new NPC("b", "health");
-        meanNPC = new NPC("c", "kindness");
+        studyNPC = new Character("a", "intelligence");
+        sportyNPC = new Character("b", "health");
+        meanNPC = new Character("c", "kindness");
 
         allNPCS = new ArrayList<>();
         allNPCS.add(studyNPC);
@@ -51,7 +51,7 @@ class NPCManagerTest {
         npcManager.checkNewNPC(30, testPlayer, sportyNPC);
         npcManager.checkNewNPC(70, testPlayer, meanNPC);
 
-        ArrayList<NPC> newNPCS = npcManager.getNewNPCS(testPlayer, allNPCS);
+        ArrayList<Character> newNPCS = npcManager.getNewNPCS(testPlayer, allNPCS);
 
         assertEquals(2, newNPCS.size()); 
     }

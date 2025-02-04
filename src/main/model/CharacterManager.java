@@ -2,25 +2,25 @@ package model;
 import java.util.ArrayList;
 import java.util.Random;
 
-import model.NPC;
+import model.Character;
 
-public class NPCManager {
-    private ArrayList<NPC> newNPCS;
-    private ArrayList<NPC> metNPCS;
+public class CharacterManager {
+    private ArrayList<Character> newCharacters;
+    private ArrayList<Character> metCharacters;
 
     // EFFECTS: constructs two new ArrayList<NPC> newNPCS and metNPCS
-    public NPCManager(){
-        newNPCS = new ArrayList<NPC>();
-        metNPCS = new ArrayList<NPC>();
+    public CharacterManager(){
+        newCharacters = new ArrayList<Character>();
+        metCharacters = new ArrayList<Character>();
     }
 
     // MODIFIES: this
     // EFFECTS: redefines newNPCS by checking the metNPCS and allNPCS
-    public ArrayList<NPC> getNewNPCS(Player player, ArrayList<NPC> allNPCS) {
-        newNPCS = new ArrayList<NPC>();
-        newNPCS.addAll(allNPCS);
-        newNPCS.removeAll(metNPCS);
-        return newNPCS;
+    public ArrayList<Character> getNewCharacters(Player player, ArrayList<Character> allNPCS) {
+        newCharacters = new ArrayList<Character>();
+        newCharacters.addAll(allNPCS);
+        newCharacters.removeAll(metCharacters);
+        return newCharacters;
 
     }
 
@@ -48,18 +48,18 @@ public class NPCManager {
     // REQUIRES: threshold must be between 0 and 100 inclusively
     // MODIFIES: this
     // EFFECTS: returns true if NPC is unlocked for the player
-    public boolean checkNewNPC(int threshold, Player player, NPC npc){
+    public boolean checkNewCharacter(int threshold, Player player, Character npc){
         if(getPlayerStat(player, npc.getTrait()) >= threshold){
-            metNPCS.add(npc);
+            metCharacters.add(npc);
             return true;
         }
         return false;
     }
 
     // EFFECTS: triggers NPC event based on randomly chosen NPC 
-    public void triggerNPCEvent(){
+    public void triggerCharacterEvent(){
         Random random = new Random();
-        NPC chosenNPC = metNPCS.get(random.nextInt(metNPCS.size()));
+        Character chosenNPC = metCharacters.get(random.nextInt(metCharacters.size()));
 
     }
 

@@ -1,14 +1,14 @@
 package model;
 
-public class NPC {
+public class Character {
 
     public static final int INITIAL_FRIENDSHIP = 0;
     private String name;
     private String trait;
     private int friendship;
 
-    // EFFECTS: constructs NPC with name, trait, and INITIAL_FRIENDSHIP
-    public NPC(String name, String trait){
+    // EFFECTS: constructs character with name, trait, and INITIAL_FRIENDSHIP
+    public Character(String name, String trait){
         this.name = name;
         this.trait = trait;
         this.friendship = INITIAL_FRIENDSHIP;
