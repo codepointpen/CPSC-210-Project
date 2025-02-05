@@ -1,0 +1,23 @@
+Hello!
+How are you?
+Nice weather today.
+I heard there's an event later.
+See you soon!
+
+[EVENT 0]
+Nice to meet you. 
+I'm John.
+
+[EVENT 1]
+Wow, what a sunny day!
+I love this weather.
+
+[EVENT 2]
+I hate the rain. 
+This sucks. Let's go back. 
+
+[EVENT 3]
+You happen to have any snacks?
+I'm starving!
+There's a new resturant that just opened.
+Let's go!
