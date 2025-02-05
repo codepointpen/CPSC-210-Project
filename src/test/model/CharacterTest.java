@@ -28,16 +28,6 @@ public class CharacterTest {
 
     @Test
     void testChoicesAndGetters(){
-        // player.setEnergy(0);
-        // assertEquals(0, player.getEnergy());
-        // player.setEnergy(50);
-        // assertEquals(50, player.getEnergy());
-        // player.setEnergy(100);
-        // assertEquals(100, player.getEnergy());
-
-        // public String getName(){
-        // public String getTrait(){
-        // public int getFriendship()
         npc1.nextEvent();
         assertEquals(1, npc1.getEventCount());
         npc1.setEvent(1);
