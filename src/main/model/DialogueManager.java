@@ -1,5 +1,6 @@
 package model;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -13,13 +14,11 @@ public class DialogueManager {
 
     public static final int LOWER_LINE_BOUND = 0;
     public static final int UPPER_LINE_BOUND = 10; // arbitary number for now, will update after events are written
-    public static final int LOWER_FILE_BOUND = 0;
-    public static final int UPPER_FILE_BOUND = 10; // arbitary number for now, will update after all files are made
+    public File infile;
 
-    // REQUIRES: file >= LOWER_FILE_BOUND and file <= UPPER_FILE_BOUND
-    //           start, end >= LOWER_LINE_BOUND and start, end <= UPPER_LINE_BOUND 
+    // REQUIRES: start, end >= LOWER_LINE_BOUND and start, end <= UPPER_LINE_BOUND 
     // EFFECTS: returns general dialogue from given file number from lines start to end
-    public ArrayList<String> getDialogue(int file, int start, int end){
+    public ArrayList<String> getDialogue(String file, int start, int end) throws FileNotFoundException{
         return null;
     }
 
