@@ -23,6 +23,7 @@ public class CharacterTest {
         assertEquals("Medea Musk", npc1.getName());
         assertEquals("mean", npc1.getTrait());
         assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
+        assertEquals(Character.INITIAL_EVENT_COUNTER, npc1.getEventCount());
     }
 
     @Test
@@ -37,7 +38,20 @@ public class CharacterTest {
         // public String getName(){
         // public String getTrait(){
         // public int getFriendship()
-
+        npc1.nextEvent();
+        assertEquals(1, npc1.getEventCount());
+        npc1.setEvent(1);
+        assertEquals(1, npc1.getEventCount());
+        npc1.setEvent(5);
+        assertEquals(5, npc1.getEventCount());
+        npc1.nextEvent();
+        assertEquals(6, npc1.getEventCount());
+        npc1.setEvent(9);
+        assertEquals(9, npc1.getEventCount());
+        npc1.setEvent(10);
+        assertEquals(10, npc1.getEventCount());
+        npc1.nextEvent();
+        assertEquals(100, npc1.getEventCount());
 
         npc1.greatChoice();
         assertEquals(Character.INITIAL_FRIENDSHIP + 30, npc1.getFriendship());

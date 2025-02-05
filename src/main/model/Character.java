@@ -15,6 +15,7 @@ public class Character {
         this.name = name;
         this.trait = trait;
         this.friendship = INITIAL_FRIENDSHIP;
+        eventCounter = INITIAL_EVENT_COUNTER;
     }
 
     public int getEventCount(){
@@ -36,12 +37,12 @@ public class Character {
     // MODIFIES: this
     // EFFECTS: increases eventCount by 1, up to 10
     public void nextEvent(){
-
+        
     }
 
-    // REQUIRES: eventCount >= 0 and eventCount <= 10
+    // REQUIRES: eventCounter >= 0 and eventCounter <= 10
     // MODIFIES: this
-    // EFFECTS: sets this.eventCount to eventCount
+    // EFFECTS: sets this.eventCounter to eventCounter
     public void setEvent(int eventCount){
 
     }
