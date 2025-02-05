@@ -22,8 +22,8 @@ public class DialogueManagerTest {
         dialogue = new ArrayList<String>();
         npc = new Character("John", "kindness");
         File testFile = new File("dialogueTest.txt");
-        DialogueManager.allFiles.clear();
-        DialogueManager.allFiles.add(testFile);
+        dialogueManager.allFiles.clear();
+        dialogueManager.allFiles.add(testFile);
     }
 
     @Test

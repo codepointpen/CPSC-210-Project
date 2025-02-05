@@ -37,14 +37,19 @@ public class Character {
     // MODIFIES: this
     // EFFECTS: increases eventCount by 1, up to 10
     public void nextEvent(){
-        
+        if(eventCounter+1 <= 10){
+            eventCounter++;
+        }
+        else{
+            eventCounter = 100;
+        }
     }
 
     // REQUIRES: eventCounter >= 0 and eventCounter <= 10
     // MODIFIES: this
     // EFFECTS: sets this.eventCounter to eventCounter
     public void setEvent(int eventCount){
-
+        this.eventCounter = eventCount;
     }
 
     // MODIFIES: this
