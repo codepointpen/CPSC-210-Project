@@ -38,6 +38,7 @@ public class CharacterTest {
         // public String getTrait(){
         // public int getFriendship()
 
+
         npc1.greatChoice();
         assertEquals(Character.INITIAL_FRIENDSHIP + 30, npc1.getFriendship());
         npc1.resetFriendship();

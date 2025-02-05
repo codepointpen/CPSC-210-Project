@@ -1,0 +1,155 @@
+[EVENT 1] 
+Introduction scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 2]
+First scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 3]
+Second scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 4]
+Third scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 5]
+Fourth scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 6]
+Fifth scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 7]
+Sixth scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 8]
+Seventh scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 9]
+Eighth scene
+
+/choice 1/
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 10]
+Second scene
+
+/choice 1/
+Ninth scene
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]
+
+[EVENT 11]
+Cut-off scene
+
+/choice 1/
+Ninth scene
+
+option a:
+option b:
+option c:
+option d:
+
+continued scene....
+
+[END]

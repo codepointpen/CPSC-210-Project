@@ -3,15 +3,22 @@ package model;
 public class Character {
 
     public static final int INITIAL_FRIENDSHIP = 0;
+    public static final int INITIAL_EVENT_COUNTER = 0;
     private String name;
     private String trait;
     private int friendship;
+    private int eventCounter;
 
-    // EFFECTS: constructs character with name, trait, and INITIAL_FRIENDSHIP
+    // EFFECTS: constructs character with name, trait, INITIAL_FRIENDSHIP,
+    //          and INITIAL_EVENT_COUNTER 
     public Character(String name, String trait){
         this.name = name;
         this.trait = trait;
         this.friendship = INITIAL_FRIENDSHIP;
+    }
+
+    public int getEventCount(){
+        return eventCounter;
     }
 
     public String getName(){
@@ -24,6 +31,19 @@ public class Character {
 
     public int getFriendship(){
         return friendship;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: increases eventCount by 1, up to 10
+    public void nextEvent(){
+
+    }
+
+    // REQUIRES: eventCount >= 0 and eventCount <= 10
+    // MODIFIES: this
+    // EFFECTS: sets this.eventCount to eventCount
+    public void setEvent(int eventCount){
+
     }
 
     // MODIFIES: this
