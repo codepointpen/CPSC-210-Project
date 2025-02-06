@@ -16,9 +16,9 @@ public class CharacterManager {
 
     // MODIFIES: this
     // EFFECTS: redefines newNPCS by checking the metNPCS and allNPCS
-    public ArrayList<Character> getNewCharacters(Player player, ArrayList<Character> allNPCS) {
+    public ArrayList<Character> getNewCharacters(Player player, ArrayList<Character> allChar) {
         newCharacters = new ArrayList<Character>();
-        newCharacters.addAll(allNPCS);
+        newCharacters.addAll(allChar);
         newCharacters.removeAll(metCharacters);
         return newCharacters;
 
@@ -47,20 +47,29 @@ public class CharacterManager {
 
     // REQUIRES: threshold must be between 0 and 100 inclusively
     // MODIFIES: this
-    // EFFECTS: returns true if NPC is unlocked for the player
-    public boolean checkNewCharacter(int threshold, Player player, Character npc){
+    // EFFECTS: checks if NPC is unlocked for the player, then adds to metCharacters
+    public void checkNewCharacter(int threshold, Player player, Character npc){
         if(getPlayerStat(player, npc.getTrait()) >= threshold){
             metCharacters.add(npc);
-            return true;
         }
-        return false;
     }
 
-    // EFFECTS: triggers NPC event based on randomly chosen NPC 
-    public void triggerCharacterEvent(){
+    // EFFECTS: randomly chooses a character
+    public Character triggerCharacterEvent(){
         Random random = new Random();
-        Character chosenNPC = metCharacters.get(random.nextInt(metCharacters.size()));
+        Character chosenChar = metCharacters.get(random.nextInt(metCharacters.size()));
+        return chosenChar;
 
     }
+
+    // EFFECTS: returns metCharacters
+    public ArrayList<Character> getMetCharacters(){
+        return metCharacters;
+    }
+    // EFFECTS: returns newCharacters
+    public ArrayList<Character> getNewCharacters(){
+        return newCharacters;
+    }
+
 
 }

@@ -3,6 +3,8 @@ package model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.File;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,10 +12,12 @@ public class CharacterTest {
 
     private Character npc1;
     private Character npc2;
+    private File events;
 
     @BeforeEach
     void setUp() {
-        npc1 = new Character("Medea Musk", "mean");
+        events = new File("data\\dialogueTest.txt");
+        npc1 = new Character("Medea Musk", "mean", 50, events);
         //npc2 = new NPC("Carter Smurf", "roommate");
 
     }
@@ -176,5 +180,15 @@ public class CharacterTest {
         npc1.resetFriendship();
         assertEquals(Character.INITIAL_FRIENDSHIP, npc1.getFriendship());
 
+    }
+
+    @Test
+    void testGetThreshold() {
+        assertEquals(50, npc1.getThreshold());
+    }
+
+    @Test
+    void testGetEvents() {
+        assertEquals(events, npc1.getEvents());
     }
 }

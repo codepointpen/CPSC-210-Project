@@ -1,5 +1,7 @@
 package model;
 
+import java.io.File;
+
 public class Character {
 
     public static final int INITIAL_FRIENDSHIP = 0;
@@ -8,14 +10,26 @@ public class Character {
     private String trait;
     private int friendship;
     private int eventCounter;
+    private int threshold;
+    private File events;
 
     // EFFECTS: constructs character with name, trait, INITIAL_FRIENDSHIP,
     //          and INITIAL_EVENT_COUNTER 
-    public Character(String name, String trait){
+    public Character(String name, String trait, int threshold, File events){
         this.name = name;
         this.trait = trait;
         this.friendship = INITIAL_FRIENDSHIP;
         eventCounter = INITIAL_EVENT_COUNTER;
+        this.threshold = threshold;
+        this.events = events;
+    }
+
+    public int getThreshold(){
+        return threshold;
+    }
+
+    public File getEvents(){
+        return events;
     }
 
     public int getEventCount(){

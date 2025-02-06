@@ -22,7 +22,7 @@ public class DialogueManagerTest {
     void setUp(){
         dialogueManager = new DialogueManager();
         dialogue = new ArrayList<String>();
-        npc = new Character("John", "kindness");
+        npc = new Character("John", "kindness", 30, testFile);
         testFile = new File("data\\dialogueTest.txt");
         emptyFile = new File("data\\test.txt");
     }

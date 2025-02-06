@@ -1,5 +1,5 @@
 package model;
-
+import model.CharacterManager;
 import java.util.Random;
 
 public class Player {

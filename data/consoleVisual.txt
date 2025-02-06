@@ -1,0 +1,12 @@
+-------------------------------------
+     what's the plan for today?
+-------------------------------------
+   1. go to class
+   2. study
+   3. socialize with people
+   4. play video games
+   5. exercise
+   6. shower
+   7. sleep
+   0. leave the game
+-------------------------------------
