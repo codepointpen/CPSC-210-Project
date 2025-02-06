@@ -37,7 +37,7 @@ public class Character {
     // MODIFIES: this
     // EFFECTS: increases eventCount by 1, up to 10
     public void nextEvent(){
-        if(eventCounter+1 <= 10){
+        if(eventCounter < 10){
             eventCounter++;
         }
         else{

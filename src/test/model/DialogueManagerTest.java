@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Test;
 public class DialogueManagerTest {
 
     private DialogueManager dialogueManager;
+    private File testFile;
+    private File emptyFile;
     private ArrayList<String> dialogue;
     private Character npc;
 
@@ -21,51 +23,52 @@ public class DialogueManagerTest {
         dialogueManager = new DialogueManager();
         dialogue = new ArrayList<String>();
         npc = new Character("John", "kindness");
-        File testFile = new File("dialogueTest.txt");
-        dialogueManager.allFiles.clear();
-        dialogueManager.allFiles.add(testFile);
+        testFile = new File("data\\dialogueTest.txt");
+        emptyFile = new File("data\\test.txt");
     }
 
     @Test
     void getGeneralDialogue() throws FileNotFoundException{
-        dialogue.add(dialogueManager.getDialogue(0, 1, 2));
+        dialogue.add(dialogueManager.getDialogue(testFile, 1, 2));
         assertEquals(1, dialogue.size());
         assertEquals("How are you?\r\n" + //
                         "Nice weather today.", dialogue.get(0));
-        dialogue.add(dialogueManager.getDialogue(0, 2, 3));
+        dialogue.add(dialogueManager.getDialogue(testFile, 2, 3));
         assertEquals(2, dialogue.size());
         assertEquals("How are you?\r\n" + //
                         "Nice weather today.", dialogue.get(0));
         assertEquals("Nice weather today.\r\n" + //
                         "I heard there's an event later.", dialogue.get(1));
         
-        dialogue.add(dialogueManager.getDialogue(0, 0, 0));
+        dialogue.add(dialogueManager.getDialogue(testFile, 0, 0));
         assertEquals(3, dialogue.size());
         assertEquals("How are you?\r\n" + //
                         "Nice weather today.", dialogue.get(0));
         assertEquals("Nice weather today.\r\n" + //
                         "I heard there's an event later.", dialogue.get(1));
-        assertEquals("Hello!", dialogue.get(3));
+        assertEquals("Hello!", dialogue.get(2));
 
-        dialogue.add(dialogueManager.getDialogue(0, 4, 4));
+        dialogue.add(dialogueManager.getDialogue(testFile, 4, 4));
         assertEquals(4, dialogue.size());
         assertEquals("How are you?\r\n" + //
                         "Nice weather today.", dialogue.get(0));
         assertEquals("Nice weather today.\r\n" + //
                         "I heard there's an event later.", dialogue.get(1));
-        assertEquals("Hello!", dialogue.get(3));
-        assertEquals("See you soon!", dialogue.get(4));
+        assertEquals("Hello!", dialogue.get(2));
+        assertEquals("See you soon!", dialogue.get(3));
         
     }
 
     @Test
     void getCharacterDialogue() throws FileNotFoundException{
-        dialogue.add(dialogueManager.getDialogue(npc, 0));
+        dialogue.clear();
+        dialogue.add(dialogueManager.getDialogue(npc, testFile));
         assertEquals(1, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
         npc.nextEvent();
-        dialogue.add(dialogueManager.getDialogue(npc, 0));
+        assertEquals(1, npc.getEventCount());
+        dialogue.add(dialogueManager.getDialogue(npc, testFile));
         assertEquals(2, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
@@ -73,7 +76,7 @@ public class DialogueManagerTest {
                         "I love this weather.", dialogue.get(1));
         npc.nextEvent();
         npc.nextEvent();
-        dialogue.add(dialogueManager.getDialogue(npc, 0));
+        dialogue.add(dialogueManager.getDialogue(npc, testFile));
         assertEquals(3, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
@@ -84,6 +87,10 @@ public class DialogueManagerTest {
                         "There's a new resturant that just opened.\r\n" + //
                         "Let's go!", dialogue.get(2));
 
+        dialogue.clear();
+        dialogue.add(dialogueManager.getDialogue(npc, emptyFile));
+        assertEquals(1, dialogue.size());
+        assertEquals("", dialogue.get(0));
 
     }
 }
