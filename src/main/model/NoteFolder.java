@@ -1,9 +1,6 @@
 package model;
 import java.util.ArrayList;
 
-import model.Note;
-import model.NoteCollection;
-
 public class NoteFolder {
     private ArrayList<NoteCollection> noteFolder;
 

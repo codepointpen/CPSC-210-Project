@@ -8,7 +8,7 @@ public class DialogueManager {
 
     public static ArrayList<File> allFiles = new ArrayList<File>();
 
-    public File infile;
+    private File infile;
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from lines start to end
     public String getDialogue(File file, int start, int end) throws FileNotFoundException{
