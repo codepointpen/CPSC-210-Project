@@ -62,13 +62,13 @@ public class DialogueManagerTest {
     @Test
     void getCharacterDialogue() throws FileNotFoundException{
         dialogue.clear();
-        dialogue.add(dialogueManager.getDialogue(npc, testFile));
+        dialogue.add(dialogueManager.getDialogue(npc, testFile, 'a'));
         assertEquals(1, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
         npc.nextEvent();
         assertEquals(1, npc.getEventCount());
-        dialogue.add(dialogueManager.getDialogue(npc, testFile));
+        dialogue.add(dialogueManager.getDialogue(npc, testFile,'a'));
         assertEquals(2, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
@@ -76,7 +76,7 @@ public class DialogueManagerTest {
                         "I love this weather.", dialogue.get(1));
         npc.nextEvent();
         npc.nextEvent();
-        dialogue.add(dialogueManager.getDialogue(npc, testFile));
+        dialogue.add(dialogueManager.getDialogue(npc, testFile,'a'));
         assertEquals(3, dialogue.size());
         assertEquals("Nice to meet you. \r\n" + //
                         "I'm John.", dialogue.get(0));
@@ -88,7 +88,7 @@ public class DialogueManagerTest {
                         "Let's go!", dialogue.get(2));
 
         dialogue.clear();
-        dialogue.add(dialogueManager.getDialogue(npc, emptyFile));
+        dialogue.add(dialogueManager.getDialogue(npc, emptyFile,'a'));
         assertEquals(1, dialogue.size());
         assertEquals("", dialogue.get(0));
 

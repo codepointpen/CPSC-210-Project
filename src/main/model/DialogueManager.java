@@ -35,7 +35,7 @@ public class DialogueManager {
     }
 
     // EFFECTS: returns npc event dialogue from given file number from [EVENT npc.getEventCount()] to [END npc.getEventCount()]
-    public String getDialogue(Character npc, File file) throws FileNotFoundException{
+    public String getDialogue(Character npc, File file, char choice) throws FileNotFoundException{
 
         String dialogue = "";
         infile = file;
@@ -44,7 +44,7 @@ public class DialogueManager {
         boolean record = false;
         while (input.hasNextLine()) {
             String line = input.nextLine();
-            if (line.equals("[END " + npc.getEventCount() + "]")) {
+            if (line.equals("[END " + npc.getEventCount() + choice + "]")) {
                 break;
             }
             if (record == true){

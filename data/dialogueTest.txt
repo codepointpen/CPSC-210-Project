@@ -7,21 +7,21 @@ See you soon!
 [EVENT 0]
 Nice to meet you. 
 I'm John.
-[END 0]
+[END 0a]
 
 [EVENT 1]
 Wow, what a sunny day!
 I love this weather.
-[END 1]
+[END 1a]
 
 [EVENT 2]
 I hate the rain. 
 This sucks. Let's go back. 
-[END 2]
+[END 2a]
 
 [EVENT 3]
 You happen to have any snacks?
 I'm starving!
 There's a new resturant that just opened.
 Let's go!
-[END 3]
+[END 3a]
