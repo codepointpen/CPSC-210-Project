@@ -258,13 +258,13 @@ public class PlayerTest {
 
     @Test
     void testExercise() {
-        player.excercise();
+        player.exercise();
         assertEquals((Player.INITIAL_HEALTH * Player.INITIAL_HEALTH_MODIFIER)/1, player.getHealth());
         player.setHealth(100);
-        player.excercise();
+        player.exercise();
         assertEquals(100, player.getHealth());
         player.setHealth(97);
-        player.excercise();
+        player.exercise();
         assertEquals(100, player.getHealth());
     }
 

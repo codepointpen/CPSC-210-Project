@@ -81,12 +81,22 @@ public class GameLoop {
     }
 
     // EFFECTS: chooses a random event
-    public int randomEvent(File file){
+    public int randomEvent(){
         return ranEvent.nextInt(10);
     }
 
     // EFFECTS: runs the event
-    public void runEvent(){
+    public void runEvent(File file, int event){
+        String eventDialogue = text.getDialogue(file, 0, event);
+        System.out.println(eventDialogue);
+
+        // Get user choice
+        System.out.println("Enter your choice (1, 2, 3, etc.):");
+        int userChoice = input.nextInt();
+
+        // Display the rest of the dialogue based on the user's choice
+        String choiceDialogue = text.getDialogue(file, event + 1, event + userChoice);
+        System.out.println(choiceDialogue);
 
     }
 
