@@ -49,26 +49,32 @@ public class GameLoop {
 
         switch(choice){
             case 1:
-                randomEvent(school);
+                randomEvent(//school
+                );
                 break;
             case 2:
-                randomEvent(study);
+                randomEvent(//study
+                );
                 player.study();
                 break;
             case 3:
-                randomEvent(socialize);
+                randomEvent(//socialize
+                );
                 player.socialize();
                 break;
             case 4:
-                randomEvent(gaming);
+                randomEvent(//gaming
+                );
                 player.game();
                 break;
             case 5:
-                randomEvent(exercise);
+                randomEvent(//exercise
+                );
                 player.exercise();
                 break;
             case 6:
-                randomEvent(shower);
+                randomEvent(//shower
+                );
                 player.shower();
                 break;
             case 7:
@@ -86,7 +92,7 @@ public class GameLoop {
     }
 
     // EFFECTS: runs the event
-    public void runEvent(File file, int event){
+    public void runEvent(File file, int event) throws FileNotFoundException{
         String eventDialogue = text.getDialogue(file, 0, event);
         System.out.println(eventDialogue);
 

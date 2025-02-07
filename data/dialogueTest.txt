@@ -14,10 +14,23 @@ Wow, what a sunny day!
 I love this weather.
 [END 1]
 
+[EVENT 1A]
+Sure, let's go for a walk.
+It's a lovely day!
+[END 1A]
+
+[EVENT 1B]
+I'd rather stay inside and read.
+[END 1B]
+
 [EVENT 2]
 I hate the rain. 
 This sucks. Let's go back. 
 [END 2]
+
+[EVENT 2A]
+Yeah, sure. See you soon.
+[END 2A]
 
 [EVENT 3]
 You happen to have any snacks?
