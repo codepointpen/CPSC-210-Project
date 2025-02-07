@@ -127,7 +127,7 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: increases health by healthMod
     //          will no longer increase if health = 100
-    public void excercise(){
+    public void exercise(){
         energy -= 20;
         if(health < 100 && ((health * healthMod) <= 100)){
             health = health * healthMod;

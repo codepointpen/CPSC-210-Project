@@ -36,10 +36,10 @@ public class GameLoop {
     
     // EFFECTS: the main code loop for one day
     public void dayLoop(Player player, ArrayList<model.Character> allChar) throws FileNotFoundException{
-        for(int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++){
-            Character npc = charManager.getNewCharacters().get(x);
-            charManager.checkNewCharacter(npc.getThreshold(), player, npc);
-        }
+        // for(int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++){
+        //     Character npc = charManager.getNewCharacters().get(x);
+        //     charManager.checkNewCharacter(npc.getThreshold(), player, npc);
+        // }
         
         Character random = charManager.triggerCharacterEvent();
         System.out.println(text.getDialogue(random, random.getEvents(), 'a')); // come back to this! 
@@ -53,18 +53,23 @@ public class GameLoop {
                 break;
             case 2:
                 randomEvent(study);
+                player.study();
                 break;
             case 3:
                 randomEvent(socialize);
+                player.socialize();
                 break;
             case 4:
                 randomEvent(gaming);
+                player.game();
                 break;
             case 5:
                 randomEvent(exercise);
+                player.exercise();
                 break;
             case 6:
                 randomEvent(shower);
+                player.shower();
                 break;
             case 7:
                 System.out.println("You go to sleep.");
@@ -78,6 +83,11 @@ public class GameLoop {
     // EFFECTS: chooses a random event
     public int randomEvent(File file){
         return ranEvent.nextInt(10);
+    }
+
+    // EFFECTS: runs the event
+    public void runEvent(){
+
     }
 
     // REQUIRES: day > 0
