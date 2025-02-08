@@ -1,4 +1,5 @@
 package model;
+
 import java.util.ArrayList;
 
 public class NoteCollection {
@@ -6,50 +7,49 @@ public class NoteCollection {
     private String title;
 
     // EFFECTS: constructs an empty NoteCollection with given title
-    public NoteCollection(String title){
+    public NoteCollection(String title) {
         this.title = title;
         noteCollection = new ArrayList<Note>();
     }
 
-    public String getTitle(){
+    public String getTitle() {
         return title;
     }
 
-    public ArrayList<Note> getCollection(){
+    public ArrayList<Note> getCollection() {
         return noteCollection;
     }
 
     // MODIFIES: this
     // EFFECTS: adds a note to noteCollection with given title and content
-    public void addNote(String title, String content){
+    public void addNote(String title, String content) {
         Note note = new Note(title, content);
         noteCollection.add(note);
     }
 
     // REQUIRES: given index must be within the index of noteCollection
-    //           noteCollection must not be an empty list
+    // noteCollection must not be an empty list
     // MODIFIES: this
     // EFFECTS: removes a note from noteCollection at given index
-    public void removeNote(int index){
+    public void removeNote(int index) {
         noteCollection.remove(index);
     }
 
     // MODIFIES: this
     // EFFECTS: replaces title with newTitle
-    public void replaceTitle(String newTitle){
+    public void replaceTitle(String newTitle) {
         title = newTitle;
     }
-    
+
     // REQUIRES: index1 and index2 must be within the index of noteFolder
     // MODIFIES: this
     // EFFECTS: puts the note at index1 into index2, and vice versa
-    public void swapNoteOrder(int index1, int index2){
+    public void swapNoteOrder(int index1, int index2) {
         Note temp = noteCollection.get(index1);
 
         noteCollection.set(index1, noteCollection.get(index2));
         noteCollection.set(index2, temp);
-        
+
     }
 
-    
 }

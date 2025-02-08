@@ -1,9 +1,6 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,7 +12,7 @@ public class NoteFolderTest {
     private NoteCollection noteCollection2;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         noteCollection1 = new NoteCollection("math");
         noteCollection2 = new NoteCollection("b");
 
@@ -32,13 +29,12 @@ public class NoteFolderTest {
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(0, noteFolder.getFolder().size());
     }
 
     @Test
-    void testFolder(){
-        
+    void testAddCollection() {
         noteFolder.addCollection("math");
         noteFolder.getFolder().get(0).addNote("a", "a");
         noteFolder.getFolder().get(0).addNote("b", "b");
@@ -48,6 +44,13 @@ public class NoteFolderTest {
         noteFolder.getFolder().get(1).addNote("a", "a");
         noteFolder.getFolder().get(1).addNote("b", "b");
         noteFolder.getFolder().get(1).addNote("c", "c");
+    }
+    
+    @Test
+    void testFolder() {
+
+        noteFolder.addCollection("math");
+        noteFolder.addCollection("science");
 
         assertEquals("math", noteFolder.getFolder().get(0).getTitle());
         assertEquals("science", noteFolder.getFolder().get(1).getTitle());
@@ -57,12 +60,12 @@ public class NoteFolderTest {
         assertEquals(2, noteFolder.getFolder().size());
         assertEquals("math", noteFolder.getFolder().get(1).getTitle());
         assertEquals("science", noteFolder.getFolder().get(0).getTitle());
-        
+
         noteFolder.swapCollectionOrder(1, 1);
         assertEquals(2, noteFolder.getFolder().size());
         assertEquals("math", noteFolder.getFolder().get(1).getTitle());
         assertEquals("science", noteFolder.getFolder().get(0).getTitle());
-    
+
         noteFolder.addCollection("social");
         noteFolder.getFolder().get(2).addNote("a", "a");
         noteFolder.getFolder().get(2).addNote("b", "b");
@@ -72,6 +75,6 @@ public class NoteFolderTest {
         noteFolder.removeCollection(1);
         assertEquals("social", noteFolder.getFolder().get(1).getTitle());
         assertEquals("science", noteFolder.getFolder().get(0).getTitle());
-        
+
     }
 }

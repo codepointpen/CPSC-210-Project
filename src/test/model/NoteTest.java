@@ -1,7 +1,6 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,18 +10,18 @@ public class NoteTest {
     private Note note;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         note = new Note("hello world", "hi world! it's me!");
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals("hello world", note.getTitle());
         assertEquals("hi world! it's me!", note.getContent());
     }
 
     @Test
-    void testSettersAndGetters(){
+    void testSettersAndGetters() {
         note.replaceTitle("world hello");
         assertEquals("world hello", note.getTitle());
         note.replaceTitle("world hello");
@@ -43,7 +42,7 @@ public class NoteTest {
     }
 
     @Test
-    void testAddContent(){
+    void testAddContent() {
         note.addContent("world is cool");
         assertEquals("hi world! it's me! world is cool", note.getContent());
         note.replaceContent("heh");

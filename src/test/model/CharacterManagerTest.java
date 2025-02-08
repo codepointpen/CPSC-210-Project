@@ -13,23 +13,23 @@ class CharacterManagerTest {
     private Character studyNPC;
     private Character sportyNPC;
     private Character meanNPC;
-    private ArrayList<Character> allNPCS;
+    private ArrayList<Character> allChar;
     private File file;
 
     @BeforeEach
     void setUp() {
         file = new File("data\\dialogueTest.txt");
         npcManager = new CharacterManager();
-        testPlayer = new Player("John"); 
+        testPlayer = new Player("John");
 
         studyNPC = new Character("a", "intelligence", 50, file);
         sportyNPC = new Character("b", "health", 50, file);
         meanNPC = new Character("c", "kindness", 50, file);
 
-        allNPCS = new ArrayList<>();
-        allNPCS.add(studyNPC);
-        allNPCS.add(sportyNPC);
-        allNPCS.add(meanNPC);
+        allChar = new ArrayList<>();
+        allChar.add(studyNPC);
+        allChar.add(sportyNPC);
+        allChar.add(meanNPC);
     }
 
     @Test
@@ -39,41 +39,40 @@ class CharacterManagerTest {
         assertEquals(50, npcManager.getPlayerStat(testPlayer, "hygiene"));
         assertEquals(0, npcManager.getPlayerStat(testPlayer, "health"));
         assertEquals(0, npcManager.getPlayerStat(testPlayer, "kindness"));
-        assertEquals(0, npcManager.getPlayerStat(testPlayer, "unknown")); 
+        assertEquals(0, npcManager.getPlayerStat(testPlayer, "unknown"));
     }
 
     @Test
     void testCheckNewCharacter() {
-        npcManager.checkNewCharacter(50, testPlayer, studyNPC); 
+        npcManager.checkNewCharacter(50, testPlayer, studyNPC);
         assertTrue(npcManager.getMetCharacters().contains(studyNPC));
         npcManager.checkNewCharacter(30, testPlayer, sportyNPC);
-        assertFalse(npcManager.getMetCharacters().contains(sportyNPC)); 
+        assertFalse(npcManager.getMetCharacters().contains(sportyNPC));
         npcManager.checkNewCharacter(30, testPlayer, meanNPC);
-        assertFalse(npcManager.getMetCharacters().contains(meanNPC)); 
+        assertFalse(npcManager.getMetCharacters().contains(meanNPC));
     }
 
     @Test
     void testGetNewCharacters() {
-        npcManager.checkNewCharacter(50, testPlayer, studyNPC); 
+        npcManager.checkNewCharacter(50, testPlayer, studyNPC);
         npcManager.checkNewCharacter(30, testPlayer, sportyNPC);
         npcManager.checkNewCharacter(70, testPlayer, meanNPC);
 
-        ArrayList<Character> newNPCS = npcManager.getNewCharacters(testPlayer, allNPCS);
+        ArrayList<Character> newChar = npcManager.getNewCharacters(testPlayer, allChar);
 
-        assertEquals(2, newNPCS.size()); 
+        assertEquals(2, newChar.size());
 
-        npcManager.checkNewCharacter(50, testPlayer, studyNPC); 
+        npcManager.checkNewCharacter(50, testPlayer, studyNPC);
         npcManager.checkNewCharacter(30, testPlayer, sportyNPC);
         npcManager.checkNewCharacter(70, testPlayer, meanNPC);
 
         ArrayList<Character> newerChar = npcManager.getNewCharacters();
         assertEquals(2, newerChar.size());
-        
-    }
 
+    }
 
     // @Test Ask TA how to write Random tests
     // void testTriggerNPCEvent() {
-       
+
     // }
 }

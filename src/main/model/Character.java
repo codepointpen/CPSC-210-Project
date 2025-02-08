@@ -14,8 +14,8 @@ public class Character {
     private File events;
 
     // EFFECTS: constructs character with name, trait, INITIAL_FRIENDSHIP,
-    //          and INITIAL_EVENT_COUNTER 
-    public Character(String name, String trait, int threshold, File events){
+    // and INITIAL_EVENT_COUNTER
+    public Character(String name, String trait, int threshold, File events) {
         this.name = name;
         this.trait = trait;
         this.friendship = INITIAL_FRIENDSHIP;
@@ -24,37 +24,36 @@ public class Character {
         this.events = events;
     }
 
-    public int getThreshold(){
+    public int getThreshold() {
         return threshold;
     }
 
-    public File getEvents(){
+    public File getEvents() {
         return events;
     }
 
-    public int getEventCount(){
+    public int getEventCount() {
         return eventCounter;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public String getTrait(){
+    public String getTrait() {
         return trait;
     }
 
-    public int getFriendship(){
+    public int getFriendship() {
         return friendship;
     }
 
     // MODIFIES: this
     // EFFECTS: increases eventCount by 1, up to 10
-    public void nextEvent(){
-        if(eventCounter < 10){
+    public void nextEvent() {
+        if (eventCounter < 10) {
             eventCounter++;
-        }
-        else{
+        } else {
             eventCounter = 100;
         }
     }
@@ -62,107 +61,99 @@ public class Character {
     // REQUIRES: eventCounter >= 0 and eventCounter <= 10
     // MODIFIES: this
     // EFFECTS: sets this.eventCounter to eventCounter
-    public void setEvent(int eventCount){
+    public void setEvent(int eventCount) {
         this.eventCounter = eventCount;
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 30
-    //          friendship must stay between -50 and 100
-    public void greatChoice(){
-        if((friendship + 30) <= 100){
+    // friendship must stay between -50 and 100
+    public void greatChoice() {
+        if ((friendship + 30) <= 100) {
             friendship += 30;
-        }
-        else{
+        } else {
             friendship = 100;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 20
-    //          friendship must stay between -50 and 100
-    public void goodChoice(){
-        if((friendship + 20) <= 100){
+    // friendship must stay between -50 and 100
+    public void goodChoice() {
+        if ((friendship + 20) <= 100) {
             friendship += 20;
-        }
-        else{
+        } else {
             friendship = 100;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship increases by 10
-    //          friendship must stay between -50 and 100
-    public void fairChoice(){
-        if((friendship + 10) <= 100){
+    // friendship must stay between -50 and 100
+    public void fairChoice() {
+        if ((friendship + 10) <= 100) {
             friendship += 10;
-        }
-        else{
+        } else {
             friendship = 100;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 10
-    //          friendship must stay between -50 and 100
-    public void questionableChoice(){
-        if((friendship - 10) >= -50){
+    // friendship must stay between -50 and 100
+    public void questionableChoice() {
+        if ((friendship - 10) >= -50) {
             friendship -= 10;
-        }
-        else{
+        } else {
             friendship = -50;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 20
-    //          friendship must stay between -50 and 100
-    public void poorChoice(){
-        if((friendship - 20) >= -50){
+    // friendship must stay between -50 and 100
+    public void poorChoice() {
+        if ((friendship - 20) >= -50) {
             friendship -= 20;
-        }
-        else{
+        } else {
             friendship = -50;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 30
-    //          friendship must stay between -50 and 100
-    public void badChoice(){
-        if((friendship - 30) >= -50){
+    // friendship must stay between -50 and 100
+    public void badChoice() {
+        if ((friendship - 30) >= -50) {
             friendship -= 30;
-        }
-        else{
+        } else {
             friendship = -50;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship decreases by 70
-    //          friendship must stay between -50 and 100
-    public void horribleChoice(){
-        if((friendship - 70) >= -50){
+    // friendship must stay between -50 and 100
+    public void horribleChoice() {
+        if ((friendship - 70) >= -50) {
             friendship -= 70;
-        }
-        else{
+        } else {
             friendship = -50;
         }
     }
 
     // MODIFIES: this
     // EFFECTS: friendship reset to INITIAL_FRIENDSHIP
-    public void resetFriendship(){
+    public void resetFriendship() {
         friendship = INITIAL_FRIENDSHIP;
     }
 
     // REQUIRES: friendship >= -50 and friendship <= 100
     // MODIFIES: this
     // EFFECTS: this.friendship set to friendship
-    //          friendship must stay between -50 and 100
-    public void setFriendship(int friendship){
+    // friendship must stay between -50 and 100
+    public void setFriendship(int friendship) {
         this.friendship = friendship;
     }
-
 
 }

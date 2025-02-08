@@ -1,4 +1,5 @@
 package model;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -6,12 +7,14 @@ import java.util.Scanner;
 
 public class DialogueManager {
 
-    public static ArrayList<File> allFiles = new ArrayList<File>();
+    //public static ArrayList<File> allFiles = new ArrayList<File>();
 
     private File infile;
+
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
-    // EFFECTS: returns general dialogue from given file number from lines start to end
-    public String getDialogue(File file, int start, int end) throws FileNotFoundException{
+    // EFFECTS: returns general dialogue from given file number from lines start to
+    // end
+    public String getDialogue(File file, int start, int end) throws FileNotFoundException {
 
         String dialogue = "";
         infile = file;
@@ -22,9 +25,9 @@ public class DialogueManager {
             String line = input.nextLine();
             if (currentLine >= start && currentLine <= end) {
                 if (dialogue.isEmpty()) {
-                    dialogue = line;  
+                    dialogue = line;
                 } else {
-                    dialogue += "\r\n" + line; 
+                    dialogue += "\r\n" + line;
                 }
             }
             currentLine++;
@@ -35,8 +38,9 @@ public class DialogueManager {
     }
 
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
-    // EFFECTS: returns general dialogue from given file number from [EVENT num] to [END num]
-    public String getDialogue(File file, int num) throws FileNotFoundException{
+    // EFFECTS: returns general dialogue from given file number from [EVENT num] to
+    // [END num]
+    public String getDialogue(File file, int num) throws FileNotFoundException {
 
         String dialogue = "";
         infile = file;
@@ -48,16 +52,15 @@ public class DialogueManager {
             if (line.equals("[END " + num + "]")) {
                 break;
             }
-            if (record == true){
+            if (record == true) {
                 if (dialogue.isEmpty()) {
-                    dialogue = line;  
-                } 
-                else {
-                    dialogue += "\r\n" + line; 
+                    dialogue = line;
+                } else {
+                    dialogue += "\r\n" + line;
                 }
             }
             if (line.equals("[EVENT " + num + "]")) {
-                record = true; 
+                record = true;
                 continue;
             }
         }
@@ -67,8 +70,9 @@ public class DialogueManager {
     }
 
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
-    // EFFECTS: returns choice dialogue from given file number from [EVENT num choice] to [END num choice]
-    public String getDialogue(File file, int num, char choice) throws FileNotFoundException{
+    // EFFECTS: returns choice dialogue from given file number from [EVENT num
+    // choice] to [END num choice]
+    public String getDialogue(File file, int num, char choice) throws FileNotFoundException {
 
         String dialogue = "";
         infile = file;
@@ -80,16 +84,15 @@ public class DialogueManager {
             if (line.equals("[END " + num + choice + "]")) {
                 break;
             }
-            if (record == true){
+            if (record == true) {
                 if (dialogue.isEmpty()) {
-                    dialogue = line;  
-                } 
-                else {
-                    dialogue += "\r\n" + line; 
+                    dialogue = line;
+                } else {
+                    dialogue += "\r\n" + line;
                 }
             }
             if (line.equals("[EVENT " + num + choice + "]")) {
-                record = true; 
+                record = true;
                 continue;
             }
         }
@@ -98,9 +101,9 @@ public class DialogueManager {
         return dialogue;
     }
 
-
-    // EFFECTS: returns npc event dialogue from given file number from [EVENT npc.getEventCount()] to [END npc.getEventCount()]
-    public String getDialogue(Character npc, File file) throws FileNotFoundException{
+    // EFFECTS: returns npc event dialogue from given file number from [EVENT
+    // npc.getEventCount()] to [END npc.getEventCount()]
+    public String getDialogue(Character npc, File file) throws FileNotFoundException {
 
         String dialogue = "";
         infile = file;
@@ -112,16 +115,15 @@ public class DialogueManager {
             if (line.equals("[END " + npc.getEventCount() + "]")) {
                 break;
             }
-            if (record == true){
+            if (record == true) {
                 if (dialogue.isEmpty()) {
-                    dialogue = line;  
-                } 
-                else {
-                    dialogue += "\r\n" + line; 
+                    dialogue = line;
+                } else {
+                    dialogue += "\r\n" + line;
                 }
             }
             if (line.equals("[EVENT " + npc.getEventCount() + "]")) {
-                record = true; 
+                record = true;
                 continue;
             }
         }
@@ -131,8 +133,9 @@ public class DialogueManager {
 
     }
 
-    // EFFECTS: returns npc event dialogue from given file number from [EVENT npc.getEventCount() choice] to [END npc.getEventCount() choice]
-    public String getDialogue(Character npc, File file, char choice) throws FileNotFoundException{
+    // EFFECTS: returns npc event dialogue from given file number from [EVENT
+    // npc.getEventCount() choice] to [END npc.getEventCount() choice]
+    public String getDialogue(Character npc, File file, char choice) throws FileNotFoundException {
 
         String dialogue = "";
         infile = file;
@@ -144,16 +147,15 @@ public class DialogueManager {
             if (line.equals("[END " + npc.getEventCount() + choice + "]")) {
                 break;
             }
-            if (record == true){
+            if (record == true) {
                 if (dialogue.isEmpty()) {
-                    dialogue = line;  
-                } 
-                else {
-                    dialogue += "\r\n" + line; 
+                    dialogue = line;
+                } else {
+                    dialogue += "\r\n" + line;
                 }
             }
             if (line.equals("[EVENT " + npc.getEventCount() + choice + "]")) {
-                record = true; 
+                record = true;
                 continue;
             }
         }
