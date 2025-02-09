@@ -27,7 +27,7 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getGeneralDialogue() throws FileNotFoundException {
+    void testGetGeneralDialogue() throws FileNotFoundException {
         dialogue.add(dialogueManager.getDialogue(testFile, 1, 2));
         assertEquals(1, dialogue.size());
         assertEquals("How are you?\r\n" + "Nice weather today.", dialogue.get(0));
@@ -56,7 +56,7 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getCharacterDialogue() throws FileNotFoundException {
+    void testGetCharacterDialogue() throws FileNotFoundException {
         dialogue.clear();
         dialogue.add(dialogueManager.getDialogue(npc, testFile));
         assertEquals(1, dialogue.size());
@@ -90,7 +90,7 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getDialogueByEventNumber() throws FileNotFoundException {
+    void testGetDialogueByEventNumber() throws FileNotFoundException {
 
         dialogue.clear();
         dialogue.add(dialogueManager.getDialogue(testFile, 0));
@@ -103,7 +103,7 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getDialogueByEventNumberAndChoice() throws FileNotFoundException {
+    void testGetDialogueByEventNumberAndChoice() throws FileNotFoundException {
         dialogue.clear();
         dialogue.add(dialogueManager.getDialogue(testFile, 1, 'A'));
         assertEquals(1, dialogue.size());
@@ -125,7 +125,7 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getCharacterDialogueWithChoice() throws FileNotFoundException {
+    void testGetCharacterDialogueWithChoice() throws FileNotFoundException {
         dialogue.clear();
         npc.setEvent(1);
         dialogue.add(dialogueManager.getDialogue(npc, testFile, 'A'));
@@ -146,10 +146,18 @@ public class DialogueManagerTest {
     }
 
     @Test
-    void getDialogueFromEmptyFile() throws FileNotFoundException {
+    void testGetDialogueFromEmptyFile() throws FileNotFoundException {
         dialogue.clear();
         String result = dialogueManager.getDialogue(emptyFile, 0, 1);
         assertEquals("", result);
+    }
+
+    @Test
+    void testGetPromptDialogue() throws FileNotFoundException {
+        dialogue.clear();
+        dialogue.add(dialogueManager.getPromptDialogue(testFile, 1, 'A'));
+        assertEquals(1, dialogue.size());
+        assertEquals("1. Let's go on a walk!\r\n2. Wanna watch a movie?", dialogue.get(0));
     }
 
 }
