@@ -40,6 +40,8 @@ public class CharacterManager {
             return player.getHealth();
         } else if (trait.equals("kindness")) {
             return player.getKindness();
+        } else if (trait.equals("gaming")) {
+            return player.getRank();
         }
         return 0;
 
@@ -57,7 +59,8 @@ public class CharacterManager {
     // EFFECTS: randomly chooses a character
     public Character triggerCharacterEvent() {
         Random random = new Random();
-        Character chosenChar = metCharacters.get(random.nextInt(metCharacters.size()));
+        int randomChar = random.nextInt(metCharacters.size() - 1);
+        Character chosenChar = metCharacters.get(randomChar);
         return chosenChar;
 
     }
@@ -65,6 +68,11 @@ public class CharacterManager {
     // EFFECTS: returns metCharacters
     public ArrayList<Character> getMetCharacters() {
         return metCharacters;
+    }
+
+    // EFFECTS: returns metCharacters
+    public void addMetCharacters(Character newChar) {
+        metCharacters.add(newChar);
     }
 
 }
