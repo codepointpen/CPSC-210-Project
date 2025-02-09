@@ -155,7 +155,7 @@ public class DialogueManagerTest {
     @Test
     void testGetPromptDialogue() throws FileNotFoundException {
         dialogue.clear();
-        dialogue.add(dialogueManager.getPromptDialogue(testFile, 1, 'A'));
+        dialogue.add(dialogueManager.getPromptDialogue(testFile, 1, 'a'));
         assertEquals(1, dialogue.size());
         assertEquals("1. Let's go on a walk!\r\n2. Wanna watch a movie?", dialogue.get(0));
     }
