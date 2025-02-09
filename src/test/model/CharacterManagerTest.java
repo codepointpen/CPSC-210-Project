@@ -71,6 +71,24 @@ class CharacterManagerTest {
 
     }
 
+    @Test
+    void testGetMetCharacters() {
+        npcManager.addMetCharacters(studyNPC);
+        assertEquals(1, npcManager.getMetCharacters().size());
+        assertEquals(studyNPC, npcManager.getMetCharacters().get(0));
+
+        npcManager.addMetCharacters(studyNPC);
+        assertEquals(2, npcManager.getMetCharacters().size());
+        assertEquals(studyNPC, npcManager.getMetCharacters().get(0));
+        assertEquals(studyNPC, npcManager.getMetCharacters().get(1));
+
+        npcManager.addMetCharacters(sportyNPC);
+        assertEquals(3, npcManager.getMetCharacters().size());
+        assertEquals(studyNPC, npcManager.getMetCharacters().get(0));
+        assertEquals(studyNPC, npcManager.getMetCharacters().get(1));
+        assertEquals(sportyNPC, npcManager.getMetCharacters().get(2));
+    }
+
     // @Test Ask TA how to write Random tests
     // void testTriggerNPCEvent() {
 

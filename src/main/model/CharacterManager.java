@@ -70,7 +70,7 @@ public class CharacterManager {
         return metCharacters;
     }
 
-    // EFFECTS: returns metCharacters
+    // EFFECTS: adds to metCharacters
     public void addMetCharacters(Character newChar) {
         metCharacters.add(newChar);
     }
