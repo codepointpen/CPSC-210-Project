@@ -2,18 +2,16 @@ package model;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class DialogueManager {
-
-    //public static ArrayList<File> allFiles = new ArrayList<File>();
 
     private File infile;
 
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from lines start to
     // end
+    //          if file not found, throw exception
     public String getDialogue(File file, int start, int end) throws FileNotFoundException {
 
         String dialogue = "";
@@ -40,6 +38,7 @@ public class DialogueManager {
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from [EVENT num] to
     // [END num]
+    //          if file not found, throw exception
     public String getDialogue(File file, int num) throws FileNotFoundException {
 
         String dialogue = "";
@@ -72,6 +71,7 @@ public class DialogueManager {
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns choice dialogue from given file number from [EVENT num
     // choice] to [END num choice]
+    //          if file not found, throw exception
     public String getDialogue(File file, int num, char choice) throws FileNotFoundException {
 
         String dialogue = "";
@@ -103,6 +103,7 @@ public class DialogueManager {
 
     // EFFECTS: returns npc event dialogue from given file number from [EVENT
     // npc.getEventCount()] to [END npc.getEventCount()]
+    //          if file not found, throw exception
     public String getDialogue(Character npc, File file) throws FileNotFoundException {
 
         String dialogue = "";
@@ -135,6 +136,7 @@ public class DialogueManager {
 
     // EFFECTS: returns npc event dialogue from given file number from [EVENT
     // npc.getEventCount() choice] to [END npc.getEventCount() choice]
+    //          if file not found, throw exception
     public String getDialogue(Character npc, File file, char choice) throws FileNotFoundException {
 
         String dialogue = "";

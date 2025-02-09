@@ -35,6 +35,7 @@ public class GameLoop {
     Random ranEvent = new Random();
 
     // EFFECTS: the main code loop for one day
+    //          if file not found, throw exception
     public void dayLoop(Player player, ArrayList<model.Character> allChar) throws FileNotFoundException {
         // for(int x = 0; x < charManager.getNewCharacters(player, allChar).size();
         // x++){
@@ -48,41 +49,42 @@ public class GameLoop {
         System.out.println(text.getDialogue(menu, 1, 12));
         int choice = input.nextInt();
 
+        if (choice == 7 || choice == 0) {
+            if (choice == 7) {
+                System.out.println("You go to sleep.");
+                player.sleep();
+            } else {
+                System.exit(0);
+            }
+        } else {
+            action(choice, player);
+        }
+        
+    }
+
+    // TODO: ask TA how to make this method shorter, ignore for now
+    // EFFECTS: action 
+    //          if file not found, throw exception
+    public void action(int choice, Player player) throws FileNotFoundException {
         switch (choice) {
             case 1:
                 runEvent(school, randomEvent());
                 break;
             case 2:
-                randomEvent(// study
-                );
                 player.study();
                 break;
             case 3:
-                randomEvent(// socialize
-                );
                 player.socialize();
                 break;
             case 4:
-                randomEvent(// gaming
-                );
                 player.game();
                 break;
             case 5:
-                randomEvent(// exercise
-                );
                 player.exercise();
                 break;
             case 6:
-                randomEvent(// shower
-                );
                 player.shower();
                 break;
-            case 7:
-                System.out.println("You go to sleep.");
-                player.sleep();
-                break;
-            case 0:
-                System.exit(0);
         }
     }
 
@@ -92,6 +94,7 @@ public class GameLoop {
     }
 
     // EFFECTS: runs the event
+    //          if file not found, throw exception
     public void runEvent(File file, int event) throws FileNotFoundException {
         String eventDialogue = text.getDialogue(file, event);
         System.out.println(eventDialogue);
