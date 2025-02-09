@@ -33,6 +33,10 @@ I hate the rain.
 This sucks. Let's go back. 
 [END 2]
 
+[PROMPT 2a]
+1. I'm gonna leave. See ya.
+[PROMPT-END 2a]
+
 [EVENT 2A]
 Yeah, sure. See you soon.
 [END 2A]

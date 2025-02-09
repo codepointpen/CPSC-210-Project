@@ -40,6 +40,7 @@ class CharacterManagerTest {
         assertEquals(15, npcManager.getPlayerStat(testPlayer, "health"));
         assertEquals(0, npcManager.getPlayerStat(testPlayer, "kindness"));
         assertEquals(0, npcManager.getPlayerStat(testPlayer, "unknown"));
+        assertEquals(70, npcManager.getPlayerStat(testPlayer, "gaming"));
     }
 
     @Test
