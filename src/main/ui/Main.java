@@ -70,4 +70,16 @@ public class Main {
 
     }
 
+    // EFFECTS: chooses and displays the ending based on the player's final stats 
+    public void ending(Player player) {
+
+    }
+
+    // EFFECTS: displays the intro sequence 
+    public void intro() {
+
+    }
+
+
+
 }

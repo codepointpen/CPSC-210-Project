@@ -12,13 +12,13 @@ public class Player {
     public static final int INITIAL_KINDNESS = 0;
     public static final int INITIAL_INTIMIDATION = 0;
 
-    public static final int INITIAL_HEALTH = 0;
+    public static final int INITIAL_HEALTH = 15;
     public static final int INITIAL_CHARISMA = 50;
     public static final int INITIAL_HYGIENE = 50;
     public static final int INITIAL_INTELLIGENCE = 50;
     public static final double INITIAL_WIN_RATE = 0.50;
 
-    public static final double INITIAL_HEALTH_MODIFIER = 1.05;
+    public static final double INITIAL_HEALTH_MODIFIER = 1.1;
     public static final double INITIAL_CHARISMA_MODIFIER = 1.05;
     public static final double INITIAL_INTELLIGENCE_MODIFIER = 1.05;
     public static final double INITIAL_WIN_RATE_MODIFIER = 1.05;
