@@ -57,6 +57,7 @@ public class Main {
         System.out.println("What's your name?");
         String name = input.next();
         player = new Player(name);
+        
         do {
             for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
                 Character npc = charManager.getNewCharacters().get(x);

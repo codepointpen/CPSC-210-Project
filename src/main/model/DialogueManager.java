@@ -68,7 +68,6 @@ public class DialogueManager {
         return dialogue;
     }
 
-    // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns choice dialogue from given file number from [EVENT num
     // choice] to [END num choice]
     //          if file not found, throw exception
@@ -165,5 +164,12 @@ public class DialogueManager {
         input.close();
         return dialogue;
 
+    }
+
+    // EFFECTS: returns choice prompt from given file number from [PROMPT num
+    // choice] to [PROMPT-END num choice]
+    //          if file not found, throw exception
+    public String getPromptDialogue(File file, int num, char choice) {
+        return null;
     }
 }
