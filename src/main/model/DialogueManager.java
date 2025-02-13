@@ -148,6 +148,10 @@ public class DialogueManager {
             if (line.equals("[END " + npc.getEventCount() + choice + "]")) {
                 break;
             }
+            if (line.contains("change: ")) {
+                String change = line.substring(7);
+                changeFriendship(change, npc);
+            }
             if (record == true) {
                 if (dialogue.isEmpty()) {
                     dialogue = line;
@@ -200,6 +204,33 @@ public class DialogueManager {
 
     // EFFECTS: increases or decreases the NPC's friendship depending on the user's choice 
     public void changeFriendship(String friendship, Character npc) {
-        
+        switch (friendship) {
+            case "great":
+                npc.greatChoice();
+                break;
+            case "good":
+                npc.goodChoice();
+                break;
+            case "fair":
+                npc.fairChoice();
+                break;
+            case "questionable":
+                npc.questionableChoice();
+                break;
+            case "poor":
+                npc.poorChoice();
+                break;
+            case "bad":
+                npc.badChoice();
+                break;
+            case "horrible":
+                npc.horribleChoice();
+                break;
+        }
+    }
+
+    // EFFECTS: return player change after a non-npc event
+    public String changePlayer(File file, int num) {
+        return null;
     }
 }

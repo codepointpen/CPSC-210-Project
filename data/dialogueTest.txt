@@ -17,7 +17,7 @@ I love this weather.
 [PROMPT 1]
 1. Let's go on a walk!
 2. Wanna watch a movie?
-[PROMPT-END 1a]
+[PROMPT-END 1]
 
 [EVENT 1A]
 Sure, let's go for a walk.
@@ -35,7 +35,7 @@ This sucks. Let's go back.
 
 [PROMPT 2]
 1. I'm gonna leave. See ya.
-[PROMPT-END 2a]
+[PROMPT-END 2]
 
 [EVENT 2A]
 Yeah, sure. See you soon.

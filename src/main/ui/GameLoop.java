@@ -63,19 +63,19 @@ public class GameLoop {
                 runEvent(school, randomEvent());
                 break;
             case 2:
-                player.study();
+                runEvent(study, randomEvent());
                 break;
             case 3:
-                player.socialize();
+                runEvent(socialize, randomEvent());
                 break;
             case 4:
-                player.game();
+                runEvent(gaming, randomEvent());
                 break;
             case 5:
-                player.exercise();
+                runEvent(exercise, randomEvent());
                 break;
             case 6:
-                player.shower();
+                runEvent(shower, randomEvent());
                 break;
         }
 
