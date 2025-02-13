@@ -197,4 +197,9 @@ public class DialogueManager {
         input.close();
         return dialogue;
     }
+
+    // EFFECTS: increases or decreases the NPC's friendship depending on the user's choice 
+    public void changeFriendship(String friendship) {
+
+    }
 }
