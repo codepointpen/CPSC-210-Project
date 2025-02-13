@@ -167,23 +167,23 @@ public class Player {
     // EFFECTS: changes rankName based on rank and returns rankName
     public String getRankName(int rank) {
         if (rank >= 800) {
-            rankName = "Radiant";
+            rankName = "Ethereal";
         } else if (rank >= 700) {
-            rankName = "Immortal";
+            rankName = "Mythic";
         } else if (rank >= 600) {
-            rankName = "Ascendant";
+            rankName = "Celestial";
         } else if (rank >= 500) {
-            rankName = "Diamond";
+            rankName = "Titan";
         } else if (rank >= 400) {
-            rankName = "Platinum";
+            rankName = "Obsidian";
         } else if (rank >= 300) {
-            rankName = "Gold";
+            rankName = "Crimson";
         } else if (rank >= 200) {
-            rankName = "Silver";
+            rankName = "Sapphire";
         } else if (rank >= 100) {
-            rankName = "Bronze";
+            rankName = "Ember";
         } else {
-            rankName = "Iron";
+            rankName = "Stone";
         }
         return rankName;
 

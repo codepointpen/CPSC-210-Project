@@ -14,7 +14,7 @@ Wow, what a sunny day!
 I love this weather.
 [END 1]
 
-[PROMPT 1a]
+[PROMPT 1]
 1. Let's go on a walk!
 2. Wanna watch a movie?
 [PROMPT-END 1a]
@@ -33,7 +33,7 @@ I hate the rain.
 This sucks. Let's go back. 
 [END 2]
 
-[PROMPT 2a]
+[PROMPT 2]
 1. I'm gonna leave. See ya.
 [PROMPT-END 2a]
 

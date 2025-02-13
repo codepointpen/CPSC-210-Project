@@ -169,7 +169,7 @@ public class DialogueManager {
     // EFFECTS: returns choice prompt from given file number from [PROMPT num
     // choice] to [PROMPT-END num choice]
     //          if file not found, throw exception
-    public String getPromptDialogue(File file, int num, char choice) throws FileNotFoundException {
+    public String getPromptDialogue(File file, int num) throws FileNotFoundException {
         
         String dialogue = "";
         infile = file;
@@ -178,7 +178,7 @@ public class DialogueManager {
         boolean record = false;
         while (input.hasNextLine()) {
             String line = input.nextLine();
-            if (line.equals("[PROMPT-END " + num + choice + "]")) {
+            if (line.equals("[PROMPT-END " + num + "]")) {
                 break;
             }
             if (record == true) {
@@ -188,7 +188,7 @@ public class DialogueManager {
                     dialogue += "\r\n" + line;
                 }
             }
-            if (line.equals("[PROMPT " + num + choice + "]")) {
+            if (line.equals("[PROMPT " + num + "]")) {
                 record = true;
                 continue;
             }

@@ -87,21 +87,16 @@ public class GameLoop {
     }
 
     // EFFECTS: runs the event
+    // if file not found, throw exception
     public void runEvent(File file, int event) throws FileNotFoundException {
         String eventDialogue = text.getDialogue(file, event);
         System.out.println(eventDialogue);
 
-        System.out.println("Enter your choice (1, 2, 3, etc.):");
-        int userChoice = input.nextInt();
+    }
 
-        String choiceDialogue = text.getDialogue(file, event, userChoice);
-        System.out.println(choiceDialogue);
-
-        System.out.println("Enter your choice (1, 2, 3, etc.):");
-        userChoice = input.nextInt();
-
-        choiceDialogue = text.getDialogue(file, event, userChoice);
-        System.out.println(choiceDialogue);
+    // EFFECTS: runs the character event
+    // if file not found, throw exception
+    public void runCharacterEvent(File file, int event) throws FileNotFoundException {
 
     }
 

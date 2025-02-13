@@ -181,25 +181,25 @@ public class PlayerTest {
     @Test
     void testGetRankNameLow() {
         player.setRank(0);
-        assertEquals("Iron", player.getRankName(player.getRank()));
+        assertEquals("Stone", player.getRankName(player.getRank()));
         player.setRank(50);
-        assertEquals("Iron", player.getRankName(player.getRank()));
+        assertEquals("Stone", player.getRankName(player.getRank()));
         player.setRank(99);
-        assertEquals("Iron", player.getRankName(player.getRank()));
+        assertEquals("Stone", player.getRankName(player.getRank()));
 
         player.setRank(100);
-        assertEquals("Bronze", player.getRankName(player.getRank()));
+        assertEquals("Ember", player.getRankName(player.getRank()));
         player.setRank(150);
-        assertEquals("Bronze", player.getRankName(player.getRank()));
+        assertEquals("Ember", player.getRankName(player.getRank()));
         player.setRank(199);
-        assertEquals("Bronze", player.getRankName(player.getRank()));
+        assertEquals("Ember", player.getRankName(player.getRank()));
 
         player.setRank(200);
-        assertEquals("Silver", player.getRankName(player.getRank()));
+        assertEquals("Sapphire", player.getRankName(player.getRank()));
         player.setRank(250);
-        assertEquals("Silver", player.getRankName(player.getRank()));
+        assertEquals("Sapphire", player.getRankName(player.getRank()));
         player.setRank(299);
-        assertEquals("Silver", player.getRankName(player.getRank()));
+        assertEquals("Sapphire", player.getRankName(player.getRank()));
 
     }
 
@@ -207,25 +207,25 @@ public class PlayerTest {
     void testGetRankMed() {
         
         player.setRank(300);
-        assertEquals("Gold", player.getRankName(player.getRank()));
+        assertEquals("Crimson", player.getRankName(player.getRank()));
         player.setRank(350);
-        assertEquals("Gold", player.getRankName(player.getRank()));
+        assertEquals("Crimson", player.getRankName(player.getRank()));
         player.setRank(399);
-        assertEquals("Gold", player.getRankName(player.getRank()));
+        assertEquals("Crimson", player.getRankName(player.getRank()));
 
         player.setRank(400);
-        assertEquals("Platinum", player.getRankName(player.getRank()));
+        assertEquals("Obsidian", player.getRankName(player.getRank()));
         player.setRank(450);
-        assertEquals("Platinum", player.getRankName(player.getRank()));
+        assertEquals("Obsidian", player.getRankName(player.getRank()));
         player.setRank(499);
-        assertEquals("Platinum", player.getRankName(player.getRank()));
+        assertEquals("Obsidian", player.getRankName(player.getRank()));
 
         player.setRank(500);
-        assertEquals("Diamond", player.getRankName(player.getRank()));
+        assertEquals("Titan", player.getRankName(player.getRank()));
         player.setRank(550);
-        assertEquals("Diamond", player.getRankName(player.getRank()));
+        assertEquals("Titan", player.getRankName(player.getRank()));
         player.setRank(599);
-        assertEquals("Diamond", player.getRankName(player.getRank()));
+        assertEquals("Titan", player.getRankName(player.getRank()));
 
     }
 
@@ -233,21 +233,21 @@ public class PlayerTest {
     void testGetRankNameHigh() {
 
         player.setRank(600);
-        assertEquals("Ascendant", player.getRankName(player.getRank()));
+        assertEquals("Celestial", player.getRankName(player.getRank()));
         player.setRank(650);
-        assertEquals("Ascendant", player.getRankName(player.getRank()));
+        assertEquals("Celestial", player.getRankName(player.getRank()));
         player.setRank(699);
-        assertEquals("Ascendant", player.getRankName(player.getRank()));
+        assertEquals("Celestial", player.getRankName(player.getRank()));
 
         player.setRank(700);
-        assertEquals("Immortal", player.getRankName(player.getRank()));
+        assertEquals("Mythic", player.getRankName(player.getRank()));
         player.setRank(750);
-        assertEquals("Immortal", player.getRankName(player.getRank()));
+        assertEquals("Mythic", player.getRankName(player.getRank()));
         player.setRank(799);
-        assertEquals("Immortal", player.getRankName(player.getRank()));
+        assertEquals("Mythic", player.getRankName(player.getRank()));
 
         player.setRank(800);
-        assertEquals("Radiant", player.getRankName(player.getRank()));
+        assertEquals("Ethereal", player.getRankName(player.getRank()));
     }
 
     @Test
