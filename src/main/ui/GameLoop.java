@@ -9,6 +9,7 @@ import java.util.Scanner;
 import model.Character;
 import model.CharacterManager;
 import model.DialogueManager;
+import model.NoteFolder;
 import model.Player;
 
 public class GameLoop {
@@ -28,7 +29,7 @@ public class GameLoop {
     Random ranEvent = new Random();
 
     // EFFECTS: the main code loop for one day
-    public void dayLoop(Player player, CharacterManager charManager) throws FileNotFoundException {
+    public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder) throws FileNotFoundException {
 
         Character random = charManager.triggerCharacterEvent();
         runCharacterEvent(random);
@@ -42,7 +43,9 @@ public class GameLoop {
                 player.sleep();
             }
             if (choice == 8) {
-                // add note collection
+                System.out.println("What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
+                int noteDecision = input.nextInt();
+                notes(noteDecision, noteFolder);
             } else {
                 System.exit(0);
             }
@@ -52,8 +55,25 @@ public class GameLoop {
 
     }
 
-    // EFFECTS: add, remove, or swap collections or add, remove notes depending on user choice
-    public void note (int choice) {
+    // EFFECTS: user choice directs user to either note() method or collection() depending on whether user is dealing with a note or a collection
+    public void notes (int choice, NoteFolder noteFolder) {
+        if (choice == 1 || choice == 2 || choice == 6) { // individual note
+
+        }
+        if (choice == 3 || choice == 4 || choice == 5 || choice == 7) {
+
+        } else {
+            System.out.println("not a valid choice");
+        }
+    }
+
+    // EFFECTS: adds, removes, or edits a note depending on user choice
+    public void note(int choice) {
+
+    }
+
+    // EFFECTS: adds, removes, swaps, or edits a note collection depending on user choice
+    public void collection(int choice) {
 
     }
 

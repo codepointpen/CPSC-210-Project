@@ -8,6 +8,7 @@ import java.util.Scanner;
 import model.Character;
 import model.CharacterManager;
 import model.DialogueManager;
+import model.NoteFolder;
 import model.Player;
 
 public class Main {
@@ -22,6 +23,7 @@ public class Main {
     static GameLoop gameLoop = new GameLoop();
     static DialogueManager text = new DialogueManager();
     static CharacterManager charManager = new CharacterManager();
+    static NoteFolder noteFolder = new NoteFolder();
 
     static Character barth = new Character("Bartholomew", "intelligence", 30, bartholomew);
     static Character ev = new Character("Evie", "health", 30, evie);
@@ -63,7 +65,9 @@ public class Main {
                 Character npc = charManager.getNewCharacters().get(x);
                 charManager.checkNewCharacter(npc.getThreshold(), player, npc);
             }
-            gameLoop.dayLoop(player, charManager);
+            while(player.getEnergy() > 0) {
+                gameLoop.dayLoop(player, charManager, noteFolder);
+            }
             day++;
         } while (day < 15);
 
