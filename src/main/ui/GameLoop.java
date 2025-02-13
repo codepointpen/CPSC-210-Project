@@ -197,13 +197,4 @@ public class GameLoop {
         System.out.println(choiceDialogue);
     }
 
-    // REQUIRES: day > 0
-    // EFFECTS: checks if the day falls on a test day or a scripted event day
-    public boolean checkDay(int day) {
-        if (day == 1 || day == 6 || day == 7 || day == 10 || day == 13 || day == 14) {
-            return true;
-        }
-        return false;
-    }
-
 }
