@@ -29,28 +29,31 @@ public class GameLoop {
 
     // EFFECTS: the main code loop for one day
     public void dayLoop(Player player, CharacterManager charManager) throws FileNotFoundException {
-        // for(int x = 0; x < charManager.getNewCharacters(player, allChar).size();
-        // x++){
-        // Character npc = charManager.getNewCharacters().get(x);
-        // charManager.checkNewCharacter(npc.getThreshold(), player, npc);
-        // }
 
         Character random = charManager.triggerCharacterEvent();
         runCharacterEvent(random);
 
         System.out.println(text.getDialogue(menu, 1, 12));
         int choice = input.nextInt();
-
+        // 8. edit notes
         if (choice == 7 || choice == 0) {
             if (choice == 7) {
                 System.out.println("You go to sleep.");
                 player.sleep();
+            }
+            if (choice == 8) {
+                // add note collection
             } else {
                 System.exit(0);
             }
-        } else {
+            } else {
             action(choice, player);
         }
+
+    }
+
+    // EFFECTS: add, remove, or swap collections or add, remove notes depending on user choice
+    public void note (int choice) {
 
     }
 
@@ -60,25 +63,29 @@ public class GameLoop {
     public void action(int choice, Player player) throws FileNotFoundException {
         switch (choice) {
             case 1:
-                runEvent(school, randomEvent());
+                player.setGrade(player.getGrade() + 1 + runEvent(school, randomEvent(), player));
                 break;
             case 2:
-                runEvent(study, randomEvent());
+                player.study();
+                player.setIntelligence(player.getIntelligence() + runEvent(study, randomEvent(), player));
                 break;
             case 3:
-                runEvent(socialize, randomEvent());
+                player.socialize();
+                player.setCharisma(player.getCharisma() + runEvent(socialize, randomEvent(), player));
                 break;
             case 4:
-                runEvent(gaming, randomEvent());
+                player.game();
+                player.setRank(player.getRank() + runEvent(gaming, randomEvent(), player));
                 break;
             case 5:
-                runEvent(exercise, randomEvent());
+                player.exercise();
+                player.setHealth(player.getHealth() + runEvent(exercise, randomEvent(), player));
                 break;
             case 6:
-                runEvent(shower, randomEvent());
+                player.shower();
+                player.setHygiene(player.getHygiene() + runEvent(shower, randomEvent(), player));
                 break;
         }
-
     }
 
     // EFFECTS: chooses a random event
@@ -88,9 +95,25 @@ public class GameLoop {
 
     // EFFECTS: runs the event
     // if file not found, throw exception
-    public void runEvent(File file, int event) throws FileNotFoundException {
+    public int runEvent(File file, int event, Player player) throws FileNotFoundException {
         String eventDialogue = text.getDialogue(file, event);
         System.out.println(eventDialogue);
+        int mod = 0;
+
+        String change = text.changePlayer(file, event);
+        switch (change) {
+            case "norm":
+                mod = 1;
+                break;
+            case "good":
+                mod = 5;
+                break;
+            case "bad":
+                mod = -5;
+                break;
+        }
+
+        return mod;
 
     }
 
