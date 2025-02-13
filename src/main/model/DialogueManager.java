@@ -199,7 +199,7 @@ public class DialogueManager {
     }
 
     // EFFECTS: increases or decreases the NPC's friendship depending on the user's choice 
-    public void changeFriendship(String friendship) {
-
+    public void changeFriendship(String friendship, Character npc) {
+        
     }
 }

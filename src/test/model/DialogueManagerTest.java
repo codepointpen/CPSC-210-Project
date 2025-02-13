@@ -168,4 +168,31 @@ public class DialogueManagerTest {
         assertEquals("", dialogue.get(2));
     }
 
+    @Test
+    void testChangeFriendship() {
+        assertEquals(0, npc.getFriendship());
+        dialogueManager.changeFriendship("", npc);
+        assertEquals(0, npc.getFriendship());
+        dialogueManager.changeFriendship("does not exist", npc);
+        assertEquals(0, npc.getFriendship());
+        dialogueManager.changeFriendship("great", npc);
+        assertEquals(30, npc.getFriendship());
+        npc.setFriendship(0);
+        dialogueManager.changeFriendship("good", npc);
+        assertEquals(20, npc.getFriendship());
+        npc.setFriendship(0);
+        dialogueManager.changeFriendship("fair", npc);
+        assertEquals(10, npc.getFriendship());
+        npc.setFriendship(0);
+        dialogueManager.changeFriendship("questionable", npc);
+        assertEquals(-10, npc.getFriendship());
+        npc.setFriendship(0);
+        dialogueManager.changeFriendship("bad", npc);
+        assertEquals(-20, npc.getFriendship());
+        npc.setFriendship(0);
+        dialogueManager.changeFriendship("horrible", npc);
+        assertEquals(-30, npc.getFriendship());
+        
+    }
+
 }
