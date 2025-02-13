@@ -29,7 +29,8 @@ public class GameLoop {
     Random ranEvent = new Random();
 
     // EFFECTS: the main code loop for one day
-    public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder) throws FileNotFoundException {
+    public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder)
+            throws FileNotFoundException {
 
         Character random = charManager.triggerCharacterEvent();
         runCharacterEvent(random);
@@ -43,20 +44,37 @@ public class GameLoop {
                 player.sleep();
             }
             if (choice == 8) {
-                System.out.println("What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
+                System.out.println(
+                        "What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
                 int noteDecision = input.nextInt();
                 notes(noteDecision, noteFolder);
+            }
+            if (choice == 9) {
+                System.out.println("What would you like to do?\r\n1. view collections 2. view notes ");
+                int noteDecision = input.nextInt();
+
             } else {
                 System.exit(0);
             }
-            } else {
+        } else {
             action(choice, player);
         }
 
     }
 
-    // EFFECTS: user choice directs user to either note() method or collection() depending on whether user is dealing with a note or a collection
-    public void notes (int choice, NoteFolder noteFolder) {
+    // EFFECTS: displays a particular note
+    public void displayNote() {
+
+    }
+
+    // EFFECTS: displays all collections
+    public void displayCollection() {
+
+    }
+
+    // EFFECTS: user choice directs user to either note() method or collection()
+    // depending on whether user is dealing with a note or a collection
+    public void notes(int choice, NoteFolder noteFolder) {
         if (choice == 1 || choice == 2 || choice == 6) {
             note(choice, noteFolder);
         }
@@ -71,9 +89,9 @@ public class GameLoop {
     public void note(int choice, NoteFolder noteFolder) {
         int index = -1;
         System.out.println("enter the collection index that you wish to alter: ");
-            do {
-                index = input.nextInt();
-            } while(index < noteFolder.getFolder().size() || index >= 0);
+        do {
+            index = input.nextInt();
+        } while (index < noteFolder.getFolder().size() || index >= 0);
         if (choice == 1) {
             System.out.println("enter the title of the new note: ");
             String title = input.next();
@@ -83,9 +101,9 @@ public class GameLoop {
         }
         int noteIndex = -1;
         System.out.println("enter the note index: ");
-            do {
-                noteIndex = input.nextInt();
-            } while(noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0);
+        do {
+            noteIndex = input.nextInt();
+        } while (noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0);
         if (choice == 2) {
             noteFolder.getFolder().get(index).removeNote(noteIndex);
         } else {
@@ -95,7 +113,8 @@ public class GameLoop {
         }
     }
 
-    // EFFECTS: adds, removes, swaps, or edits a note collection depending on user choice
+    // EFFECTS: adds, removes, swaps, or edits a note collection depending on user
+    // choice
     public void collection(int choice, NoteFolder noteFolder) {
         int index = -1;
         if (choice == 3) {
@@ -104,9 +123,9 @@ public class GameLoop {
             noteFolder.addCollection(title);
         }
         System.out.println("enter the collection index that you wish to alter: ");
-            do {
-                index = input.nextInt();
-            } while(index < noteFolder.getFolder().size() || index >= 0);
+        do {
+            index = input.nextInt();
+        } while (index < noteFolder.getFolder().size() || index >= 0);
         if (choice == 4) {
             noteFolder.removeCollection(index);
         }
@@ -115,7 +134,7 @@ public class GameLoop {
             System.out.println("enter the second collection index that you wish to swap with the first: ");
             do {
                 secondIndex = input.nextInt();
-            } while(secondIndex < noteFolder.getFolder().size() || secondIndex >= 0);
+            } while (secondIndex < noteFolder.getFolder().size() || secondIndex >= 0);
             noteFolder.swapCollectionOrder(index, secondIndex);
         } else {
             System.out.println("enter the new title of the collection: ");

@@ -8,9 +8,7 @@
    5. exercise
    6. shower
    7. sleep
-   8. add note collection
-   9. add note
-   10. view note collection
-   11. view note
+   8. alter notes
+   9. view notes
    0. leave the game
 -------------------------------------
