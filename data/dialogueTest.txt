@@ -47,3 +47,8 @@ I'm starving!
 There's a new resturant that just opened.
 Let's go!
 [END 3]
+
+
+1 change: norm
+2 change: good
+3 change: bad

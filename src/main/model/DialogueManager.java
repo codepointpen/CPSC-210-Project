@@ -148,8 +148,8 @@ public class DialogueManager {
             if (line.equals("[END " + npc.getEventCount() + choice + "]")) {
                 break;
             }
-            if (line.contains("change: ")) {
-                String change = line.substring(7);
+            if (line.contains(npc.getEventCount() + " change: ")) {
+                String change = line.substring(10);
                 changeFriendship(change, npc);
             }
             if (record == true) {
@@ -230,7 +230,8 @@ public class DialogueManager {
     }
 
     // EFFECTS: return player change after a non-npc event
-    public String changePlayer(File file, int num) {
+    //          if file not found, throw exception
+    public String changePlayer(File file, int num) throws FileNotFoundException {
         return null;
     }
 }

@@ -198,4 +198,12 @@ public class DialogueManagerTest {
         
     }
 
+    @Test
+    void testChangePlayer() throws FileNotFoundException {
+        assertEquals("norm", dialogueManager.changePlayer(testFile, 1));
+        assertEquals("", dialogueManager.changePlayer(testFile, 4));
+        assertEquals("good", dialogueManager.changePlayer(testFile, 2));
+        assertEquals("bad", dialogueManager.changePlayer(testFile, 3));
+    }
+
 }
