@@ -36,7 +36,7 @@ public class GameLoop {
         // }
 
         Character random = charManager.triggerCharacterEvent();
-        System.out.println(text.getDialogue(random, random.getEvents(), 'a')); // come back to this!
+        runCharacterEvent(random);
 
         System.out.println(text.getDialogue(menu, 1, 12));
         int choice = input.nextInt();
@@ -96,8 +96,16 @@ public class GameLoop {
 
     // EFFECTS: runs the character event
     // if file not found, throw exception
-    public void runCharacterEvent(File file, int event) throws FileNotFoundException {
+    public void runCharacterEvent(Character character) throws FileNotFoundException {
+        String eventDialogue = text.getDialogue(character, character.getEvents());
+        System.out.println(eventDialogue);
 
+        String promptDialogue = text.getPromptDialogue(character.getEvents(), character.getEventCount());
+        System.out.println(promptDialogue);
+
+        char userChoice = input.next().charAt(0);
+        String choiceDialogue = text.getDialogue(character.getEvents(), character.getEventCount(), userChoice);
+        System.out.println(choiceDialogue);
     }
 
     // REQUIRES: day > 0
