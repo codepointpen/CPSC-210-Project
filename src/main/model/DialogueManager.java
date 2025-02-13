@@ -232,6 +232,18 @@ public class DialogueManager {
     // EFFECTS: return player change after a non-npc event
     //          if file not found, throw exception
     public String changePlayer(File file, int num) throws FileNotFoundException {
-        return null;
+        String change = "";
+        infile = file;
+        Scanner input = new Scanner(infile);
+
+        while (input.hasNextLine()) {
+            String line = input.nextLine();
+            if (line.contains(num + " change: ")) {
+                change = line.substring(10);
+                break;
+            }
+        }
+        input.close();
+        return change;
     }
 }
