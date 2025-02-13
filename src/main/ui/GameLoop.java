@@ -9,6 +9,8 @@ import java.util.Scanner;
 import model.Character;
 import model.CharacterManager;
 import model.DialogueManager;
+import model.Note;
+import model.NoteCollection;
 import model.NoteFolder;
 import model.Player;
 
@@ -34,10 +36,8 @@ public class GameLoop {
 
         Character random = charManager.triggerCharacterEvent();
         runCharacterEvent(random);
-
-        System.out.println(text.getDialogue(menu, 1, 12));
+        System.out.println(text.getDialogue(menu, 1, 14));
         int choice = input.nextInt();
-        // 8. edit notes
         if (choice == 7 || choice == 0) {
             if (choice == 7) {
                 System.out.println("You go to sleep.");
@@ -52,7 +52,7 @@ public class GameLoop {
             if (choice == 9) {
                 System.out.println("What would you like to do?\r\n1. view collections 2. view notes ");
                 int noteDecision = input.nextInt();
-
+                displayNote(noteDecision, noteFolder);
             } else {
                 System.exit(0);
             }
@@ -62,15 +62,33 @@ public class GameLoop {
 
     }
 
-    // EFFECTS: displays a particular note
-    public void displayNote() {
+    // EFFECTS: displays all notes in a collection OR all collection titles depending on user choice
+    public void displayNote(int choice, NoteFolder noteFolder) {
+        if(choice == 1) {
+            int collectionIndex = -1; 
+            System.out.println("which note collection would you like to view? ");
+            do {
+                collectionIndex = input.nextInt();
+            } while (collectionIndex < noteFolder.getFolder().size() || collectionIndex >= 0);
+            for(int x = 0; x < noteFolder.getFolder().get(collectionIndex).getCollection().size(); x++) {
+                Note note = noteFolder.getFolder().get(collectionIndex).getCollection().get(x);
+                System.out.println("note " + x + " title: " + note.getTitle());
+                System.out.println("note " + x + " collection: " + note.getContent());
+                System.out.println();
+            }
+        }
+        if(choice == 2) {
+            for(int x = 0; x < noteFolder.getFolder().size(); x++) {
+                NoteCollection collection = noteFolder.getFolder().get(x);
+                System.out.println("collection " + x + ": " + collection.getTitle());
+            }
+        } else {
+            System.out.println("not a valid choice");
+        }
 
     }
 
-    // EFFECTS: displays all collections
-    public void displayCollection() {
-
-    }
+    
 
     // EFFECTS: user choice directs user to either note() method or collection()
     // depending on whether user is dealing with a note or a collection
