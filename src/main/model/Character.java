@@ -6,7 +6,7 @@ import java.io.File;
 // Character class represents a non-playable character (NPC) with a name, trait, file of events,
 // and friendship level. Manages the character progression through events and interactions with the player based on
 // the user's choices during events. 
-  
+//
 // Attributes:
 // - name: The character's name.
 // - trait: A unique trait or characteristic of the character.
@@ -14,7 +14,7 @@ import java.io.File;
 // - eventCounter: The number of events that have occurred with the character.
 // - threshold: A value that determines when certain events can occur or conditions are met.
 // - events: A file containing the events associated with this character.
- 
+//
 // Methods:
 // - nextEvent: Advances the event counter by one
 // - setEvent: Sets the event counter to a specific value

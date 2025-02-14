@@ -39,7 +39,7 @@ public class GameLoop {
     Random ranEvent = new Random();
 
     // EFFECTS: the main code loop for one day
-    public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder)
+    public int dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder, int day)
             throws IOException {
         System.out.println(text.getDialogue(menu, 1, 14));
         try {
@@ -48,6 +48,7 @@ public class GameLoop {
                 if (choice == 7) {
                     System.out.println("You go to sleep.");
                     player.sleep();
+                    return day++;
                 } else if (choice == 8) {
                     System.out.println(text.getDialogue(menu, 16, 26));
                     notes(input.nextInt(), noteFolder); // user choice is next input
@@ -62,8 +63,34 @@ public class GameLoop {
             }
         } catch (Exception e) {
             System.out.println("not a valid input. please try again.");
-            dayLoop(player, charManager, noteFolder);
+            dayLoop(player, charManager, noteFolder, day);
         }
+        return day;
+    }
+
+    // EFFECTS: player sleeps and replenishes energy to full
+    public void triggerSleep() {
+
+    }
+
+    // EFFECTS: displays note menu options and triggers note options
+    public void handleNotes() {
+
+    }
+
+    // EFFECTS: displays viewing note/collection menu options and triggers displaying them
+    public void handleViewingNotes() {
+
+    }
+
+    // EFFECTS: displays player stats 
+    public void displayPlayerStats() {
+
+    }
+
+    // EFFECTS: displays all met characters friendship levels
+    public void displayPlayerFriendship() {
+
     }
 
     // EFFECTS: displays all notes in a collection OR all collection titles
