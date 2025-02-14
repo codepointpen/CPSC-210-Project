@@ -2,6 +2,16 @@ package model;
 
 import java.util.ArrayList;
 
+// NoteFolder represents a folder of NoteCollection objects, AKA a list of NoteCollections.
+//
+// Attributes:
+// - noteFolder: A list of NoteCollection objects within the folder.
+//
+// Methods:
+// - getFolder: Returns the list of NoteCollection objects in the folder.
+// - addCollection: Adds a new NoteCollection with a given title to the folder.
+// - removeCollection: Removes a NoteCollection from the folder at a specified index.
+// - swapCollectionOrder: Swaps the positions of two NoteCollections in the folder based on their indices.
 public class NoteFolder {
     private ArrayList<NoteCollection> noteFolder;
 

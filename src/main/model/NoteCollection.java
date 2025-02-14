@@ -2,6 +2,19 @@ package model;
 
 import java.util.ArrayList;
 
+// NoteCollection represents a collection of notes, each with a title and a list of Notes. 
+//
+// Attributes:
+// - title: The title of the note collection.
+// - noteCollection: A list of Note objects that are part of the collection.
+//
+// Methods:
+// - getTitle: Returns the title of the note collection.
+// - getCollection: Returns the list of notes in the collection.
+// - addNote: Adds a new note with a given title and content to the collection.
+// - removeNote: Removes a note from the collection at a specified index.
+// - replaceTitle: Replaces the title of the collection with a new title.
+// - swapNoteOrder: Swaps the positions of two notes in the collection based on their indices.
 public class NoteCollection {
     private ArrayList<Note> noteCollection;
     private String title;

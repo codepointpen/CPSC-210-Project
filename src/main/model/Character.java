@@ -2,6 +2,27 @@ package model;
 
 import java.io.File;
 
+
+// Character class represents a non-playable character (NPC) with a name, trait, file of events,
+// and friendship level. Manages the character progression through events and interactions with the player based on
+// the user's choices during events. 
+  
+// Attributes:
+// - name: The character's name.
+// - trait: A unique trait or characteristic of the character.
+// - friendship: The current friendship level with the player, which is bounded between -50 and 100.
+// - eventCounter: The number of events that have occurred with the character.
+// - threshold: A value that determines when certain events can occur or conditions are met.
+// - events: A file containing the events associated with this character.
+ 
+// Methods:
+// - nextEvent: Advances the event counter by one
+// - setEvent: Sets the event counter to a specific value
+// - greatChoice, goodChoice, fairChoice, questionableChoice, poorChoice, badChoice, horribleChoice: 
+//   Methods for modifying the character's friendship based on player choices
+// - resetFriendship: Resets the character's friendship level to the initial value
+// - setFriendship: Manually setting the friendship level, ensuring it stays within the valid range
+ 
 public class Character {
 
     public static final int INITIAL_FRIENDSHIP = 0;

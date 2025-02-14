@@ -14,6 +14,14 @@ import model.NoteCollection;
 import model.NoteFolder;
 import model.Player;
 
+// GameLoop is the main class that runs the daily cycle in the game. It handles user input,
+// player actions, and manages interactions with characters and events. 
+// It includes methods for choosing and executing actions like studying, gaming, socializing, etc. 
+// The class also manages the player's notes and collections, allowing them to view, edit, 
+// or create new notes and collections. 
+//
+// Each action taken by the player triggers a series of events, which can modify player stats 
+// based on random outcomes. The loop continues until the player chooses to sleep or exit the game.
 public class GameLoop {
     Scanner input = new Scanner(System.in);
     Random random = new Random();

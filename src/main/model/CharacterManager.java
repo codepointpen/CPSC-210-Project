@@ -3,6 +3,22 @@ package model;
 import java.util.ArrayList;
 import java.util.Random;
 
+// CharacterManager class is responsible for managing the NPCs (non-playable characters)
+// in the game, handling their progression, unlocking based on the player's stats, and
+// tracking which characters have been met. It also randomly selects characters the player
+// has already met.
+//
+// Attributes:
+// - newCharacters: A list of NPCs that the player has not yet met, excluding those already in metCharacters
+// - metCharacters: A list of NPCs that the player has encountered based on meeting certain thresholds
+//
+// Methods:
+// - getNewCharacters: Returns the list of NPCs that the player has not met yet, excluding those already met
+// - getPlayerStat: Returns the player's stat corresponding to a given NPC trait (e.g., intelligence, charisma)
+// - checkNewCharacter: Checks if an NPC is unlocked based on the player's stat and adds it to metCharacters if applicable
+// - triggerCharacterEvent: Randomly selects a character from the metCharacters list and returns it for an event
+// - getMetCharacters: Returns the list of NPCs the player has met
+// - addMetCharacters: Adds a new NPC to the metCharacters list after they have been encountered
 public class CharacterManager {
     private ArrayList<Character> newCharacters;
     private ArrayList<Character> metCharacters;

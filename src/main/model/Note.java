@@ -1,5 +1,17 @@
 package model;
 
+// A simple note with a title and content. 
+//
+// Attributes:
+// - title: The title of the note.
+// - content: The content of the note, which can be modified or added to.
+//
+// Methods:
+// - getTitle: Returns the title of the note.
+// - getContent: Returns the content of the note.
+// - addContent: Adds new content to the existing content, formatted as a bullet point.
+// - replaceTitle: Replaces the note’s title with a new title.
+// - replaceContent: Replaces the note’s content with new content.
 public class Note {
     private String title;
     private String content;

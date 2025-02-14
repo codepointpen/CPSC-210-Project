@@ -7,6 +7,22 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Scanner;
 
+// DialogueManager retrieves dialogue for various NPC events, choices, and prompts via file streaming.
+// It supports fetching general dialogue, choice-based dialogue, and NPC-specific
+// event dialogue from a given file. The class is designed to parse dialogue files with structured
+// tags, such as [EVENT num], [END num], and [PROMPT num], and can return appropriate dialogue 
+// based on the player’s choices or NPC events. It also modifies NPC friendship levels based on 
+// dialogue choices and allows for changes to the player’s stats from non-NPC events.
+//
+// Attributes:
+// - infile: The file from which the dialogue is read.
+//
+// Methods:
+// - getDialogue (overloaded): Retrieves general, event-specific, npc-specific, or choice-specific dialogue
+//   from a file, with various options for selecting specific ranges of lines or event numbers.
+// - getPromptDialogue: Retrieves dialogue prompts for a given event number.
+// - changeFriendship: Modifies the NPC’s friendship based on a specific choice (e.g., "great", "poor").
+// - changePlayer: Retrieves changes to the player's stats from a non-NPC event based on a file input.
 public class DialogueManager {
 
     private File infile;

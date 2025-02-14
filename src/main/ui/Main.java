@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
-//import java.util.Random;
 import java.util.Scanner;
 import model.Character;
 import model.CharacterManager;
@@ -12,6 +11,13 @@ import model.DialogueManager;
 import model.NoteFolder;
 import model.Player;
 
+// Main is what initiates all the code, responsible for initializing and running the game loop. 
+// It sets up the characters, handles the player's introduction, and progresses through 
+// the daily cycle of the game. The game progresses over a series of days, during which the 
+// player interacts with different characters and performs various actions. At the end of the 
+// game, the player’s performance is evaluated.
+//
+// After 14 days, the player gets an ending based on their stats.
 public class Main {
     static File general = new File("data\\introAndEnding.txt");
     static File bartholomew = new File("data\\charBartholomew.txt");

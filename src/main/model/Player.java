@@ -2,6 +2,22 @@ package model;
 
 import java.util.Random;
 
+// Player represents a playable character in the game with various attributes 
+// related to their energy, grades, rank, and personal stats such as health, charisma, hygiene, 
+// intelligence, kindness, and intimidation. The player can perform various actions, such as studying, 
+// gaming, socializing, and exercising, which affect their attributes. The player also has a rank 
+// based on performance in the game, with modifiers that increase as the player progresses.
+//
+// Attributes:
+// - Constants for initial player values (e.g., energy, grades, win rate).
+// - Various attributes representing the player's energy, grades, rank, and skills (health, charisma, etc.)
+// - Modifiers for stats that affect how attributes increase (e.g., healthMod, charismaMod).
+// - Random objects for simulating randomness in game outcomes (e.g., rank changes, win/loss outcomes).
+//
+// Methods:
+// - Actions like study, game, socialize, shower, and exercise that modify the player's attributes.
+// - Methods to get and set player attributes with validation and capping.
+// - A method to determine the player's rank name based on their current rank.
 public class Player {
 
     public static final int INITIAL_ENERGY = 100;
