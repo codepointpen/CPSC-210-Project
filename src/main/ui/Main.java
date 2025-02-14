@@ -58,23 +58,29 @@ public class Main {
         setUp();
         Random random = new Random();
         Player player;
-        charManager.addMetCharacters(ow);
-        charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size())));
-        int day = 1;
+        initializeCharacters(random);
+
         String name = intro();
         player = new Player(name);
 
+        startGame(player);
+    }
+
+    // EFFECTS: initializes characters that the player will meet during the game
+    public static void initializeCharacters(Random random) {
+        charManager.addMetCharacters(ow);
+        charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size())));
+    }
+
+    // EFFECTS: starts the main game loop; iterates through it 14 times and an ending is reached
+    public static void startGame(Player player) throws IOException {
+        int day = 1;
+
         System.out.println("Time to start the day!\r\n");
         do {
-            for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
-                Character npc = charManager.getNewCharacters().get(x);
-                charManager.checkNewCharacter(npc.getThreshold(), player, npc);
-            }
+            processNewCharacters(player);
             do {
-                Character randomChar = charManager.triggerCharacterEvent();
-                gameLoop.runCharacterEvent(randomChar);
-                System.out.println("-------------------------------------\r\n" + "               day: " + day);
-                gameLoop.dayLoop(player, charManager, noteFolder);
+                processDailyEvents(player, day);
             } while (player.getEnergy() > 0);
             day++;
         } while (day < 15);
@@ -82,24 +88,20 @@ public class Main {
         System.out.println("You beat the game!");
     }
 
-    // EFFECTS: initializes characters that the player will meet during the game
-    public static void initializeCharacters(Random random) {
-
-    }
-
-    // EFFECTS: starts the main game loop; iterates through it 14 times and an ending is reached
-    public static void startGame(Player player) throws IOException {
-
-    }
-
     // EFFECTS: checks for any new characters the user might meet
-    public static void processNewCharacters() {
-
+    public static void processNewCharacters(Player player) {
+        for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
+            Character npc = charManager.getNewCharacters().get(x);
+            charManager.checkNewCharacter(npc.getThreshold(), player, npc);
+        }
     }
 
     // EFFECTS: generates a random daily event every new day
-    public static void processDailyEvents() {
-
+    public static void processDailyEvents(Player player, int day) throws IOException {
+        Character randomChar = charManager.triggerCharacterEvent();
+        gameLoop.runCharacterEvent(randomChar);
+        System.out.println("-------------------------------------\r\n" + "               day: " + day);
+        gameLoop.dayLoop(player, charManager, noteFolder);
     }
 
     // EFFECTS: chooses and displays the ending based on the player's final stats
