@@ -82,8 +82,28 @@ public class Main {
         System.out.println("You beat the game!");
     }
 
+    // EFFECTS: initializes characters that the player will meet during the game
+    public static void initializeCharacters(Random random) {
+
+    }
+
+    // EFFECTS: starts the main game loop; iterates through it 14 times and an ending is reached
+    public static void startGame(Player player) throws IOException {
+
+    }
+
+    // EFFECTS: checks for any new characters the user might meet
+    public static void processNewCharacters() {
+
+    }
+
+    // EFFECTS: generates a random daily event every new day
+    public static void processDailyEvents() {
+
+    }
+
     // EFFECTS: chooses and displays the ending based on the player's final stats
-    public void ending(Player player) {
+    public static void ending(Player player) {
 
     }
 
