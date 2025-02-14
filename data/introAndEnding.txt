@@ -1,0 +1,40 @@
+[EVENT 0]
+You open your eyes to a blaring alarm. Rubbing the sleep from your eyes, you check the time: 7:00 AM. 
+Without a second thought, you start to tuck yourself back in. 7:00 in the morning is far too early for anyone to be awake, 
+much less someone as revered as the great...
+The great...
+Wait... in a moment of weakness, it appears you have forgotten your name.
+
+Who are you again?
+[END 0]
+
+[EVENT 1]
+You don't know what came over you, but everything comes flooding back. An email, in particular, comes to mind.
+
+From - uofbarry@uofb.ca
+To - johnvis@gmail.com
+Subject - Class Standing
+
+Respected sir,
+
+We have reviewed your class standing this semester, and you are at risk of scholarship probation. 
+In order to remain on the Grand Oak Academic Tuition Scholarship for Troubled Youth, your class standing must be in the top 5% 
+of the Year 2 class of 20XX. Currently, you're in the top 20%. If you fail the next review, your scholarship will be revoked.
+
+If you have any questions or concerns, you can contact Professor Chamber at toasteruofbchamber@uofb.ca. 
+
+Best wishes,
+University of Barry
+
+[This is an automated message sent by an algorithm. Do not reply.]
+
+"Noo..."
+
+Essentially, you'll have to stop skipping class. 
+
+"Noooooooooo..."
+
+Better start today. Off you go!
+
+"NOOOOOOOOOOOOOOO!!!"
+[END 1]

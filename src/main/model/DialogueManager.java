@@ -1,7 +1,10 @@
 package model;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class DialogueManager {
@@ -11,16 +14,18 @@ public class DialogueManager {
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from lines start to
     // end
-    //          if file not found, throw exception
-    public String getDialogue(File file, int start, int end) throws FileNotFoundException {
+    // if file not found, throw exception
+    public String getDialogue(File file, int start, int end) throws IOException {
 
         String dialogue = "";
         infile = file;
-        Scanner input = new Scanner(infile);
+
+        BufferedReader input = new BufferedReader(new FileReader(infile));
 
         int currentLine = 0;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
+            // String line = input.readLine();
             if (currentLine >= start && currentLine <= end) {
                 if (dialogue.isEmpty()) {
                     dialogue = line;
@@ -38,16 +43,17 @@ public class DialogueManager {
     // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from [EVENT num] to
     // [END num]
-    //          if file not found, throw exception
-    public String getDialogue(File file, int num) throws FileNotFoundException {
+    // if file not found, throw exception
+    public String getDialogue(File file, int num) throws IOException {
 
         String dialogue = "";
         infile = file;
-        Scanner input = new Scanner(infile);
+        BufferedReader input = new BufferedReader(new FileReader(infile));
 
         boolean record = false;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
+            // String line = input.readLine();
             if (line.equals("[END " + num + "]")) {
                 break;
             }
@@ -70,16 +76,17 @@ public class DialogueManager {
 
     // EFFECTS: returns choice dialogue from given file number from [EVENT num
     // choice] to [END num choice]
-    //          if file not found, throw exception
-    public String getDialogue(File file, int num, char choice) throws FileNotFoundException {
+    // if file not found, throw exception
+    public String getDialogue(File file, int num, char choice) throws IOException {
 
         String dialogue = "";
         infile = file;
-        Scanner input = new Scanner(infile);
+        BufferedReader input = new BufferedReader(new FileReader(infile));
 
         boolean record = false;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
+            // String line = input.readLine();
             if (line.equals("[END " + num + choice + "]")) {
                 break;
             }
@@ -102,16 +109,17 @@ public class DialogueManager {
 
     // EFFECTS: returns npc event dialogue from given file number from [EVENT
     // npc.getEventCount()] to [END npc.getEventCount()]
-    //          if file not found, throw exception
-    public String getDialogue(Character npc, File file) throws FileNotFoundException {
+    // if file not found, throw exception
+    public String getDialogue(Character npc, File file) throws IOException {
 
         String dialogue = "";
         infile = file;
-        Scanner input = new Scanner(infile);
+        BufferedReader input = new BufferedReader(new FileReader(infile));
 
         boolean record = false;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
+            // String line = input.readLine();
             if (line.equals("[END " + npc.getEventCount() + "]")) {
                 break;
             }
@@ -135,36 +143,28 @@ public class DialogueManager {
 
     // EFFECTS: returns npc event dialogue from given file number from [EVENT
     // npc.getEventCount() choice] to [END npc.getEventCount() choice]
-    //          if file not found, throw exception
-    public String getDialogue(Character npc, File file, char choice) throws FileNotFoundException {
-
+    // if file not found, throw exception
+    public String getDialogue(Character npc, File file, char choice) throws IOException {
         String dialogue = "";
-        infile = file;
-        Scanner input = new Scanner(infile);
-
+        BufferedReader input = new BufferedReader(new FileReader(file));
         boolean record = false;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
             if (line.equals("[END " + npc.getEventCount() + choice + "]")) {
                 break;
             }
             if (line.contains(npc.getEventCount() + " change: ")) {
-                String change = line.substring(10);
-                changeFriendship(change, npc);
+                changeFriendship(line.substring(10), npc); // get the string AFTER npc.getEventCount() + " change: "
             }
             if (record == true) {
-                if (dialogue.isEmpty()) {
-                    dialogue = line;
-                } else {
-                    dialogue += "\r\n" + line;
-                }
+                // had to change if statement structure to keep the method within 25 lines long
+                String addedDialogue = (dialogue.isEmpty() ? line : "\r\n" + line); 
+                dialogue += addedDialogue; 
             }
             if (line.equals("[EVENT " + npc.getEventCount() + choice + "]")) {
                 record = true;
-                continue;
             }
         }
-
         input.close();
         return dialogue;
 
@@ -172,16 +172,15 @@ public class DialogueManager {
 
     // EFFECTS: returns choice prompt from given file number from [PROMPT num
     // choice] to [PROMPT-END num choice]
-    //          if file not found, throw exception
-    public String getPromptDialogue(File file, int num) throws FileNotFoundException {
-        
+    // if file not found, throw exception
+    public String getPromptDialogue(File file, int num) throws IOException {
         String dialogue = "";
         infile = file;
-        Scanner input = new Scanner(infile);
+        BufferedReader input = new BufferedReader(new FileReader(infile));
 
         boolean record = false;
-        while (input.hasNextLine()) {
-            String line = input.nextLine();
+        String line = "";
+        while ((line = input.readLine()) != null) {
             if (line.equals("[PROMPT-END " + num + "]")) {
                 break;
             }
@@ -202,7 +201,8 @@ public class DialogueManager {
         return dialogue;
     }
 
-    // EFFECTS: increases or decreases the NPC's friendship depending on the user's choice 
+    // EFFECTS: increases or decreases the NPC's friendship depending on the user's
+    // choice
     public void changeFriendship(String friendship, Character npc) {
         switch (friendship) {
             case "great":
@@ -230,7 +230,7 @@ public class DialogueManager {
     }
 
     // EFFECTS: return player change after a non-npc event
-    //          if file not found, throw exception
+    // if file not found, throw exception
     public String changePlayer(File file, int num) throws FileNotFoundException {
         String change = "";
         infile = file;

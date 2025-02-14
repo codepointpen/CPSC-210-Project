@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 //import java.util.Random;
@@ -12,6 +13,7 @@ import model.NoteFolder;
 import model.Player;
 
 public class Main {
+    static File general = new File("data\\introAndEnding.txt");
     static File bartholomew = new File("data\\charBartholomew.txt");
     static File evie = new File("data\\charEvie.txt");
     static File danielle = new File("data\\charDanielle.txt");
@@ -49,23 +51,27 @@ public class Main {
     public static void main(String[] args) throws Exception {
         setUp();
         Random random = new Random();
-        Scanner input = new Scanner(System.in);
+        // Scanner input = new Scanner(System.in);
         Player player;
         charManager.addMetCharacters(ow);
         charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size())));
 
         int day = 1;
 
-        System.out.println("What's your name?");
-        String name = input.next();
+        String name = intro();
         player = new Player(name);
-        
+
+        System.out.println("Time to start the day!");
+        System.out.println();
+
         do {
             for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
                 Character npc = charManager.getNewCharacters().get(x);
                 charManager.checkNewCharacter(npc.getThreshold(), player, npc);
             }
-            while(player.getEnergy() > 0) {
+            while (player.getEnergy() > 0) {
+                Character randomChar = charManager.triggerCharacterEvent();
+                gameLoop.runCharacterEvent(randomChar);
                 gameLoop.dayLoop(player, charManager, noteFolder);
             }
             day++;
@@ -75,16 +81,36 @@ public class Main {
 
     }
 
-    // EFFECTS: chooses and displays the ending based on the player's final stats 
+    // EFFECTS: chooses and displays the ending based on the player's final stats
     public void ending(Player player) {
 
     }
 
-    // EFFECTS: displays the intro sequence 
-    public void intro() {
+    // EFFECTS: displays the intro sequence
+    // if file not found, throw exception
+    public static String intro() throws IOException {
+        String name = "";
+        int choice = -1;
+        Scanner input = new Scanner(System.in);
+        String firstIntro = text.getDialogue(general, 0);
+        System.out.println(firstIntro);
+        do {
+            name = input.next();
+            System.out.println("Are you sure your name is " + name + "?\r\n 1. No\r\n 2. Yes");
+            try {
+                do {
+                    choice = input.nextInt();
+                } while (!(choice == 1 || choice == 2));
+            } catch (Exception e) {
+                System.out.println("that's not a valid choice!");
+            }
+        } while (choice != 2);
 
+        System.out.println("Of course! How could you forget? The great " + name + " Johnvis!\r\n");
+        String secondIntro = text.getDialogue(general, 1);
+        System.out.println(secondIntro);
+        System.out.println();
+        return name;
     }
-
-
 
 }

@@ -1,7 +1,7 @@
 package ui;
 
 import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -32,24 +32,24 @@ public class GameLoop {
 
     // EFFECTS: the main code loop for one day
     public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder)
-            throws FileNotFoundException {
+            throws IOException {
 
-        Character random = charManager.triggerCharacterEvent();
-        runCharacterEvent(random);
+        // Character random = charManager.triggerCharacterEvent();
+        // runCharacterEvent(random);
+
         System.out.println(text.getDialogue(menu, 1, 14));
         int choice = input.nextInt();
-        if (choice == 7 || choice == 0) {
+        if (choice == 7 || choice == 0 || choice == 8) {
             if (choice == 7) {
                 System.out.println("You go to sleep.");
                 player.sleep();
-            }
-            if (choice == 8) {
+            } else if (choice == 8) {
                 System.out.println(
-                        "What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
+                        "What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n" 
+                        + "4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
                 int noteDecision = input.nextInt();
                 notes(noteDecision, noteFolder);
-            }
-            if (choice == 9) {
+            } else if (choice == 9) {
                 System.out.println("What would you like to do?\r\n1. view collections 2. view notes ");
                 int noteDecision = input.nextInt();
                 displayNote(noteDecision, noteFolder);
@@ -62,23 +62,24 @@ public class GameLoop {
 
     }
 
-    // EFFECTS: displays all notes in a collection OR all collection titles depending on user choice
+    // EFFECTS: displays all notes in a collection OR all collection titles
+    // depending on user choice
     public void displayNote(int choice, NoteFolder noteFolder) {
-        if(choice == 1) {
-            int collectionIndex = -1; 
+        if (choice == 1) {
+            int collectionIndex = -1;
             System.out.println("which note collection would you like to view? ");
             do {
                 collectionIndex = input.nextInt();
-            } while (collectionIndex < noteFolder.getFolder().size() || collectionIndex >= 0);
-            for(int x = 0; x < noteFolder.getFolder().get(collectionIndex).getCollection().size(); x++) {
+            } while (!(collectionIndex < noteFolder.getFolder().size() || collectionIndex >= 0));
+            for (int x = 0; x < noteFolder.getFolder().get(collectionIndex).getCollection().size(); x++) {
                 Note note = noteFolder.getFolder().get(collectionIndex).getCollection().get(x);
                 System.out.println("note " + x + " title: " + note.getTitle());
                 System.out.println("note " + x + " collection: " + note.getContent());
                 System.out.println();
             }
         }
-        if(choice == 2) {
-            for(int x = 0; x < noteFolder.getFolder().size(); x++) {
+        if (choice == 2) {
+            for (int x = 0; x < noteFolder.getFolder().size(); x++) {
                 NoteCollection collection = noteFolder.getFolder().get(x);
                 System.out.println("collection " + x + ": " + collection.getTitle());
             }
@@ -87,8 +88,6 @@ public class GameLoop {
         }
 
     }
-
-    
 
     // EFFECTS: user choice directs user to either note() method or collection()
     // depending on whether user is dealing with a note or a collection
@@ -109,7 +108,7 @@ public class GameLoop {
         System.out.println("enter the collection index that you wish to alter: ");
         do {
             index = input.nextInt();
-        } while (index < noteFolder.getFolder().size() || index >= 0);
+        } while (!(index < noteFolder.getFolder().size() || index >= 0));
         if (choice == 1) {
             System.out.println("enter the title of the new note: ");
             String title = input.next();
@@ -121,13 +120,13 @@ public class GameLoop {
         System.out.println("enter the note index: ");
         do {
             noteIndex = input.nextInt();
-        } while (noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0);
+        } while (!(noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0));
         if (choice == 2) {
             noteFolder.getFolder().get(index).removeNote(noteIndex);
         } else {
             System.out.println("enter the content of the new note: ");
-            String content = input.next();
-            noteFolder.getFolder().get(index).getCollection().get(noteIndex).replaceContent(content);
+            noteFolder.getFolder().get(index).getCollection().get(noteIndex).replaceContent(input.next());
+            // content is next user input!
         }
     }
 
@@ -135,59 +134,51 @@ public class GameLoop {
     // choice
     public void collection(int choice, NoteFolder noteFolder) {
         int index = -1;
+        int secondIndex;
         if (choice == 3) {
             System.out.println("enter the title of the new note collection: ");
-            String title = input.next();
-            noteFolder.addCollection(title);
-        }
-        System.out.println("enter the collection index that you wish to alter: ");
-        do {
-            index = input.nextInt();
-        } while (index < noteFolder.getFolder().size() || index >= 0);
-        if (choice == 4) {
-            noteFolder.removeCollection(index);
-        }
-        int secondIndex;
-        if (choice == 5) {
-            System.out.println("enter the second collection index that you wish to swap with the first: ");
-            do {
-                secondIndex = input.nextInt();
-            } while (secondIndex < noteFolder.getFolder().size() || secondIndex >= 0);
-            noteFolder.swapCollectionOrder(index, secondIndex);
+            noteFolder.addCollection(input.next()); // title is the next user's input
         } else {
-            System.out.println("enter the new title of the collection: ");
-            String title = input.next();
-            noteFolder.getFolder().get(index).replaceTitle(title);
+            System.out.println("enter the collection index that you wish to alter: ");
+            do {
+                index = input.nextInt();
+            } while (!(index < noteFolder.getFolder().size() || index >= 0));
+            if (choice == 4) {
+                noteFolder.removeCollection(index);
+            } else if (choice == 5) {
+                System.out.println("enter the second collection index that you wish to swap with the first: ");
+                do {
+                    secondIndex = input.nextInt();
+                } while (!(secondIndex < noteFolder.getFolder().size() || secondIndex >= 0));
+                noteFolder.swapCollectionOrder(index, secondIndex);
+            } else {
+                System.out.println("enter the new title of the collection: ");
+                noteFolder.getFolder().get(index).replaceTitle(input.next()); // title is the next user's input
+            }
         }
+
     }
 
     // EFFECTS: action
     // if file not found, throw exception
-    public void action(int choice, Player player) throws FileNotFoundException {
-        switch (choice) {
-            case 1:
-                player.setGrade(player.getGrade() + 1 + runEvent(school, randomEvent(), player));
-                break;
-            case 2:
-                player.study();
-                player.setIntelligence(player.getIntelligence() + runEvent(study, randomEvent(), player));
-                break;
-            case 3:
-                player.socialize();
-                player.setCharisma(player.getCharisma() + runEvent(socialize, randomEvent(), player));
-                break;
-            case 4:
-                player.game();
-                player.setRank(player.getRank() + runEvent(gaming, randomEvent(), player));
-                break;
-            case 5:
-                player.exercise();
-                player.setHealth(player.getHealth() + runEvent(exercise, randomEvent(), player));
-                break;
-            case 6:
-                player.shower();
-                player.setHygiene(player.getHygiene() + runEvent(shower, randomEvent(), player));
-                break;
+    public void action(int choice, Player player) throws IOException {
+        if (choice == 1) {
+            player.setGrade(player.getGrade() + 1 + runEvent(school, randomEvent(), player));
+        } else if (choice == 2) {
+            player.study();
+            player.setIntelligence(player.getIntelligence() + runEvent(study, randomEvent(), player));
+        } else if (choice == 3) {
+            player.socialize();
+            player.setCharisma(player.getCharisma() + runEvent(socialize, randomEvent(), player));
+        } else if (choice == 4) {
+            player.game();
+            player.setRank(player.getRank() + runEvent(gaming, randomEvent(), player));
+        } else if (choice == 5) {
+            player.exercise();
+            player.setHealth(player.getHealth() + runEvent(exercise, randomEvent(), player));
+        } else if (choice == 6) {
+            player.shower();
+            player.setHygiene(player.getHygiene() + runEvent(shower, randomEvent(), player));
         }
     }
 
@@ -198,7 +189,7 @@ public class GameLoop {
 
     // EFFECTS: runs the event
     // if file not found, throw exception
-    public int runEvent(File file, int event, Player player) throws FileNotFoundException {
+    public int runEvent(File file, int event, Player player) throws IOException {
         String eventDialogue = text.getDialogue(file, event);
         System.out.println(eventDialogue);
         int mod = 0;
@@ -222,7 +213,7 @@ public class GameLoop {
 
     // EFFECTS: runs the character event
     // if file not found, throw exception
-    public void runCharacterEvent(Character character) throws FileNotFoundException {
+    public void runCharacterEvent(Character character) throws IOException {
         String eventDialogue = text.getDialogue(character, character.getEvents());
         System.out.println(eventDialogue);
 
