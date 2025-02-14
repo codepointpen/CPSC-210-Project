@@ -90,8 +90,15 @@ class CharacterManagerTest {
         assertEquals(sportyNPC, npcManager.getMetCharacters().get(2));
     }
 
-    // @Test Ask TA how to write Random tests
-    // void testTriggerNPCEvent() {
+    @Test
+    void testTriggerCharacterEvent() {
+        npcManager.addMetCharacters(sportyNPC);
+        npcManager.addMetCharacters(studyNPC);
+        assertEquals(2, npcManager.getMetCharacters().size());
 
-    // }
+        Character chosenChar = npcManager.triggerCharacterEvent();
+        
+        assertTrue(chosenChar.equals(sportyNPC));
+        assertFalse(chosenChar.equals(meanNPC));
+    }
 }

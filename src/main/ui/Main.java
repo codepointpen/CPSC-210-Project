@@ -51,34 +51,29 @@ public class Main {
     public static void main(String[] args) throws Exception {
         setUp();
         Random random = new Random();
-        // Scanner input = new Scanner(System.in);
         Player player;
         charManager.addMetCharacters(ow);
         charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size())));
-
         int day = 1;
-
         String name = intro();
         player = new Player(name);
 
-        System.out.println("Time to start the day!");
-        System.out.println();
-
+        System.out.println("Time to start the day!\r\n");
         do {
             for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
                 Character npc = charManager.getNewCharacters().get(x);
                 charManager.checkNewCharacter(npc.getThreshold(), player, npc);
             }
-            while (player.getEnergy() > 0) {
+            do {
                 Character randomChar = charManager.triggerCharacterEvent();
                 gameLoop.runCharacterEvent(randomChar);
+                System.out.println("-------------------------------------\r\n" + "               day: " + day);
                 gameLoop.dayLoop(player, charManager, noteFolder);
-            }
+            } while (player.getEnergy() > 0);
             day++;
         } while (day < 15);
 
         System.out.println("You beat the game!");
-
     }
 
     // EFFECTS: chooses and displays the ending based on the player's final stats

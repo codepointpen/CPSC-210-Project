@@ -82,7 +82,6 @@ public class Player {
         }
     }
 
-    // setSeed()
     // MODIFIES: this
     // EFFECTS: increases or decreases game rank depending on win rate,
     // and winRate increases by winRateMod

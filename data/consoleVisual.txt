@@ -12,3 +12,15 @@
    9. view notes
    0. leave the game
 -------------------------------------
+
+-------------------------------------
+     what would you like to do?
+-------------------------------------
+   1. add note
+   2. remove note
+   3. add collection
+   4. remove collection
+   5. swap collection
+   6. edit note
+   7. edit collection
+-------------------------------------

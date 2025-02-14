@@ -210,4 +210,6 @@ public class CharacterTest {
     void testGetEvents() {
         assertEquals(events, npc1.getEvents());
     }
+    
+    
 }

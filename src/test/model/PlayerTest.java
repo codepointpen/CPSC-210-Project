@@ -277,6 +277,7 @@ public class PlayerTest {
         player.game();
         assertEquals(1, player.getWinRate());
         assertTrue(player.getRank() >= 470 && player.getRank() <= 530);
+
     }
 
     @Test

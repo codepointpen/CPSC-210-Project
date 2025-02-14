@@ -33,39 +33,35 @@ public class GameLoop {
     // EFFECTS: the main code loop for one day
     public void dayLoop(Player player, CharacterManager charManager, NoteFolder noteFolder)
             throws IOException {
-
-        // Character random = charManager.triggerCharacterEvent();
-        // runCharacterEvent(random);
-
         System.out.println(text.getDialogue(menu, 1, 14));
-        int choice = input.nextInt();
-        if (choice == 7 || choice == 0 || choice == 8) {
-            if (choice == 7) {
-                System.out.println("You go to sleep.");
-                player.sleep();
-            } else if (choice == 8) {
-                System.out.println(
-                        "What would you like to do?\r\n1. add note\r\n2. remove note\r\n3. add collection\r\n" 
-                        + "4. remove collection\r\n5. swap collection\r\n6. edit note\r\n7. edit collection");
-                int noteDecision = input.nextInt();
-                notes(noteDecision, noteFolder);
-            } else if (choice == 9) {
-                System.out.println("What would you like to do?\r\n1. view collections 2. view notes ");
-                int noteDecision = input.nextInt();
-                displayNote(noteDecision, noteFolder);
+        try {
+            int choice = input.nextInt();
+            if (choice == 7 || choice == 0 || choice == 8 || choice == 9) {
+                if (choice == 7) {
+                    System.out.println("You go to sleep.");
+                    player.sleep();
+                } else if (choice == 8) {
+                    System.out.println(text.getDialogue(menu, 16, 26));
+                    notes(input.nextInt(), noteFolder); // user choice is next input
+                } else if (choice == 9) {
+                    System.out.println("What would you like to do?\r\n1. view collections\r\n2. view notes ");
+                    displayNote(input.nextInt(), noteFolder); // user choice is next input
+                } else {
+                    System.exit(0);
+                }
             } else {
-                System.exit(0);
+                action(choice, player);
             }
-        } else {
-            action(choice, player);
+        } catch (Exception e) {
+            System.out.println("not a valid input. please try again.");
+            dayLoop(player, charManager, noteFolder);
         }
-
     }
 
     // EFFECTS: displays all notes in a collection OR all collection titles
     // depending on user choice
     public void displayNote(int choice, NoteFolder noteFolder) {
-        if (choice == 1) {
+        if (choice == 2) {
             int collectionIndex = -1;
             System.out.println("which note collection would you like to view? ");
             do {
@@ -77,8 +73,7 @@ public class GameLoop {
                 System.out.println("note " + x + " collection: " + note.getContent());
                 System.out.println();
             }
-        }
-        if (choice == 2) {
+        } else if (choice == 1) {
             for (int x = 0; x < noteFolder.getFolder().size(); x++) {
                 NoteCollection collection = noteFolder.getFolder().get(x);
                 System.out.println("collection " + x + ": " + collection.getTitle());
@@ -113,20 +108,20 @@ public class GameLoop {
             System.out.println("enter the title of the new note: ");
             String title = input.next();
             System.out.println("enter the content of the new note: ");
-            String content = input.next();
-            noteFolder.getFolder().get(index).addNote(title, content);
-        }
-        int noteIndex = -1;
-        System.out.println("enter the note index: ");
-        do {
-            noteIndex = input.nextInt();
-        } while (!(noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0));
-        if (choice == 2) {
-            noteFolder.getFolder().get(index).removeNote(noteIndex);
+            noteFolder.getFolder().get(index).addNote(title, input.next()); // content is the next user input!
         } else {
-            System.out.println("enter the content of the new note: ");
-            noteFolder.getFolder().get(index).getCollection().get(noteIndex).replaceContent(input.next());
-            // content is next user input!
+            int noteIndex = -1;
+            System.out.println("enter the note index: ");
+            do {
+                noteIndex = input.nextInt();
+            } while (!(noteIndex < noteFolder.getFolder().get(index).getCollection().size() || noteIndex >= 0));
+            if (choice == 2) {
+                noteFolder.getFolder().get(index).removeNote(noteIndex);
+            } else {
+                System.out.println("enter the content of the new note: ");
+                noteFolder.getFolder().get(index).getCollection().get(noteIndex).replaceContent(input.next());
+                // content is next user input!
+            }
         }
     }
 
