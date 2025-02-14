@@ -1,25 +1,25 @@
 [EVENT 0] 
-Placeholder event
+Placeholder study event
 [END 0]
 
 
 [EVENT 1]
-Placeholder event
+Placeholder study event
 [END 1]
 
 
 [EVENT 2]
-Placeholder event
+Placeholder study event
 [END 2]
 
 
 [EVENT 3]
-Placeholder event
+Placeholder study event
 [END 3]
 
 
 [EVENT 4]
-Placeholder event
+Placeholder study event
 [END 4]
 
 

@@ -1,5 +1,5 @@
 [EVENT 0]
-Placeholder introduction
+Placeholder Tyler introduction
 [END 0]
 
 [PROMPT 0]
@@ -7,115 +7,115 @@ Press any key to continue.
 [PROMPT-END 0]
 
 [EVENT 1]
-Placeholder event 1
+Placeholder Tyler event 1
 [END 1]
 
 [PROMPT 1]
-a. Placeholder
-b. Placeholder
-c. Placeholder
+a. Placeholder Tyler
+b. Placeholder Tyler
+c. Placeholder Tyler
 [PROMPT-END 1]
 
 [EVENT 1a]
-Placeholder event 1a
+Placeholder Tyler event 1a
 
 [EVENT 1b]
-Placeholder event 1b
+Placeholder Tyler event 1b
 
 [END 1b]
 
 [EVENT 1c]
-Placeholder event 1c
+Placeholder Tyler event 1c
 [END 1c]
 -
 [EVENT 2]
-Placeholder event 2
+Placeholder Tyler event 2
 [END 2]
 
 [PROMPT 2]
-a. Placeholder
-b. Placeholder
-c. Placeholder
+a. Placeholder Tyler
+b. Placeholder Tyler
+c. Placeholder Tyler
 [PROMPT-END 2]
 
 [EVENT 2a]
-Placeholder event 2a
+Placeholder Tyler event 2a
 
 [EVENT 2b]
-Placeholder event 2b
+Placeholder Tyler event 2b
 
 [END 2b]
 
 [EVENT 2c]
-Placeholder event 2c
+Placeholder Tyler event 2c
 [END 2c]
 -
 [EVENT 3]
-Placeholder event 3
+Placeholder Tyler event 3
 [END 3]
 
 [PROMPT 3]
-a. Placeholder
-b. Placeholder
-c. Placeholder
+a. Placeholder Tyler
+b. Placeholder Tyler
+c. Placeholder Tyler
 [PROMPT-END 3]
 
 [EVENT 3a]
-Placeholder event 3a
+Placeholder Tyler event 3a
 
 [EVENT 3b]
-Placeholder event 3b
+Placeholder Tyler event 3b
 
 [END 3b]
 
 [EVENT 3c]
-Placeholder event 3c
+Placeholder Tyler event 3c
 [END 3c]
 -
 [EVENT 4]
-Placeholder event 4
+Placeholder Tyler event 4
 [END 4]
 
 [PROMPT 4]
-a. Placeholder
-b. Placeholder
-c. Placeholder
+a. Placeholder Tyler
+b. Placeholder Tyler
+c. Placeholder Tyler
 [PROMPT-END 4]
 
 [EVENT 4a]
-Placeholder event 4a
+Placeholder Tyler event 4a
 
 [EVENT 4b]
-Placeholder event 4b
+Placeholder Tyler event 4b
 
 [END 4b]
 
 [EVENT 4c]
-Placeholder event 4c
+Placeholder Tyler event 4c
 [END 4c]
 -
 [EVENT 5]
-Placeholder event 5
+Placeholder Tyler event 5
 [END 5]
 
 [PROMPT 5]
-a. Placeholder
-b. Placeholder
-c. Placeholder
+a. Placeholder Tyler
+b. Placeholder Tyler
+c. Placeholder Tyler
 [PROMPT-END 5]
 
 [EVENT 5a]
-Placeholder event 5a
+Placeholder Tyler event 5a
 
 [EVENT 5b]
-Placeholder event 5b
+Placeholder Tyler event 5b
 
 [END 5b]
 
 [EVENT 5c]
-Placeholder event 5c
+Placeholder Tyler event 5c
 [END 5c]
 -
 [EVENT 6]
-Placeholder friendship break up
+Placeholder Tyler friendship break up
 [END 6]

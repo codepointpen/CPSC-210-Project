@@ -1,30 +1,30 @@
 [EVENT 0] 
-Placeholder event
+Placeholder gaming event
 [END 0]
 
 
 [EVENT 1]
-Placeholder event
+Placeholder gaming event
 [END 1]
 
 
 [EVENT 2]
-Placeholder event
+Placeholder gaming event
 [END 2]
 
 
 [EVENT 3]
-Placeholder event
+Placeholder gaming event
 [END 3]
 
 
 [EVENT 4]
-Placeholder event
+Placeholder gaming event
 [END 4]
 
 
 [EVENT 5]
-Placeholder event
+Placeholder gaming event
 [END 5]
 
 

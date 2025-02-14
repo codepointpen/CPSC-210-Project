@@ -60,7 +60,7 @@ public class Main {
         Player player;
         initializeCharacters(random);
 
-        String name = intro();
+        String name = intro(); // gets player name from intro
         player = new Player(name);
 
         startGame(player);
@@ -68,21 +68,23 @@ public class Main {
 
     // EFFECTS: initializes characters that the player will meet during the game
     public static void initializeCharacters(Random random) {
-        charManager.addMetCharacters(ow);
-        charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size())));
+        charManager.addMetCharacters(ow); // adds owen to the player's met characters (default)
+        charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size()))); // adds a random npc
     }
 
     // EFFECTS: starts the main game loop; iterates through it 14 times and an ending is reached
     public static void startGame(Player player) {
         int day = 1;
-
         System.out.println("Time to start the day!\r\n");
         try {
             do {
-                processNewCharacters(player);
+                processNewCharacters(player); // checks if there's any new characters
+                Character randomChar = charManager.triggerCharacterEvent(); // runs intro npc event
+                gameLoop.runCharacterEvent(randomChar);
                 do {
-                    day = processDailyEvents(player, day);
+                    day = processDailyEvents(player, day); // loops through the day
                 } while (player.getEnergy() > 0);
+                player.sleep(); // automatically restores player energy to max
                 day++;
             } while (day < 15);
             System.out.println("You beat the game!");
@@ -96,17 +98,15 @@ public class Main {
     // EFFECTS: checks for any new characters the user might meet
     public static void processNewCharacters(Player player) throws IOException {
         for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
-            Character npc = charManager.getNewCharacters().get(x);
-            charManager.checkNewCharacter(npc.getThreshold(), player, npc);
+            Character npc = charManager.getNewCharacters().get(x); // character at index x
+            charManager.checkNewCharacter(npc.getThreshold(), player, npc); // checks if player meets conditions
         }
-        Character randomChar = charManager.triggerCharacterEvent();
-        gameLoop.runCharacterEvent(randomChar);
     }
 
     // EFFECTS: day loops 
     public static int processDailyEvents(Player player, int day) throws IOException {
         System.out.println("-------------------------------------\r\n" + "               day: " + day);
-        return gameLoop.dayLoop(player, charManager, noteFolder, day);
+        return gameLoop.dayLoop(player, charManager, noteFolder, day); 
     }
 
     // EFFECTS: chooses and displays the ending based on the player's final stats
@@ -123,16 +123,16 @@ public class Main {
         String firstIntro = text.getDialogue(general, 0);
         System.out.println(firstIntro);
         do {
-            name = input.next();
+            name = input.next(); // user inputs the name
             System.out.println("Are you sure your name is " + name + "?\r\n 1. No\r\n 2. Yes");
             try {
                 do {
-                    choice = input.nextInt();
+                    choice = input.nextInt(); // waits for valid choice input
                 } while (!(choice == 1 || choice == 2));
             } catch (Exception e) {
-                System.out.println("that's not a valid choice!");
+                System.out.println("that's not a valid choice!"); // invalid input
             }
-        } while (choice != 2);
+        } while (choice != 2); // loops until player confirms their name
 
         System.out.println("Of course! How could you forget? The great " + name + " Johnvis!\r\n");
         String secondIntro = text.getDialogue(general, 1);

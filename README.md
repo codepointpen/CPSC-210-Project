@@ -15,6 +15,5 @@ As this project gives me a lot of creative freedom, I'm excited to mix comedic s
 This application will have the following user stories: 
 - As a user, I want to be able to create a sticky note collection and specify its name. 
 - As a user, I want to be able to create a sticky note and specify its topic and content.  
-- As a user, I want to be able to select a sticky note collection and view a list of the sticky notes, organized by topic.
-- As a user, I want to be able to select a sticky note and edit the topic or content after the note has been created.
-- As a user, I want to be able to select a sticky note and view its contents. 
+- As a user, I want to be able to select a sticky note collection and view a list of the sticky notes with all the note titles and note contents.
+- As a user, I want to be able to select a sticky note and edit the content after the note has been created.

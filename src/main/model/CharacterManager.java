@@ -15,7 +15,7 @@ import java.util.Random;
 // Methods:
 // - getNewCharacters: Returns the list of NPCs that the player has not met yet, excluding those already met
 // - getPlayerStat: Returns the player's stat corresponding to a given NPC trait (e.g., intelligence, charisma)
-// - checkNewCharacter: Checks if an NPC is unlocked based on the player's stat and adds it to metCharacters if applicable
+// - checkNewCharacter: Checks if an NPC is unlocked based on the player's stat and adds it to metCharacters
 // - triggerCharacterEvent: Randomly selects a character from the metCharacters list and returns it for an event
 // - getMetCharacters: Returns the list of NPCs the player has met
 // - addMetCharacters: Adds a new NPC to the metCharacters list after they have been encountered

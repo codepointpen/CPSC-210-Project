@@ -36,13 +36,11 @@ public class CharacterTest {
         npc1.setEvent(5);
         assertEquals(5, npc1.getEventCount());
         npc1.nextEvent();
-        assertEquals(6, npc1.getEventCount());
-        npc1.setEvent(9);
-        assertEquals(9, npc1.getEventCount());
-        npc1.setEvent(10);
-        assertEquals(10, npc1.getEventCount());
-        npc1.nextEvent();
         assertEquals(100, npc1.getEventCount());
+        npc1.setEvent(3);
+        assertEquals(3, npc1.getEventCount());
+        npc1.nextEvent();
+        assertEquals(4, npc1.getEventCount());
 
     }
 

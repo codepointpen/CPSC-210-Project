@@ -56,7 +56,6 @@ public class DialogueManager {
         return dialogue;
     }
 
-    // REQUIRES: start, end >= 0 and start, end <= number of lines in the given file
     // EFFECTS: returns general dialogue from given file number from [EVENT num] to
     // [END num]
     // if file not found, throw exception
@@ -217,6 +216,7 @@ public class DialogueManager {
         return dialogue;
     }
 
+    // MODIFIES: npc 
     // EFFECTS: increases or decreases the NPC's friendship depending on the user's
     // choice
     public void changeFriendship(String friendship, Character npc) {

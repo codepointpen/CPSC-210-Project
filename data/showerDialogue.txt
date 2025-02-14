@@ -1,48 +1,48 @@
 [EVENT 0] 
-Placeholder event
+Placeholder shower event
 [END 0]
 
 
 [EVENT 1]
-Placeholder event
+Placeholder shower event
 [END 1]
 
 
 [EVENT 2]
-Placeholder event
+Placeholder shower event
 [END 2]
 
 
 [EVENT 3]
-Placeholder event
+Placeholder shower event
 [END 3]
 
 
 [EVENT 4]
-Placeholder event
+Placeholder shower event
 [END 4]
 
 
 [EVENT 5]
-Placeholder event
+Placeholder shower event
 [END 5]
 
 
 [EVENT 6]
-Placeholder event
+Placeholder shower event
 [END 6]
 
 
 [EVENT 7]
-Placeholder event
+Placeholder shower event
 [END 7]
 
 
 [EVENT 8]
-Placeholder event
+Placeholder shower event
 [END 8]
 
 
 [EVENT 9]
-Placeholder event
+Placeholder shower event
 [END 9]

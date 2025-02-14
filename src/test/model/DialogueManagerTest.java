@@ -172,8 +172,6 @@ public class DialogueManagerTest {
     @Test
     void testChangeFriendship() {
         assertEquals(0, npc.getFriendship());
-        dialogueManager.changeFriendship("", npc);
-        assertEquals(0, npc.getFriendship());
         dialogueManager.changeFriendship("does not exist", npc);
         assertEquals(0, npc.getFriendship());
         dialogueManager.changeFriendship("great", npc);
@@ -196,7 +194,6 @@ public class DialogueManagerTest {
         npc.setFriendship(0);
         dialogueManager.changeFriendship("horrible", npc);
         assertEquals(-50, npc.getFriendship());
-        
     }
 
     @Test

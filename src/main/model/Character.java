@@ -70,7 +70,7 @@ public class Character {
     }
 
     // MODIFIES: this
-    // EFFECTS: increases eventCount by 1, up to 10
+    // EFFECTS: increases eventCount by 1, up to 6
     public void nextEvent() {
         if (eventCounter < 5) {
             eventCounter++;
@@ -79,7 +79,7 @@ public class Character {
         }
     }
 
-    // REQUIRES: eventCounter >= 0 and eventCounter <= 10
+    // REQUIRES: eventCounter >= 0 and eventCounter <= 6
     // MODIFIES: this
     // EFFECTS: sets this.eventCounter to eventCounter
     public void setEvent(int eventCount) {

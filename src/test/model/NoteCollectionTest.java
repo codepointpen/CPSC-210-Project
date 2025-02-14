@@ -1,9 +1,6 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,18 +10,18 @@ public class NoteCollectionTest {
     private NoteCollection noteCollection;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         noteCollection = new NoteCollection("math");
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals("math", noteCollection.getTitle());
         assertEquals(0, noteCollection.getCollection().size());
     }
 
     @Test
-    void testTitle(){
+    void testTitle() {
         noteCollection.replaceTitle("world hello");
         assertEquals("world hello", noteCollection.getTitle());
         noteCollection.replaceTitle("world hello");
@@ -35,6 +32,7 @@ public class NoteCollectionTest {
         assertEquals("", noteCollection.getTitle());
 
     }
+
     @Test
     void testAddNote() {
         noteCollection.addNote("addition", "x+y");
