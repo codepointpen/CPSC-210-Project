@@ -28,7 +28,7 @@ public class GameLoop {
     File menu = new File("data\\consoleVisual.txt");
 
     File exercise = new File("data\\exerciseEvents.txt");
-    File gaming = new File("data\\gamingEvents");
+    File gaming = new File("data\\gamingEvents.txt");
     File school = new File("data\\schoolEvents.txt");
     File shower = new File("data\\showerDialogue.txt");
     File socialize = new File("data\\socializeEvents.txt");

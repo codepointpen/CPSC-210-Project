@@ -79,6 +79,8 @@ public class Main {
         System.out.println("Time to start the day!\r\n");
         do {
             processNewCharacters(player);
+            Character randomChar = charManager.triggerCharacterEvent();
+            gameLoop.runCharacterEvent(randomChar);
             do {
                 processDailyEvents(player, day);
             } while (player.getEnergy() > 0);
@@ -96,10 +98,8 @@ public class Main {
         }
     }
 
-    // EFFECTS: generates a random daily event every new day
+    // EFFECTS: day loops 
     public static void processDailyEvents(Player player, int day) throws IOException {
-        Character randomChar = charManager.triggerCharacterEvent();
-        gameLoop.runCharacterEvent(randomChar);
         System.out.println("-------------------------------------\r\n" + "               day: " + day);
         gameLoop.dayLoop(player, charManager, noteFolder);
     }
