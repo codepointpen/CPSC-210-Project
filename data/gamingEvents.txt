@@ -1,0 +1,48 @@
+[EVENT 0] 
+Placeholder event
+[END 0]
+
+
+[EVENT 1]
+Placeholder event
+[END 1]
+
+
+[EVENT 2]
+Placeholder event
+[END 2]
+
+
+[EVENT 3]
+Placeholder event
+[END 3]
+
+
+[EVENT 4]
+Placeholder event
+[END 4]
+
+
+[EVENT 5]
+Placeholder event
+[END 5]
+
+
+[EVENT 6]
+You hop on the game. 
+[END 6]
+
+
+[EVENT 7]
+You load the game up. 
+[END 7]
+
+
+[EVENT 8]
+You play the game.
+[END 8]
+
+
+[EVENT 9]
+You queue into a game.
+[END 9]

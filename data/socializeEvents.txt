@@ -1,0 +1,48 @@
+[EVENT 0] 
+Placeholder event
+[END 0]
+
+
+[EVENT 1]
+Placeholder event
+[END 1]
+
+
+[EVENT 2]
+Placeholder event
+[END 2]
+
+
+[EVENT 3]
+Placeholder event
+[END 3]
+
+
+[EVENT 4]
+Placeholder event
+[END 4]
+
+
+[EVENT 5]
+Placeholder event
+[END 5]
+
+
+[EVENT 6]
+You have a great time meeting new people around campus.
+[END 6]
+
+
+[EVENT 7]
+You made some new friends at the park.
+[END 7]
+
+
+[EVENT 8]
+You talked with some peers from class at the cafe nearby. 
+[END 8]
+
+
+[EVENT 9]
+You met up with some people in your class to eat out. 
+[END 9]

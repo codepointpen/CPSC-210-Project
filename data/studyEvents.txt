@@ -1,0 +1,48 @@
+[EVENT 0] 
+Placeholder event
+[END 0]
+
+
+[EVENT 1]
+Placeholder event
+[END 1]
+
+
+[EVENT 2]
+Placeholder event
+[END 2]
+
+
+[EVENT 3]
+Placeholder event
+[END 3]
+
+
+[EVENT 4]
+Placeholder event
+[END 4]
+
+
+[EVENT 5]
+You taught some school concepts to your garden plant. 
+[END 5]
+
+
+[EVENT 6]
+You studied so hard you became cross-eyed. 
+[END 6]
+
+
+[EVENT 7]
+You tested yourself to study for an exam using some flashcards.
+[END 7]
+
+
+[EVENT 8]
+You wrote and rewrote notes for your hardest class. 
+[END 8]
+
+
+[EVENT 9]
+You went to the library and buried your face in practice problems until closing time.
+[END 9]
