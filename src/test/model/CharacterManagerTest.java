@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.File;
 import java.util.ArrayList;
 
+// tests for CharacterManager class
 class CharacterManagerTest {
     private CharacterManager npcManager;
     private Player testPlayer;

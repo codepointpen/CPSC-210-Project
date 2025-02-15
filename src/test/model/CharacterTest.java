@@ -7,6 +7,7 @@ import java.io.File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// tests for Character class
 public class CharacterTest {
 
     private Character npc1;
