@@ -86,6 +86,7 @@ public class CharacterManager {
         return metCharacters;
     }
 
+    // MODIFIES: this
     // EFFECTS: adds to metCharacters
     public void addMetCharacters(Character newChar) {
         metCharacters.add(newChar);
