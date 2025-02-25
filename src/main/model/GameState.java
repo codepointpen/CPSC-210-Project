@@ -8,6 +8,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class WorkRoom implements JsonObject {
+public class GameState implements JsonObject {
 
 }
