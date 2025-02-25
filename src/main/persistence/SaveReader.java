@@ -24,9 +24,9 @@ public class SaveReader {
 
     }
 
-    // EFFECTS: reads a WorkRoom from saveFile and returns it
+    // EFFECTS: reads a GameState from saveFile and returns it
     // if reading data error occurs, throw IOException
-    public GameState readWorkRoom() throws IOException {
+    public GameState readGameState() throws IOException {
         return null;
     }
 
@@ -41,38 +41,44 @@ public class SaveReader {
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses Character from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses Character from given JSON object and adds to given GameState
     private void addCharacter(GameState wr, JSONObject jsonObject) {
         
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses CharacterManager from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses CharacterManager from given JSON object and adds to given GameState
     private void addCharacterManager(GameState wr, JSONObject jsonObject) {
         
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses Note from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses Note from given JSON object and adds to given GameState
     private void addNote(GameState wr, JSONObject jsonObject) {
         
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses NoteCollection from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses NoteCollection from given JSON object and adds to given GameState
     private void addNoteCollection(GameState wr, JSONObject jsonObject) {
         
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses NoteFolder from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses NoteFolder from given JSON object and adds to given GameState
     private void addNoteFolder(GameState wr, JSONObject jsonObject) {
         
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses Player from given JSON object and adds to given WorkRoom
+    // EFFECTS: parses Player from given JSON object and adds to given GameState
     private void addPlayer(GameState wr, JSONObject jsonObject) {
+        
+    }
+
+    // MODIFIES: wr
+    // EFFECTS: parses day from given JSON object and adds to given GameState
+    private void addDay(GameState wr, JSONObject jsonObject) {
         
     }
 

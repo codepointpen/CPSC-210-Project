@@ -1,0 +1,41 @@
+{
+    "player": {
+      "name": "Placeholder",
+      "energy": 0,
+      "grade": 0,
+      "rank": 0,
+      "rankName": "Ember",
+      "kindness": 0,
+      "intimidation": 0,
+      "health": 0,
+      "charisma": 0,
+      "hygiene": 0,
+      "intelligence": 0,
+      "winRate": 0.50,
+      "modifiers": {
+        "healthMod": 1,
+        "charismaMod": 1,
+        "intelligenceMod": 1,
+        "winRateMod": 1
+      }
+    },
+    "characters": [
+      {
+        "name": "Owen",
+        "trait": "gaming",
+        "friendship": 0,
+        "eventCounter": 1,
+        "threshold": 30,
+        "eventsFile": "data/charOwen.txt"
+      }
+    ],
+    "characterManager": {
+      "metCharacters": ["Owen"],
+      "newCharacters": []
+    },
+    "noteFolder": {
+      "collections": []
+    },
+    "day": 1
+  }
+  

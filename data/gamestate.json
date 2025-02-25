@@ -1,0 +1,71 @@
+{
+    "player": {
+      "name": "Placeholder",
+      "energy": 100,
+      "grade": 70,
+      "rank": 70,
+      "rankName": "Ember",
+      "kindness": 10,
+      "intimidation": 5,
+      "health": 20.0,
+      "charisma": 55.0,
+      "hygiene": 60.0,
+      "intelligence": 75.0,
+      "winRate": 0.60,
+      "modifiers": {
+        "healthMod": 1.1,
+        "charismaMod": 1.05,
+        "intelligenceMod": 1.05,
+        "winRateMod": 1.05
+      }
+    },
+    "characters": [
+      {
+        "name": "Bartholomew",
+        "trait": "intelligence",
+        "friendship": 30,
+        "eventCounter": 2,
+        "threshold": 30,
+        "eventsFile": "data/charBartholomew.txt"
+      },
+      {
+        "name": "Evie",
+        "trait": "health",
+        "friendship": 50,
+        "eventCounter": 1,
+        "threshold": 30,
+        "eventsFile": "data/charEvie.txt"
+      },
+      {
+        "name": "Minerva",
+        "trait": "charisma",
+        "friendship": 20,
+        "eventCounter": 0,
+        "threshold": 90,
+        "eventsFile": "data/charMinerva.txt"
+      }
+    ],
+    "characterManager": {
+      "metCharacters": ["Owen", "Danielle"],
+      "newCharacters": ["Bartholomew", "Evie"]
+    },
+    "noteFolder": {
+      "collections": [
+        {
+          "title": "School Notes",
+          "notes": [
+            {
+              "title": "Math Formulas",
+              "content": "Quadratic formula: x = (-b ± sqrt(b²-4ac)) / 2a"
+            },
+            {
+              "title": "Physics Concepts",
+              "content": "Newton's Third Law: For every action, there is an equal and opposite reaction."
+            }
+          ]
+        }
+      ]
+    },
+    "day": 5
+  }
+  
