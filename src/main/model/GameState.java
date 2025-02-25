@@ -10,20 +10,21 @@ import java.util.List;
 
 public class GameState implements JsonObject {
     private Player player;
-    private List<Character> characters;
+    private ArrayList<Character> characters;
     private CharacterManager characterManager;
     private NoteFolder noteFolder;
     private int day;
 
     // EFFECTS: constructs game data with provided attributes
     public GameState(Player player, CharacterManager characterManager, NoteFolder noteFolder, int day) {
+
     }
 
     public Player getPlayer() {
         return null;
     }
 
-    public List<Character> getCharacters() {
+    public ArrayList<Character> getCharacters() {
         return null;
     }
 

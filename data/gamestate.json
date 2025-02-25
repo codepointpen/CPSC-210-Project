@@ -46,8 +46,8 @@
       }
     ],
     "characterManager": {
-      "metCharacters": ["Owen", "Danielle"],
-      "newCharacters": ["Bartholomew", "Evie"]
+      "metCharacters": ["Evie", "Bartholomew"],
+      "newCharacters": ["Minerva"]
     },
     "noteFolder": {
       "collections": [
@@ -60,7 +60,7 @@
             },
             {
               "title": "Physics Concepts",
-              "content": "Newton's Third Law: For every action, there is an equal and opposite reaction."
+              "content": "gravity = 9.81 m/s^2"
             }
           ]
         }
@@ -68,4 +68,3 @@
     },
     "day": 5
   }
-  
