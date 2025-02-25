@@ -286,6 +286,7 @@ public class GameLoop {
         String choiceDialogue = text.getDialogue(character.getEvents(), character.getEventCount(), userChoice);
         System.out.println(choiceDialogue); // displays dialogue based on user choice
         //if choice not applicable, event ends prematurely
+        character.nextEvent();
     }
 
 }

@@ -18,6 +18,7 @@ c. Placeholder Owen
 
 [EVENT 1a]
 Placeholder Owen event 1a
+[END 1a]
 
 [EVENT 1b]
 Placeholder Owen event 1b
@@ -40,6 +41,7 @@ c. Placeholder Owen
 
 [EVENT 2a]
 Placeholder Owen event 2a
+[END 2a]
 
 [EVENT 2b]
 Placeholder Owen event 2b
@@ -62,6 +64,7 @@ c. Placeholder Owen
 
 [EVENT 3a]
 Placeholder Owen event 3a
+[END 3a]
 
 [EVENT 3b]
 Placeholder Owen event 3b
@@ -84,6 +87,7 @@ c. Placeholder Owen
 
 [EVENT 4a]
 Placeholder Owen event 4a
+[END 4a]
 
 [EVENT 4b]
 Placeholder Owen event 4b
@@ -106,6 +110,7 @@ c. Placeholder Owen
 
 [EVENT 5a]
 Placeholder Owen event 5a
+[END 5a]
 
 [EVENT 5b]
 Placeholder Owen event 5b

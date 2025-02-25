@@ -18,6 +18,7 @@ c. Placeholder Tyler
 
 [EVENT 1a]
 Placeholder Tyler event 1a
+[END 1a]
 
 [EVENT 1b]
 Placeholder Tyler event 1b
@@ -40,6 +41,7 @@ c. Placeholder Tyler
 
 [EVENT 2a]
 Placeholder Tyler event 2a
+[END 2a]
 
 [EVENT 2b]
 Placeholder Tyler event 2b
@@ -62,6 +64,7 @@ c. Placeholder Tyler
 
 [EVENT 3a]
 Placeholder Tyler event 3a
+[END 3a]
 
 [EVENT 3b]
 Placeholder Tyler event 3b
@@ -84,6 +87,7 @@ c. Placeholder Tyler
 
 [EVENT 4a]
 Placeholder Tyler event 4a
+[END 4a]
 
 [EVENT 4b]
 Placeholder Tyler event 4b
@@ -106,6 +110,7 @@ c. Placeholder Tyler
 
 [EVENT 5a]
 Placeholder Tyler event 5a
+[END 5a]
 
 [EVENT 5b]
 Placeholder Tyler event 5b

@@ -72,7 +72,8 @@ public class Main {
         charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size()))); // adds a random npc
     }
 
-    // EFFECTS: starts the main game loop; iterates through it 14 times and an ending is reached
+    // EFFECTS: starts the main game loop; iterates through it 14 times and an
+    // ending is reached
     public static void startGame(Player player) {
         int day = 1;
         System.out.println("Time to start the day!\r\n");
@@ -90,23 +91,27 @@ public class Main {
             System.out.println("You beat the game!");
         } catch (IOException e) {
             System.out.println("an error occured while processing a game event.");
-            
+
         }
-        
+
     }
 
     // EFFECTS: checks for any new characters the user might meet
     public static void processNewCharacters(Player player) throws IOException {
-        for (int x = 0; x < charManager.getNewCharacters(player, allChar).size(); x++) {
-            Character npc = charManager.getNewCharacters().get(x); // character at index x
-            charManager.checkNewCharacter(npc.getThreshold(), player, npc); // checks if player meets conditions
+        ArrayList<Character> newChars = charManager.getNewCharacters(player, allChar);
+        for (int x = 0; x < newChars.size(); x++) {
+            Character npc = charManager.getNewCharacters().get(x);
+            if (!charManager.getMetCharacters().contains(npc)) {
+                charManager.checkNewCharacter(npc.getThreshold(), player, npc);
+            }
         }
+
     }
 
-    // EFFECTS: day loops 
+    // EFFECTS: day loops
     public static int processDailyEvents(Player player, int day) throws IOException {
         System.out.println("-------------------------------------\r\n" + "               day: " + day);
-        return gameLoop.dayLoop(player, charManager, noteFolder, day); 
+        return gameLoop.dayLoop(player, charManager, noteFolder, day);
     }
 
     // EFFECTS: chooses and displays the ending based on the player's final stats

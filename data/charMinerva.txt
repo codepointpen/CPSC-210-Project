@@ -18,10 +18,10 @@ c. Placeholder Minerva
 
 [EVENT 1a]
 Placeholder Minerva event 1a
+[END 1a]
 
 [EVENT 1b]
 Placeholder Minerva event 1b
-
 [END 1b]
 
 [EVENT 1c]
@@ -40,6 +40,7 @@ c. Placeholder Minerva
 
 [EVENT 2a]
 Placeholder Minerva event 2a
+[END 2a]
 
 [EVENT 2b]
 Placeholder Minerva event 2b
@@ -62,6 +63,7 @@ c. Placeholder Minerva
 
 [EVENT 3a]
 Placeholder Minerva event 3a
+[END 3a]
 
 [EVENT 3b]
 Placeholder Minerva event 3b
@@ -84,6 +86,7 @@ c. Placeholder Minerva
 
 [EVENT 4a]
 Placeholder Minerva event 4a
+[END 4a]
 
 [EVENT 4b]
 Placeholder Minerva event 4b
@@ -106,6 +109,7 @@ c. Placeholder Minerva
 
 [EVENT 5a]
 Placeholder Minerva event 5a
+[END 5a]
 
 [EVENT 5b]
 Placeholder Minerva event 5b

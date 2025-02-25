@@ -18,6 +18,7 @@ c. Placeholder Evie
 
 [EVENT 1a]
 Placeholder Evie event 1a
+[END 1a]
 
 [EVENT 1b]
 Placeholder Evie event 1b
@@ -40,6 +41,7 @@ c. Placeholder Evie
 
 [EVENT 2a]
 Placeholder Evie event 2a
+[END 2a]
 
 [EVENT 2b]
 Placeholder Evie event 2b
@@ -62,6 +64,7 @@ c. Placeholder Evie
 
 [EVENT 3a]
 Placeholder Evie event 3a
+[END 3a]
 
 [EVENT 3b]
 Placeholder Evie event 3b
@@ -84,6 +87,7 @@ c. Placeholder Evie
 
 [EVENT 4a]
 Placeholder Evie event 4a
+[END 4a]
 
 [EVENT 4b]
 Placeholder Evie event 4b
@@ -106,6 +110,7 @@ c. Placeholder Evie
 
 [EVENT 5a]
 Placeholder Evie event 5a
+[END 5a]
 
 [EVENT 5b]
 Placeholder Evie event 5b
