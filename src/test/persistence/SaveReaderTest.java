@@ -187,20 +187,7 @@ public class SaveReaderTest extends JsonTest {
             fail("unable to read file");
         }
     }
-// "noteFolder": {
-    // "collections": [
-
-    // "title": "School Notes",
-    // "notes": [
-    // "title": "Math Formulas",
-    // "content": "Quadratic formula: x = (-b ± sqrt(b²-4ac)) / 2a"
-    // "title": "Physics Concepts",
-    // "content": "Newton's Third Law: For every action, there is an equal and
-    // opposite reaction."
-
-    // "day": 5
-    // }
-
+    
     @Test
     void testGenRest() {
         saveReader = new SaveReader("data\\emptyState.json");

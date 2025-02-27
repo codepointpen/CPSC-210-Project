@@ -21,22 +21,30 @@ public class SaveReader {
 
     // EFFECTS: constructs a reader that reads from saveFile
     public SaveReader(String saveFile) {
-
+        this.saveFile = saveFile;
     }
 
     // EFFECTS: reads a GameState from saveFile and returns it
     // if reading data error occurs, throw IOException
     public GameState readGameState() throws IOException {
-        return null;
+        String data = readFile(saveFile);
+        JSONObject jsonObject = new JSONObject(data);
+        return parseGameState(jsonObject);
     }
 
     // EFFECTS: reads saveFile and returns it as a string
-    public String readFile() throws IOException {
-        return null;
+    public String readFile(String source) throws IOException {
+        StringBuilder contentBuilder = new StringBuilder();
+
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
+
+        return contentBuilder.toString();
     }
 
-    // EFFECTS: parses WorkRoom from given JSON object and returns it
-    private GameState parseWorkRoom(JSONObject jsonObject) {
+    // EFFECTS: parses GameState from given JSON object and returns it
+    private GameState parseGameState(JSONObject jsonObject) {
         return null;
     }
 

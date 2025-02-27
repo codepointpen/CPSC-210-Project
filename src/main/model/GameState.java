@@ -16,8 +16,8 @@ public class GameState implements JsonObject {
     private int day;
 
     // EFFECTS: constructs game data with provided attributes
-    public GameState(Player player, CharacterManager characterManager, NoteFolder noteFolder, int day) {
-
+    public GameState(Player player, ArrayList<Character> characters, CharacterManager characterManager, NoteFolder noteFolder, int day) {
+        //???
     }
 
     public Player getPlayer() {
