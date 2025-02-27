@@ -9,11 +9,11 @@ import java.util.Scanner;
 
 import model.Character;
 import model.CharacterManager;
-import model.DialogueManager;
 import model.Note;
 import model.NoteCollection;
 import model.NoteFolder;
 import model.Player;
+import persistence.DialogueManager;
 
 // GameLoop is the main class that runs the daily cycle in the game. It handles user input,
 // player actions, and manages interactions with characters and events. 
@@ -28,6 +28,7 @@ import model.Player;
 // the daily cycle of the game. The game progresses over a series of days, during which the 
 // player interacts with different characters and performs various actions. At the end of the 
 // game, the player’s performance is evaluated. After 14 days, an ending plays and the game ends.
+
 public class GameLoop {
     Scanner input = new Scanner(System.in);
     Random random = new Random();

@@ -1,4 +1,4 @@
-package model;
+package persistence;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -6,6 +6,8 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Scanner;
+
+import model.Character;
 
 // DialogueManager retrieves dialogue for various NPC events, choices, and prompts via file streaming.
 // It supports fetching general dialogue, choice-based dialogue, and NPC-specific

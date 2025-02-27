@@ -1,4 +1,4 @@
-package model;
+package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -9,6 +9,9 @@ import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import model.Character;
+import persistence.DialogueManager;
 
 // tests for DialogueManager class
 public class DialogueManagerTest {
