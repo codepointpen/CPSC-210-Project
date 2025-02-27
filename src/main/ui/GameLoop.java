@@ -383,7 +383,7 @@ public class GameLoop {
 
     // EFFECTS: chooses and displays the ending based on the player's final stats
     public void ending(Player player) {
-
+        System.out.println("you reached the end!");
     }
 
     // EFFECTS: displays the intro sequence
