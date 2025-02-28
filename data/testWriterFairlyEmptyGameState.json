@@ -21,13 +21,13 @@
         "intelligence": 0,
         "hygiene": 0,
         "grade": 0,
-        "name": "Placeholder",
+        "name": "goat",
         "healthMod": 1.1,
         "rank": 0,
         "charismaMod": 1.05,
         "winRate": 0.5,
         "intimidation": 0,
         "kindness": 0,
-        "energy": 0
+        "energy": 5
     }
 }

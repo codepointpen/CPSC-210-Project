@@ -1,0 +1,92 @@
+{
+    "characters": [
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charBartholomew.txt",
+            "name": "Bartholomew",
+            "eventCounter": 2,
+            "trait": "intelligence",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charEvie.txt",
+            "name": "Evie",
+            "eventCounter": 0,
+            "trait": "health",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charMedea.txt",
+            "name": "Medea",
+            "eventCounter": 0,
+            "trait": "hygiene",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charMinerva.txt",
+            "name": "Minerva",
+            "eventCounter": 0,
+            "trait": "charisma",
+            "threshold": 90
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charTyler.txt",
+            "name": "Tyler",
+            "eventCounter": 0,
+            "trait": "kindness",
+            "threshold": 90
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charOwen.txt",
+            "name": "Owen",
+            "eventCounter": 0,
+            "trait": "gaming",
+            "threshold": 50
+        }
+    ],
+    "characterManager": {
+        "newCharacters": [
+            "Evie",
+            "Minerva",
+            "Tyler"
+        ],
+        "metCharacters": [
+            "Bartholomew",
+            "Medea",
+            "Owen",
+            "Bartholomew",
+            "Medea",
+            "Owen"
+        ]
+    },
+    "noteFolder": {"collections": [{
+        "notes": [{
+            "title": "sd",
+            "content": "sd"
+        }],
+        "title": "sd"
+    }]},
+    "day": 7,
+    "player": {
+        "health": 15,
+        "winRateMod": 1.05,
+        "intelligenceMod": 1.05,
+        "charisma": 50,
+        "intelligence": 100,
+        "hygiene": 100,
+        "grade": 70,
+        "name": "sd",
+        "healthMod": 1.1,
+        "rank": 70,
+        "charismaMod": 1.05,
+        "winRate": 0.5,
+        "intimidation": 0,
+        "kindness": 0,
+        "energy": 100
+    }
+}

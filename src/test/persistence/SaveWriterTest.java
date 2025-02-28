@@ -43,7 +43,7 @@ class SaveWriterTest extends JsonTest {
             assertNotNull(gs.getCharacters());
             assertNotNull(gs.getCharacterManager());
             assertNotNull(gs.getNoteFolder());
-            assertEquals(0, gs.getCharacters().size());
+            assertEquals(7, gs.getCharacters().size());
             assertEquals(0, gs.getCharacterManager().getMetCharacters().size());
             assertEquals(0, gs.getCharacterManager().getNewCharacters().size());
             assertEquals(0, gs.getNoteFolder().getFolder().size());
@@ -80,8 +80,8 @@ class SaveWriterTest extends JsonTest {
     }
 
     private Player createPlayer() {
-        Player player = new Player("Placeholder");
-        player.setEnergy(0);
+        Player player = new Player("goat");
+        player.setEnergy(5);
         player.setGrade(0);
         player.setRank(0);
         player.setKindness(0);
@@ -133,7 +133,7 @@ class SaveWriterTest extends JsonTest {
     }
 
     private void validatePlayer(GameState gs) {
-        checkPlayerStats(gs.getPlayer(), "Placeholder", 0, 0, 0, "Stone", 0.50);
+        checkPlayerStats(gs.getPlayer(), "goat", 5, 0, 0, "Stone", 0.50);
         checkPlayerTraits(gs.getPlayer(), 0, 0, 0, 0, 0, 0);
         checkPlayerModifiers(gs.getPlayer(), 1.1, 1.05, 1.05, 1.05);
     }

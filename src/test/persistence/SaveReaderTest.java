@@ -193,7 +193,7 @@ public class SaveReaderTest extends JsonTest {
         GameState gameState = new GameState();
         Character character = new Character("Owen", "gaming", 30, new File("data\\charOwen.txt"));
         gameState.getCharacters().add(character);
-        assertEquals(1, gameState.getCharacters().size());
+        assertEquals(8, gameState.getCharacters().size());
     }
 
     @Test

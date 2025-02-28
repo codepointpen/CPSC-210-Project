@@ -1,19 +1,19 @@
--------------------------------------
-     what's the plan for today?
--------------------------------------
-   1. go to class
-   2. study
-   3. socialize with people
-   4. play video games
-   5. exercise
-   6. shower
-   7. sleep
-   8. alter notes
-   9. view notes
-   10. view player stats
-   11. view friendships
-   0. leave the game
--------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 -------------------------------------
      what would you like to do?
@@ -35,4 +35,22 @@
 
 -------------------------------------
              friendships                         
+-------------------------------------
+
+-------------------------------------
+     what's the plan for today?
+-------------------------------------
+   1. go to class
+   2. study
+   3. socialize with people
+   4. play video games
+   5. exercise
+   6. shower
+   7. sleep
+   8. alter notes
+   9. view notes
+   10. view player stats
+   11. view friendships
+   12. save or load the game
+   0. leave the game
 -------------------------------------

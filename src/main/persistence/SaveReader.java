@@ -30,7 +30,9 @@ public class SaveReader {
     public GameState readGameState() throws IOException {
         String data = readFile(saveFile);
         JSONObject jsonObject = new JSONObject(data);
-        return parseGameState(jsonObject);
+        GameState gs = new GameState();
+        parseGameState(gs, jsonObject);
+        return gs;
     }
 
     // EFFECTS: reads saveFile and returns it as a string
@@ -46,15 +48,12 @@ public class SaveReader {
     }
 
     // EFFECTS: parses GameState from given JSON object and returns it
-    private GameState parseGameState(JSONObject jsonObject) {
-        GameState gs = new GameState();
+    private void parseGameState(GameState gs, JSONObject jsonObject) {
         addPlayer(gs, jsonObject);
         addCharacters(gs, jsonObject);
         addCharacterManager(gs, jsonObject);
         addNoteFolder(gs, jsonObject);
         addDay(gs, jsonObject);
-
-        return gs;
     }
 
     // MODIFIES: gs
@@ -179,7 +178,9 @@ public class SaveReader {
     // EFFECTS: parses day from given JSON object and adds to given GameState
     private void addDay(GameState gs, JSONObject jsonObject) {
         int day = jsonObject.getInt("day");
+        System.out.println("Loaded Day from JSON: " + day);
         gs.addDay(day);
+        System.out.println("GameState Day After Loading: " + gs.getDay());
     }
 
 }

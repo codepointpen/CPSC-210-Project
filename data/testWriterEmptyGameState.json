@@ -1,5 +1,62 @@
 {
-    "characters": [],
+    "characters": [
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charBartholomew.txt",
+            "name": "Bartholomew",
+            "eventCounter": 0,
+            "trait": "intelligence",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charEvie.txt",
+            "name": "Evie",
+            "eventCounter": 0,
+            "trait": "health",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charMedea.txt",
+            "name": "Medea",
+            "eventCounter": 0,
+            "trait": "hygiene",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charMinerva.txt",
+            "name": "Minerva",
+            "eventCounter": 0,
+            "trait": "charisma",
+            "threshold": 90
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charDanielle.txt",
+            "name": "Danielle",
+            "eventCounter": 0,
+            "trait": "charisma",
+            "threshold": 30
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charOwen.txt",
+            "name": "Owen",
+            "eventCounter": 0,
+            "trait": "gaming",
+            "threshold": 50
+        },
+        {
+            "friendship": 0,
+            "eventsFile": "data\\charTyler.txt",
+            "name": "Tyler",
+            "eventCounter": 0,
+            "trait": "kindness",
+            "threshold": 90
+        }
+    ],
     "characterManager": {
         "newCharacters": [],
         "metCharacters": []

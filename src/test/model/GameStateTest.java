@@ -17,7 +17,7 @@ public class GameStateTest {
     void testConstructor() {
         GameState gs = new GameState();
         assertEquals("placeholder", gs.getPlayer().getName());
-        assertEquals(new ArrayList<Character>(), gs.getCharacters());
+        assertEquals(7, gs.getCharacters().size());
         assertTrue(gs.getCharacterManager().getMetCharacters().isEmpty());
         assertTrue(gs.getCharacterManager().getNewCharacters().isEmpty());
         assertTrue(gs.getNoteFolder().getFolder().isEmpty());

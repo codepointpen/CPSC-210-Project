@@ -4,11 +4,28 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import persistence.JsonObject;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class GameState implements JsonObject {
+    static File bartholomew = new File("data\\charBartholomew.txt");
+    static File evie = new File("data\\charEvie.txt");
+    static File danielle = new File("data\\charDanielle.txt");
+    static File medea = new File("data\\charMedea.txt");
+    static File minerva = new File("data\\charMinerva.txt");
+    static File owen = new File("data\\charOwen.txt");
+    static File tyler = new File("data\\charTyler.txt");
+
+    static Character barth = new Character("Bartholomew", "intelligence", 30, bartholomew);
+    static Character ev = new Character("Evie", "health", 30, evie);
+    static Character med = new Character("Medea", "hygiene", 30, medea);
+    static Character min = new Character("Minerva", "charisma", 90, minerva);
+    static Character dan = new Character("Danielle", "charisma", 30, danielle);
+    static Character ow = new Character("Owen", "gaming", 50, owen);
+    static Character tyl = new Character("Tyler", "kindness", 90, tyler);
+
     private Player player;
     private ArrayList<Character> characters;
     private CharacterManager characterManager;
@@ -19,6 +36,13 @@ public class GameState implements JsonObject {
     public GameState() {
         player = new Player("placeholder");
         characters = new ArrayList<Character>();
+        characters.add(barth);
+        characters.add(ev);
+        characters.add(med);
+        characters.add(min);
+        characters.add(dan);
+        characters.add(ow);
+        characters.add(tyl);
         characterManager = new CharacterManager();
         noteFolder = new NoteFolder();
         day = 0;
@@ -72,6 +96,7 @@ public class GameState implements JsonObject {
     // MODIFIES: this
     // EFFECTS: adds new day to the game data
     public void addDay(int day) {
+        System.out.println("addDay() called with: " + day);
         this.day = day;
     }
 
