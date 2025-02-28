@@ -2,7 +2,6 @@ package ui;
 
 import java.util.Random;
 
-import model.GameState;
 import model.Player;
 
 // Main is what initiates all the code, responsible for initializing the game loop. 
