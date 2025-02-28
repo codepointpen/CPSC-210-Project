@@ -143,15 +143,17 @@ public class GameStateTest {
     void testNoteFolderToJson() {
         GameState gs = new GameState();
         NoteFolder folder = new NoteFolder();
+
         folder.addCollection("School Notes");
         folder.getFolder().get(0).addNote("Math", "Quadratic formula: x = (-b ± sqrt(b²-4ac)) / 2a");
 
         gs.addNoteFolder(folder);
 
-        JSONArray json = gs.toJson().getJSONArray("noteFolder"); 
-        assertEquals(1, json.length()); // checks number of collections in noteFolder
+        JSONObject json = gs.toJson().getJSONObject("noteFolder");
 
-        JSONObject collectionJson = json.getJSONObject(0); // collection at index 0 of noteFolder
+        assertEquals(1, json.getJSONArray("collections").length());
+
+        JSONObject collectionJson = json.getJSONArray("collections").getJSONObject(0);
         assertEquals("School Notes", collectionJson.getString("title"));
 
         JSONArray notes = collectionJson.getJSONArray("notes");

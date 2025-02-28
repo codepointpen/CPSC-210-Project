@@ -82,13 +82,12 @@ public class GameState implements JsonObject {
         json.put("characters", charactersToJson());
         json.put("characterManager", charManagerToJson());
         json.put("noteFolder", noteFolderToJson());
-        json.put("day", day());
+        json.put("day", day);
         return json;
     }
 
     // EFFECTS: returns player as a JSON object
-    private JSONArray playerToJson() {
-        JSONArray jsonArray = new JSONArray();
+    private JSONObject playerToJson() {
         JSONObject json = new JSONObject();
         json.put("name", player.getName());
         json.put("energy", player.getEnergy());
@@ -105,8 +104,7 @@ public class GameState implements JsonObject {
         json.put("charismaMod", player.getCharismaMod());
         json.put("intelligenceMod", player.getIntelligenceMod());
         json.put("winRateMod", player.getWinRateMod());
-        jsonArray.put(json);
-        return jsonArray;
+        return json;
     }
 
     // EFFECTS: returns characters as a JSON array
@@ -152,8 +150,9 @@ public class GameState implements JsonObject {
     }
 
     // EFFECTS: returns NoteFolder as a JSON array
-    private JSONArray noteFolderToJson() {
-        JSONArray folder = new JSONArray();
+    private JSONObject noteFolderToJson() {
+        JSONObject folder = new JSONObject();
+        JSONArray collectionsArray = new JSONArray();
 
         for (int x = 0; x < noteFolder.getFolder().size(); x++) {
             NoteCollection collection = noteFolder.getFolder().get(x);
@@ -170,17 +169,11 @@ public class GameState implements JsonObject {
                 notes.put(noteJson);
             }
             collectionJson.put("notes", notes);
-            folder.put(collectionJson);
+            collectionsArray.put(collectionJson);
         }
+
+        folder.put("collections", collectionsArray);
         return folder;
     }
 
-    // EFFECTS: returns day as a JSON object
-    private JSONArray day() {
-        JSONArray jsonArray = new JSONArray();
-        JSONObject json = new JSONObject();
-        json.put("day", day);
-        jsonArray.put(json);
-        return jsonArray;
-    }
 }

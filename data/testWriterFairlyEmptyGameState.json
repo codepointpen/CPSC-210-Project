@@ -1,0 +1,33 @@
+{
+    "characters": [{
+        "friendship": 0,
+        "eventsFile": "data\\charOwen.txt",
+        "name": "Owen",
+        "eventCounter": 0,
+        "trait": "gaming",
+        "threshold": 30
+    }],
+    "characterManager": {
+        "newCharacters": [],
+        "metCharacters": ["Owen"]
+    },
+    "noteFolder": {"collections": []},
+    "day": 0,
+    "player": {
+        "health": 0,
+        "winRateMod": 1.05,
+        "intelligenceMod": 1.05,
+        "charisma": 0,
+        "intelligence": 0,
+        "hygiene": 0,
+        "grade": 0,
+        "name": "Placeholder",
+        "healthMod": 1.1,
+        "rank": 0,
+        "charismaMod": 1.05,
+        "winRate": 0.5,
+        "intimidation": 0,
+        "kindness": 0,
+        "energy": 0
+    }
+}

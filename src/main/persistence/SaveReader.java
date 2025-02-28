@@ -48,11 +48,12 @@ public class SaveReader {
     // EFFECTS: parses GameState from given JSON object and returns it
     private GameState parseGameState(JSONObject jsonObject) {
         GameState gs = new GameState();
+        addPlayer(gs, jsonObject);
         addCharacters(gs, jsonObject);
         addCharacterManager(gs, jsonObject);
         addNoteFolder(gs, jsonObject);
-        addPlayer(gs, jsonObject);
         addDay(gs, jsonObject);
+
         return gs;
     }
 

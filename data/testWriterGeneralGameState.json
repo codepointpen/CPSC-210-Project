@@ -1,0 +1,26 @@
+{
+    "characters": [],
+    "characterManager": {
+        "newCharacters": [],
+        "metCharacters": []
+    },
+    "noteFolder": {"collections": []},
+    "day": 0,
+    "player": {
+        "health": 15,
+        "winRateMod": 1.05,
+        "intelligenceMod": 1.05,
+        "charisma": 50,
+        "intelligence": 50,
+        "hygiene": 50,
+        "grade": 70,
+        "name": "placeholder",
+        "healthMod": 1.1,
+        "rank": 70,
+        "charismaMod": 1.05,
+        "winRate": 0.5,
+        "intimidation": 0,
+        "kindness": 0,
+        "energy": 100
+    }
+}

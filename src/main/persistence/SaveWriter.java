@@ -11,7 +11,6 @@ public class SaveWriter {
 
     // EFFECTS: constructs writer to write to destination file
     public SaveWriter(String location) {
-
     }
 
     // MODIFIES: this
@@ -28,12 +27,10 @@ public class SaveWriter {
     // MODIFIES: this
     // EFFECTS: closes writer
     public void close() {
-        writer.close();
     }
 
     // MODIFIES: this
     // EFFECTS: writes string to file
     private void saveToFile(String json) {
-    
     }
 }
