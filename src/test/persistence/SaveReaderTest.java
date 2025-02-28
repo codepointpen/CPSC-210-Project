@@ -18,6 +18,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// tests for SaveReader class
 public class SaveReaderTest extends JsonTest {
     private SaveReader saveReader;
 

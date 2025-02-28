@@ -13,6 +13,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// tests for SaveWriter class
 class SaveWriterTest extends JsonTest {
 
     @Test

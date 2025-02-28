@@ -38,28 +38,31 @@ public class GameLoop {
     Random random = new Random();
     File menu = new File("data\\consoleVisual.txt");
 
-    File exercise = new File("data\\exerciseEvents.txt");
-    File gaming = new File("data\\gamingEvents.txt");
-    File school = new File("data\\schoolEvents.txt");
-    File shower = new File("data\\showerDialogue.txt");
-    File socialize = new File("data\\socializeEvents.txt");
-    File study = new File("data\\studyEvents.txt");
-    static File general = new File("data\\introAndEnding.txt");
-    static File bartholomew = new File("data\\charBartholomew.txt");
-    static File evie = new File("data\\charEvie.txt");
-    static File danielle = new File("data\\charDanielle.txt");
-    static File medea = new File("data\\charMedea.txt");
-    static File minerva = new File("data\\charMinerva.txt");
-    static File owen = new File("data\\charOwen.txt");
-    static File tyler = new File("data\\charTyler.txt");
+    static File EXERCISE_FILE = new File("data\\exerciseEvents.txt");
+    static File GAMING_FILE = new File("data\\gamingEvents.txt");
+    static File SCHOOL_FILE = new File("data\\schoolEvents.txt");
+    static File SHOWER_FILE = new File("data\\showerDialogue.txt");
+    static File SOCIALIZE_FILE = new File("data\\socializeEvents.txt");
+    static File STUDY_FILE = new File("data\\studyEvents.txt");
 
-    static Character barth = new Character("Bartholomew", "intelligence", 30, bartholomew);
-    static Character ev = new Character("Evie", "health", 30, evie);
-    static Character med = new Character("Medea", "hygiene", 30, medea);
-    static Character min = new Character("Minerva", "charisma", 90, minerva);
-    static Character dan = new Character("Danielle", "charisma", 30, danielle);
-    static Character ow = new Character("Owen", "gaming", 50, owen);
-    static Character tyl = new Character("Tyler", "kindness", 90, tyler);
+    static File GENERAL_FILE = new File("data\\introAndEnding.txt");
+    static File BARTHOLOMEW_FILE = new File("data\\charBartholomew.txt");
+    static File EVIE_FILE = new File("data\\charEvie.txt");
+    static File DANIELLE_FILE = new File("data\\charDanielle.txt");
+    static File MEDEA_FILE = new File("data\\charMedea.txt");
+    static File MINERVA_FILE = new File("data\\charMinerva.txt");
+    static File OWEN_FILE = new File("data\\charOwen.txt");
+    static File TYLER_FILE = new File("data\\charTyler.txt");
+
+    static Character BARTHOLOMEW = new Character("Bartholomew", "intelligence", 30, BARTHOLOMEW_FILE);
+    static Character EVIE = new Character("Evie", "health", 30, EVIE_FILE);
+    static Character MEDEA = new Character("Medea", "hygiene", 30, MEDEA_FILE);
+    static Character MINERVA = new Character("Minerva", "charisma", 90, MINERVA_FILE);
+    static Character DANIELLE = new Character("Danielle", "charisma", 30, DANIELLE_FILE);
+    static Character OWEN = new Character("Owen", "gaming", 50, OWEN_FILE);
+    static Character TYLER = new Character("Tyler", "kindness", 90, TYLER_FILE);
+
+    static final String LOCATION = "data\\mainGameState.json";
 
     DialogueManager text;
     CharacterManager charManager;
@@ -68,10 +71,7 @@ public class GameLoop {
     Player player; 
     int day;
     NoteFolder noteFolder;
-
-    ArrayList<Character> allChar = new ArrayList<Character>();
-
-    static final String LOCATION = "data\\mainGameState.json";
+    ArrayList<Character> allChar;
 
     public GameLoop() {
         text = new DialogueManager();
@@ -80,12 +80,12 @@ public class GameLoop {
         gs = new GameState(); 
         allChar = new ArrayList<Character>();
         noteFolder =  new NoteFolder();
-        allChar.add(barth);
-        allChar.add(ev);
-        allChar.add(med);
-        allChar.add(min);
-        allChar.add(tyl);
-        allChar.add(ow);
+        allChar.add(BARTHOLOMEW);
+        allChar.add(EVIE);
+        allChar.add(MEDEA);
+        allChar.add(MINERVA);
+        allChar.add(TYLER);
+        allChar.add(OWEN);
         day = 1;
     }
 
@@ -97,12 +97,12 @@ public class GameLoop {
         this.player = player;
         noteFolder =  new NoteFolder();
         allChar = new ArrayList<Character>();
-        allChar.add(barth);
-        allChar.add(ev);
-        allChar.add(med);
-        allChar.add(min);
-        allChar.add(tyl);
-        allChar.add(ow);
+        allChar.add(BARTHOLOMEW);
+        allChar.add(EVIE);
+        allChar.add(MEDEA);
+        allChar.add(MINERVA);
+        allChar.add(TYLER);
+        allChar.add(OWEN);
         day = 1;
     }
 
@@ -117,12 +117,12 @@ public class GameLoop {
                 if (choice >= 7 && choice <= 12 || choice == 0) {
                     if (choice == 7) {
                         triggerSleep(); // player sleeps early and day advances
-                        day = day+1;
+                        day = day + 1;
                         return day;
                     } else if (choice == 12) {
-                        saveOrReload();
+                        saveOrReload(); 
                     } else {
-                        handleSpecialChoice(choice);
+                        handleSpecialChoice(choice); 
                     }
                 } else {
                     action(choice); // processes player action
@@ -137,17 +137,17 @@ public class GameLoop {
     }
 
     // EFFECTS: brings user into a menu where they can save their data or reload
-    // past saved data
+    //          past saved data
     public void saveOrReload() {
         System.out.println("What would you like to do?\r\n1. save the game\r\n2. load a save");
         while (true) {
             try {
                 int choice = input.nextInt();
                 if (choice == 1) {
-                    save();
+                    save(); // save game
                     break;
                 } else if (choice == 2) {
-                    load();
+                    load(); // load game
                     break;
                 }
             } catch (InputMismatchException e) {
@@ -161,12 +161,14 @@ public class GameLoop {
     public void save() {
         SaveWriter saveWriter = new SaveWriter(LOCATION);
         try {
+            // saves the game state at this point
             gs.addPlayer(player);
             gs.addCharManager(charManager);
             gs.addCharacters(allChar);
             gs.addNoteFolder(noteFolder);
             gs.addDay(day);
-            
+
+            // writes this information into a json file
             saveWriter.open();
             saveWriter.write(gs);
             saveWriter.close();
@@ -182,23 +184,14 @@ public class GameLoop {
         SaveReader saveReader = new SaveReader(LOCATION);
         GameState load = new GameState();
         try {
-            // System.out.println(player);
-            // System.out.println(day);
-            // System.out.println();
-            // System.out.println();
-            // System.out.println();
-            System.out.println("Before Loading: Day = " + gs.getDay());
             load = saveReader.readGameState();
-            this.gs = load;
-            this.player = gs.getPlayer();
+            this.gs = load; // game state updated to the load
+
+            // change all objects to the loaded objects
+            this.player = gs.getPlayer(); 
             this.day = gs.getDay();
             this.charManager = gs.getCharacterManager();
             this.noteFolder = gs.getNoteFolder();
-            System.out.println(gs.getDay());
-            System.out.println(gs.getCharacters());
-            System.out.println(gs.getCharacterManager());
-            System.out.println(gs.getPlayer());
-            System.out.println(gs.getNoteFolder());
 
             System.out.println("your game was successfully loaded to " + LOCATION + "!");
         } catch (IOException e) {
@@ -370,22 +363,22 @@ public class GameLoop {
     public void action(int choice) throws IOException {
         if (choice == 1 && player.getEnergy() >= 10) { // go to class
             player.setEnergy(player.getEnergy() - 10);
-            player.setGrade(player.getGrade() + 1 + runEvent(school, randomEvent()));
+            player.setGrade(player.getGrade() + 1 + runEvent(SCHOOL_FILE, randomEvent()));
         } else if (choice == 2 && player.getEnergy() >= 20) { // study
             player.study();
-            player.setIntelligence(player.getIntelligence() + runEvent(study, randomEvent()));
+            player.setIntelligence(player.getIntelligence() + runEvent(STUDY_FILE, randomEvent()));
         } else if (choice == 3 && player.getEnergy() >= 20) { // socialize
             player.socialize();
-            player.setCharisma(player.getCharisma() + runEvent(socialize, randomEvent()));
+            player.setCharisma(player.getCharisma() + runEvent(SOCIALIZE_FILE, randomEvent()));
         } else if (choice == 4 && player.getEnergy() >= 20) { // game
             player.game();
-            player.setRank(player.getRank() + runEvent(gaming, randomEvent()));
+            player.setRank(player.getRank() + runEvent(GAMING_FILE, randomEvent()));
         } else if (choice == 5 && player.getEnergy() >= 20) { // exercise
             player.exercise();
-            player.setHealth(player.getHealth() + runEvent(exercise, randomEvent()));
+            player.setHealth(player.getHealth() + runEvent(EXERCISE_FILE, randomEvent()));
         } else if (choice == 6 && player.getEnergy() >= 10) { // shower
             player.shower();
-            player.setHygiene(player.getHygiene() + runEvent(shower, randomEvent()));
+            player.setHygiene(player.getHygiene() + runEvent(SHOWER_FILE, randomEvent()));
         } else { // not enough energy
             System.out.println("You don't have enough energy to do that.");
         }
@@ -438,7 +431,7 @@ public class GameLoop {
 
     // EFFECTS: initializes characters that the player will meet during the game
     public void initializeCharacters(Random random) {
-        charManager.addMetCharacters(ow); // adds owen to the player's met characters (default)
+        charManager.addMetCharacters(OWEN); // adds owen to the player's met characters (default)
         charManager.addMetCharacters(allChar.get(random.nextInt(allChar.size()))); // adds a random npc
     }
 
@@ -455,7 +448,7 @@ public class GameLoop {
                     day = processDailyEvents(); // loops through the day
                 } while (player.getEnergy() > 0);
                 player.sleep(); // automatically restores player energy to max
-                day = day +1;
+                day = day + 1;
             } while (day < 15);
             System.out.println("You beat the game!");
         } catch (IOException e) {
@@ -497,7 +490,7 @@ public class GameLoop {
         String name = "";
         int choice = -1;
         Scanner input = new Scanner(System.in);
-        String firstIntro = text.getDialogue(general, 0);
+        String firstIntro = text.getDialogue(GENERAL_FILE, 0);
         System.out.println(firstIntro);
         do {
             name = input.next(); // user inputs the name
@@ -512,7 +505,7 @@ public class GameLoop {
         } while (choice != 2); // loops until player confirms their name
 
         System.out.println("Of course! How could you forget? The great " + name + " Johnvis!\r\n");
-        String secondIntro = text.getDialogue(general, 1);
+        String secondIntro = text.getDialogue(GENERAL_FILE, 1);
         System.out.println(secondIntro);
         System.out.println();
         return name;

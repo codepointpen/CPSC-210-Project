@@ -5,6 +5,18 @@ import org.json.JSONObject;
 
 import java.io.*;
 
+// SaveWriter class is responsible for saving the current game state to a JSON file, allowing the 
+// player to resume their progress at a later time. It converts game objects into JSON format and writes them to a file.
+//
+// Attributes:
+// - location: The file path where the game data will be saved.
+// - writer: A PrintWriter object used to write JSON data to the save file.
+//
+// Methods:
+// - open: Opens the file for writing; throws an exception if the file cannot be opened.
+// - write: Writes the JSON representation of the current GameState to the file.
+// - close: Closes the file writer to ensure data integrity.
+// - saveToFile: Writes a string representation of JSON data to the save file.
 public class SaveWriter {
     private static final int TAB = 4;
     private PrintWriter writer;

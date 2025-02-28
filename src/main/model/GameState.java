@@ -6,9 +6,28 @@ import persistence.JsonObject;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
+// A game save file, tracking player progress, characters, and other key game elements.
+//
+// Attributes:
+// - player: The player character in the game.
+// - characters: A list of all NPCs (non-playable characters) in the game.
+// - characterManager: Manages the player's interactions with NPCs, including meeting new characters.
+// - noteFolder: A collection of notes saved during gameplay.
+// - day: The current in-game day, which progresses as the game advances.
+//
+// Methods:
+// - getPlayer: Returns the player object.
+// - getCharacters: Returns the list of NPCs.
+// - getCharacterManager: Returns the CharacterManager instance managing NPC interactions.
+// - getNoteFolder: Returns the NoteFolder storing notes collected during the game.
+// - getDay: Returns the current game day.
+// - addPlayer: Sets the player object for the game state.
+// - addCharacters: Updates the list of NPCs in the game state.
+// - addCharManager: Assigns a CharacterManager to the game state.
+// - addNoteFolder: Assigns a NoteFolder to the game state.
+// - addDay: Updates the current day in the game state.
+// - toJson: Converts the entire game state into a JSON object for saving.
 public class GameState implements JsonObject {
     static File bartholomew = new File("data\\charBartholomew.txt");
     static File evie = new File("data\\charEvie.txt");
@@ -96,7 +115,6 @@ public class GameState implements JsonObject {
     // MODIFIES: this
     // EFFECTS: adds new day to the game data
     public void addDay(int day) {
-        System.out.println("addDay() called with: " + day);
         this.day = day;
     }
 
@@ -179,6 +197,7 @@ public class GameState implements JsonObject {
         JSONObject folder = new JSONObject();
         JSONArray collectionsArray = new JSONArray();
 
+        // add note collections into folder
         for (int x = 0; x < noteFolder.getFolder().size(); x++) {
             NoteCollection collection = noteFolder.getFolder().get(x);
             JSONObject collectionJson = new JSONObject();
@@ -186,6 +205,7 @@ public class GameState implements JsonObject {
 
             JSONArray notes = new JSONArray();
 
+            // add notes to note collection
             for (int y = 0; y < collection.getCollection().size(); y++) {
                 Note note = collection.getCollection().get(y);
                 JSONObject noteJson = new JSONObject();

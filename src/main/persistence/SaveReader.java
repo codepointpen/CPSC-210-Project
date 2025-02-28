@@ -17,6 +17,21 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+// SaveReader class is responsible for reading game data from a JSON file and converting it back into 
+// the appropriate game objects. It retrieves saved player progress, characters, and other game-related data.
+//
+// Attributes:
+// - saveFile: The file path of the saved game data.
+//
+// Methods:
+// - readGameState: Reads a saved game state from a JSON file and returns a GameState object.
+// - readFile: Reads the contents of the save file as a string.
+// - parseGameState: Converts a JSON object into a GameState instance, initializing game data.
+// - addPlayer: Extracts and sets player attributes from the JSON data into the GameState.
+// - addCharacters: Extracts and sets character attributes from the JSON data into the GameState.
+// - addCharacterManager: Updates the CharacterManager with loaded characters from the JSON file.
+// - addNoteFolder: Converts JSON data into NoteFolder objects and assigns them to the GameState.
+// - addDay: Retrieves the day value from the JSON and sets it in the GameState.
 public class SaveReader {
     private String saveFile;
 
@@ -39,11 +54,12 @@ public class SaveReader {
     public String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
 
+        // reads every line as a stream
         try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s));
+            stream.forEach(s -> contentBuilder.append(s)); // turns streams into strings and appends them to builder
         }
         
-        return contentBuilder.toString();
+        return contentBuilder.toString(); // turns builder into a single string and returns it
 
     }
 
@@ -65,7 +81,7 @@ public class SaveReader {
         for (int x = 0; x < jsonArray.length(); x++) {
             Object obj = jsonArray.get(x);
             JSONObject charJson = (JSONObject) obj;
-
+            // adds character traits from json file to character object
             String name = charJson.getString("name");
             String trait = charJson.getString("trait");
             int threshold = charJson.getInt("threshold");
@@ -93,9 +109,10 @@ public class SaveReader {
 
         CharacterManager charManager = new CharacterManager(); 
 
+        // checks if gs.getCharacters().get(x).getName() match up with JSON file
         for (int x = 0; x < characters.size(); x++) {
             Character npc = characters.get(x);
-            
+            // met characters
             for (int y = 0; y < metJson.length(); y++) {
                 String metName = metJson.getString(y);
                 if (metName.equals(npc.getName())) {
@@ -104,7 +121,7 @@ public class SaveReader {
                 }
             }
             
-            
+            // new characters
             for (int z = 0; z < newJson.length(); z++) {
                 String newName = newJson.getString(z);
                 if (newName.equals(npc.getName())) {
@@ -124,6 +141,8 @@ public class SaveReader {
         NoteFolder noteFolder = new NoteFolder();
         JSONObject folderJson = jsonObject.getJSONObject("noteFolder");
         JSONArray jsonArray = folderJson.getJSONArray("collections");
+
+        // adds note collections from json to note folder
         for (int x = 0; x < jsonArray.length(); x++) {
             Object obj = jsonArray.get(x);
             JSONObject jsonCollection = (JSONObject) obj;
@@ -132,6 +151,7 @@ public class SaveReader {
 
             JSONArray noteJson = jsonCollection.getJSONArray("notes");
 
+            // adds notes to note collection from json
             for (int y = 0; y < noteJson.length(); y++) {
                 Object noteObj = noteJson.get(y);
                 JSONObject jsonNote = (JSONObject) noteObj;
@@ -154,6 +174,7 @@ public class SaveReader {
 
         Player player = new Player(name);
 
+        // takes json values and populates a player that matches the json
         player.setEnergy(json.getInt("energy"));
         player.setGrade(json.getInt("grade"));
         player.setRank(json.getInt("rank"));
@@ -178,9 +199,7 @@ public class SaveReader {
     // EFFECTS: parses day from given JSON object and adds to given GameState
     private void addDay(GameState gs, JSONObject jsonObject) {
         int day = jsonObject.getInt("day");
-        System.out.println("Loaded Day from JSON: " + day);
         gs.addDay(day);
-        System.out.println("GameState Day After Loading: " + gs.getDay());
     }
 
 }

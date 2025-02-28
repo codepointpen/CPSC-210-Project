@@ -19,3 +19,6 @@ This application will have the following user stories:
 - As a user, I want to be able to select a sticky note and edit the content after the note has been created.
 - As a user, I want to be able to have the option to save the entire state of the application (the notes, note collections, friendships with npcs) to file
 - As a user, I want to be able to have the option to reload that state from file and resume exactly where I left off in the save
+
+## Credits
+- In SaveReader, SaveWriter, and all related Json classes, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
