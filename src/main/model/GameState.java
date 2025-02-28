@@ -87,7 +87,8 @@ public class GameState implements JsonObject {
     }
 
     // EFFECTS: returns player as a JSON object
-    private JSONObject playerToJson() {
+    private JSONArray playerToJson() {
+        JSONArray jsonArray = new JSONArray();
         JSONObject json = new JSONObject();
         json.put("name", player.getName());
         json.put("energy", player.getEnergy());
@@ -104,7 +105,8 @@ public class GameState implements JsonObject {
         json.put("charismaMod", player.getCharismaMod());
         json.put("intelligenceMod", player.getIntelligenceMod());
         json.put("winRateMod", player.getWinRateMod());
-        return json;
+        jsonArray.put(json);
+        return jsonArray;
     }
 
     // EFFECTS: returns characters as a JSON array
@@ -126,6 +128,7 @@ public class GameState implements JsonObject {
 
     // EFFECTS: returns CharacterManager as a JSON object that comprises of two JSON arrays
     private JSONObject charManagerToJson() {
+        JSONArray jsonArray = new JSONArray();
         JSONObject json = new JSONObject();
 
         JSONArray metChar = new JSONArray(); // add met character names to the array!
@@ -142,6 +145,8 @@ public class GameState implements JsonObject {
 
         json.put("metCharacters", metChar);
         json.put("newCharacters", newChar);
+
+        jsonArray.put(json);
 
         return json;
     }
@@ -171,9 +176,11 @@ public class GameState implements JsonObject {
     }
 
     // EFFECTS: returns day as a JSON object
-    private JSONObject day() {
+    private JSONArray day() {
+        JSONArray jsonArray = new JSONArray();
         JSONObject json = new JSONObject();
         json.put("day", day);
-        return json;
+        jsonArray.put(json);
+        return jsonArray;
     }
 }

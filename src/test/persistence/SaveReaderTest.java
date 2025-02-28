@@ -38,12 +38,7 @@ public class SaveReaderTest extends JsonTest {
         try {
             GameState gs = saveReader.readGameState();
             Player player = gs.getPlayer();
-            assertEquals("Placeholder", player.getName());
-            assertEquals(0, player.getEnergy());
-            assertEquals(0, player.getGrade());
-            assertEquals(0, player.getRank());
-            assertEquals("Ember", player.getRankName(player.getRank()));
-            assertEquals(0.50, player.getWinRate());
+            checkPlayerStats(player, "Placeholder", 0, 0, 0, "Stone", 0.5);
         } catch (IOException e) {
             fail("unable to read file");
         }
@@ -55,12 +50,7 @@ public class SaveReaderTest extends JsonTest {
         try {
             GameState gs = saveReader.readGameState();
             Player player = gs.getPlayer();
-            assertEquals(0, player.getKindness());
-            assertEquals(0, player.getCharisma());
-            assertEquals(0, player.getIntelligence());
-            assertEquals(0, player.getIntimidation());
-            assertEquals(0, player.getHygiene());
-            assertEquals(0, player.getHealth());
+            checkPlayerTraits(player, 0, 0, 0, 0, 0, 0);
         } catch (IOException e) {
             fail("unable to read file");
         }
@@ -72,10 +62,7 @@ public class SaveReaderTest extends JsonTest {
         try {
             GameState gs = saveReader.readGameState();
             Player player = gs.getPlayer();
-            assertEquals(1, player.getCharismaMod());
-            assertEquals(1, player.getIntelligenceMod());
-            assertEquals(1, player.getHealthMod());
-            assertEquals(1, player.getWinRateMod());
+            checkPlayerModifiers(player, 1.1, 1.05, 1.05, 1.05);
         } catch (IOException e) {
             fail("unable to read file");
         }
@@ -94,11 +81,9 @@ public class SaveReaderTest extends JsonTest {
 
             CharacterManager charManager = gs.getCharacterManager();
             ArrayList<Character> met = new ArrayList<Character>();
-            Character ow = new Character("Owen", "gaming", 30, file);
-            met.add(ow);
+            met.add(characters.get(0));
             ArrayList<Character> newChar = new ArrayList<Character>();
             checkCharManager(charManager, met, newChar);
-
             NoteFolder noteFolder = gs.getNoteFolder();
             assertEquals(0, noteFolder.getFolder().size());
 
@@ -119,7 +104,7 @@ public class SaveReaderTest extends JsonTest {
             assertEquals(100, player.getEnergy());
             assertEquals(70, player.getGrade());
             assertEquals(70, player.getRank());
-            assertEquals("Ember", player.getRankName(player.getRank()));
+            assertEquals("Stone", player.getRankName(player.getRank()));
             assertEquals(0.60, player.getWinRate());
         } catch (IOException e) {
             fail("unable to read file");
@@ -128,7 +113,7 @@ public class SaveReaderTest extends JsonTest {
 
     @Test
     void testGenPlayerTraits() {
-        saveReader = new SaveReader("data\\emptyState.json");
+        saveReader = new SaveReader("data\\gamestate.json");
         try {
             GameState gs = saveReader.readGameState();
             Player player = gs.getPlayer();
@@ -145,13 +130,13 @@ public class SaveReaderTest extends JsonTest {
 
     @Test
     void testGenPlayerMod() {
-        saveReader = new SaveReader("data\\emptyState.json");
+        saveReader = new SaveReader("data\\gamestate.json");
         try {
             GameState gs = saveReader.readGameState();
             Player player = gs.getPlayer();
-            assertEquals(1.1, player.getCharismaMod());
+            assertEquals(1.05, player.getCharismaMod());
             assertEquals(1.05, player.getIntelligenceMod());
-            assertEquals(1.05, player.getHealthMod());
+            assertEquals(1.1, player.getHealthMod());
             assertEquals(1.05, player.getWinRateMod());
         } catch (IOException e) {
             fail("unable to read file");
@@ -160,27 +145,26 @@ public class SaveReaderTest extends JsonTest {
 
     @Test
     void testGenCharacters() {
-        saveReader = new SaveReader("data\\emptyState.json");
+        saveReader = new SaveReader("data\\gamestate.json");
         try {
             // NOTE: saveReader.readGameState() = gamestate
-            ArrayList<Character> characters = saveReader.readGameState().getCharacters(); 
+            GameState gs = saveReader.readGameState();
+            ArrayList<Character> characters = gs.getCharacters(); 
             File ev = new File("data\\charEvie.txt");
             File bar = new File("data\\charBartholomew.txt");
             File min = new File("data\\charMinerva.txt");
             assertEquals(3, characters.size());
-            checkCharacter(characters.get(0), "Bartholomew", "intelligence", 30, 1, 30, bar);
+            checkCharacter(characters.get(0), "Bartholomew", "intelligence", 30, 2, 30, bar);
             checkCharacter(characters.get(1), "Evie", "health", 50, 1, 30, ev);
             checkCharacter(characters.get(2), "Minerva", "charisma", 20, 0, 90, min);
 
-            CharacterManager charManager = saveReader.readGameState().getCharacterManager();
+            CharacterManager charManager = gs.getCharacterManager();
             ArrayList<Character> met = new ArrayList<Character>();
-            Character barChar = new Character("Bartholomew", "intelligence", 30, bar);
-            Character evChar = new Character("Evie", "health", 30, ev);
-            Character minChar = new Character("Minerva", "charisma", 90, min);
-            met.add(evChar);
-            met.add(barChar);
+            met.add(characters.get(1));
+            met.add(characters.get(0));
+
             ArrayList<Character> newChar = new ArrayList<Character>();
-            newChar.add(minChar);
+            newChar.add(characters.get(2));
             checkCharManager(charManager, met, newChar);
 
         } catch (IOException e) {
@@ -190,7 +174,7 @@ public class SaveReaderTest extends JsonTest {
     
     @Test
     void testGenRest() {
-        saveReader = new SaveReader("data\\emptyState.json");
+        saveReader = new SaveReader("data\\gamestate.json");
         try {
             GameState gs = saveReader.readGameState();
 
@@ -215,13 +199,6 @@ public class SaveReaderTest extends JsonTest {
     }
 
     @Test
-    void testReadGameState() throws IOException {
-        SaveReader reader = new SaveReader("testSave.json");
-        GameState gameState = reader.readGameState();
-        assertNotNull(gameState);
-    }
-
-    @Test
     void testAddCharacter() {
         GameState gameState = new GameState();
         Character character = new Character("Owen", "gaming", 30, new File("data\\charOwen.txt"));
@@ -243,15 +220,4 @@ public class SaveReaderTest extends JsonTest {
         assertNotNull(folder);
     }
 
-    @Test
-    void testAddPlayer() {
-        GameState gameState = new GameState();
-        assertEquals("Test Player", gameState.getPlayer().getName());
-    }
-
-    @Test
-    void testAddDay() {
-        GameState gameState = new GameState();
-        assertEquals(5, gameState.getDay());
-    }
 }

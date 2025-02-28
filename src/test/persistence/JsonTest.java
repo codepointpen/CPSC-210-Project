@@ -15,7 +15,7 @@ import model.Player;
 public class JsonTest {
 
     protected void checkPlayerStats(Player player, String name, int energy, int grade, int rank, String rankName,
-            int win) {
+            double win) {
         assertEquals(name, player.getName());
         assertEquals(energy, player.getEnergy());
         assertEquals(grade, player.getGrade());

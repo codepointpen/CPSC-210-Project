@@ -86,13 +86,16 @@ public class SaveReader {
     // MODIFIES: gs
     // EFFECTS: parses CharacterManager from given JSON object and adds to given GameState
     private void addCharacterManager(GameState gs, JSONObject jsonObject) {
-        CharacterManager charManager = new CharacterManager();
-        JSONArray metJson = jsonObject.getJSONArray("metCharacters"); 
-        JSONArray newJson = jsonObject.getJSONArray("newCharacters");
+        JSONObject cmJson = jsonObject.getJSONObject("characterManager");
+        JSONArray metJson = cmJson.getJSONArray("metCharacters"); 
+        JSONArray newJson = cmJson.getJSONArray("newCharacters");
         ArrayList<Character> characters = gs.getCharacters();
+
+        CharacterManager charManager = new CharacterManager(); 
 
         for (int x = 0; x < characters.size(); x++) {
             Character npc = characters.get(x);
+            
             for (int y = 0; y < metJson.length(); y++) {
                 String metName = metJson.getString(y);
                 if (metName.equals(npc.getName())) {
@@ -100,6 +103,8 @@ public class SaveReader {
                     break;
                 }
             }
+            
+            
             for (int z = 0; z < newJson.length(); z++) {
                 String newName = newJson.getString(z);
                 if (newName.equals(npc.getName())) {
@@ -107,16 +112,18 @@ public class SaveReader {
                     break;
                 }
             }
+            
         }
+
         gs.addCharManager(charManager);
-        
     }
 
     // MODIFIES: gs
     // EFFECTS: parses NoteFolder from given JSON object and adds to given GameState
     private void addNoteFolder(GameState gs, JSONObject jsonObject) {
         NoteFolder noteFolder = new NoteFolder();
-        JSONArray jsonArray = jsonObject.getJSONArray("collections");
+        JSONObject folderJson = jsonObject.getJSONObject("noteFolder");
+        JSONArray jsonArray = folderJson.getJSONArray("collections");
         for (int x = 0; x < jsonArray.length(); x++) {
             Object obj = jsonArray.get(x);
             JSONObject jsonCollection = (JSONObject) obj;
@@ -142,26 +149,27 @@ public class SaveReader {
     // MODIFIES: gs
     // EFFECTS: parses Player from given JSON object and adds to given GameState
     private void addPlayer(GameState gs, JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
+        JSONObject json = jsonObject.getJSONObject("player");
+        String name = json.getString("name");
 
         Player player = new Player(name);
 
-        player.setEnergy(jsonObject.getInt("energy"));
-        player.setGrade(jsonObject.getInt("grade"));
-        player.setRank(jsonObject.getInt("rank"));
+        player.setEnergy(json.getInt("energy"));
+        player.setGrade(json.getInt("grade"));
+        player.setRank(json.getInt("rank"));
 
-        player.setKindness(jsonObject.getInt("kindness"));
-        player.setIntimidation(jsonObject.getInt("intimidation"));
-        player.setHealth(jsonObject.getDouble("health"));
-        player.setCharisma(jsonObject.getDouble("charisma"));
-        player.setHygiene(jsonObject.getDouble("hygiene"));
-        player.setIntelligence(jsonObject.getDouble("intelligence"));
-        player.setWinRate(jsonObject.getDouble("winRate"));
+        player.setKindness(json.getInt("kindness"));
+        player.setIntimidation(json.getInt("intimidation"));
+        player.setHealth(json.getDouble("health"));
+        player.setCharisma(json.getDouble("charisma"));
+        player.setHygiene(json.getDouble("hygiene"));
+        player.setIntelligence(json.getDouble("intelligence"));
+        player.setWinRate(json.getDouble("winRate"));
 
-        player.setHealthMod(jsonObject.getDouble("healthMod"));
-        player.setCharismaMod(jsonObject.getDouble("charismaMod"));
-        player.setIntelligenceMod(jsonObject.getDouble("intelligenceMod"));
-        player.setWinRateMod(jsonObject.getDouble("winRateMod"));
+        player.setHealthMod(json.getDouble("healthMod"));
+        player.setCharismaMod(json.getDouble("charismaMod"));
+        player.setIntelligenceMod(json.getDouble("intelligenceMod"));
+        player.setWinRateMod(json.getDouble("winRateMod"));
 
         gs.addPlayer(player);
     }
