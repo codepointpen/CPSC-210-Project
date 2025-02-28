@@ -32,7 +32,6 @@ import persistence.SaveWriter;
 // the daily cycle of the game. The game progresses over a series of days, during which the 
 // player interacts with different characters and performs various actions. At the end of the 
 // game, the player’s performance is evaluated. After 14 days, an ending plays and the game ends.
-
 public class GameLoop {
     Scanner input = new Scanner(System.in);
     Random random = new Random();
