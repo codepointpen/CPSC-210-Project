@@ -73,6 +73,7 @@ public class GameLoop {
     NoteFolder noteFolder;
     ArrayList<Character> allChar;
 
+    // EFFECTS: constructs a game loop with no player
     public GameLoop() {
         text = new DialogueManager();
         charManager = new CharacterManager();
@@ -89,6 +90,7 @@ public class GameLoop {
         day = 1;
     }
 
+    // EFFECTS: constructs a game loop with a given player
     public GameLoop(Player player) {
         text = new DialogueManager();
         charManager = new CharacterManager();
@@ -106,7 +108,7 @@ public class GameLoop {
         day = 1;
     }
 
-
+    // MODIFIES: this
     // EFFECTS: the main code loop for one day
     public int dayLoop()
             throws IOException {
@@ -157,6 +159,7 @@ public class GameLoop {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: saves gameState to the file
     public void save() {
         SaveWriter saveWriter = new SaveWriter(LOCATION);
