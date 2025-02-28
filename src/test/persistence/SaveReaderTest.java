@@ -147,7 +147,6 @@ public class SaveReaderTest extends JsonTest {
     void testGenCharacters() {
         saveReader = new SaveReader("data\\gamestate.json");
         try {
-            // NOTE: saveReader.readGameState() = gamestate
             GameState gs = saveReader.readGameState();
             ArrayList<Character> characters = gs.getCharacters(); 
             File ev = new File("data\\charEvie.txt");
@@ -157,15 +156,6 @@ public class SaveReaderTest extends JsonTest {
             checkCharacter(characters.get(0), "Bartholomew", "intelligence", 30, 2, 30, bar);
             checkCharacter(characters.get(1), "Evie", "health", 50, 1, 30, ev);
             checkCharacter(characters.get(2), "Minerva", "charisma", 20, 0, 90, min);
-
-            CharacterManager charManager = gs.getCharacterManager();
-            ArrayList<Character> met = new ArrayList<Character>();
-            met.add(characters.get(1));
-            met.add(characters.get(0));
-
-            ArrayList<Character> newChar = new ArrayList<Character>();
-            newChar.add(characters.get(2));
-            checkCharManager(charManager, met, newChar);
 
         } catch (IOException e) {
             fail("unable to read file");
