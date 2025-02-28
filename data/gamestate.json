@@ -12,12 +12,11 @@
       "hygiene": 60.0,
       "intelligence": 75.0,
       "winRate": 0.60,
-      "modifiers": {
-        "healthMod": 1.1,
-        "charismaMod": 1.05,
-        "intelligenceMod": 1.05,
-        "winRateMod": 1.05
-      }
+      "healthMod": 1.1,
+      "charismaMod": 1.05,
+      "intelligenceMod": 1.05,
+      "winRateMod": 1.05
+      
     },
     "characters": [
       {

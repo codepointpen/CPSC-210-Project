@@ -41,8 +41,29 @@ public class GameState implements JsonObject {
     }
 
     // MODIFIES: this
+    // EFFECTS: adds plaer to the game data
+    public void addPlayer(Player player) {
+    }
+
+
+    // MODIFIES: this
     // EFFECTS: adds a new character to the game data
     public void addCharacter(Character character) {
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds new characterManager to the game data
+    public void addCharManager(CharacterManager charManager) {
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds noteFolder to the game data
+    public void addNoteFolder(NoteFolder noteFolder) {
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds new day to the game data
+    public void addDay(int day) {
     }
 
     @Override
