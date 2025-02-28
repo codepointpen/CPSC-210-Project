@@ -223,7 +223,7 @@ public class SaveReaderTest extends JsonTest {
 
     @Test
     void testAddCharacter() {
-        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        GameState gameState = new GameState();
         Character character = new Character("Owen", "gaming", 30, new File("data\\charOwen.txt"));
         gameState.getCharacters().add(character);
         assertEquals(1, gameState.getCharacters().size());
@@ -231,27 +231,27 @@ public class SaveReaderTest extends JsonTest {
 
     @Test
     void testAddCharacterManager() {
-        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        GameState gameState = new GameState();
         CharacterManager manager = gameState.getCharacterManager();
         assertNotNull(manager);
     }
 
     @Test
     void testAddNoteFolder() {
-        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        GameState gameState = new GameState();
         NoteFolder folder = gameState.getNoteFolder();
         assertNotNull(folder);
     }
 
     @Test
     void testAddPlayer() {
-        GameState gameState = new GameState(new Player("Test Player"), new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        GameState gameState = new GameState();
         assertEquals("Test Player", gameState.getPlayer().getName());
     }
 
     @Test
     void testAddDay() {
-        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 5);
+        GameState gameState = new GameState();
         assertEquals(5, gameState.getDay());
     }
 }
