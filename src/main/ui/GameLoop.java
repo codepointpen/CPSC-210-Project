@@ -66,6 +66,8 @@ public class GameLoop {
 
     static ArrayList<Character> allChar = new ArrayList<Character>();
 
+    static final String LOCATION = "data\\mainGameState.json";
+
     // EFFECTS: initializes allChar with unchanging number of char
     void setUp() {
         allChar.add(barth);
@@ -83,10 +85,12 @@ public class GameLoop {
         while (true) {
             try {
                 int choice = input.nextInt();
-                if (choice == 7 || choice == 0 || choice == 8 || choice == 9 || choice == 10 || choice == 11) {
+                if (choice == 7 || choice == 0 || choice == 8 || choice == 9 || choice == 10 || choice == 11 || choice == 12) {
                     if (choice == 7) {
                         triggerSleep(player); // player sleeps early and day advances
                         return ++day;
+                    } else if (choice == 12) {
+                        saveOrReload();
                     } else {
                         handleSpecialChoice(choice, player, charManager, noteFolder);
                     }
@@ -100,6 +104,22 @@ public class GameLoop {
             return day;
         }
         
+    }
+
+    // EFFECTS: brings user into a menu where they can save their data or reload past saved data
+    public void saveOrReload() {
+
+    }
+
+    // EFFECTS: saves gameState to the file
+    public void save() {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads gameState to file
+    public void load() {
+
     }
 
     // EFFECTS: handles special choices (notes, viewing stats, friendship)
@@ -327,7 +347,7 @@ public class GameLoop {
         char userChoice = input.next().charAt(0);
         String choiceDialogue = text.getDialogue(character.getEvents(), character.getEventCount(), userChoice);
         System.out.println(choiceDialogue); // displays dialogue based on user choice
-        //if choice not applicable, event ends prematurely
+        // if choice not applicable, event ends prematurely
         character.nextEvent();
     }
 
@@ -371,7 +391,7 @@ public class GameLoop {
                 if (charManager.getPlayerStat(player, npc.getTrait()) >= npc.getThreshold()) {
                     charManager.getNewCharacters().remove(npc);
                 }
-            } 
+            }
         }
 
     }
@@ -413,6 +433,5 @@ public class GameLoop {
         System.out.println();
         return name;
     }
-    
 
 }
