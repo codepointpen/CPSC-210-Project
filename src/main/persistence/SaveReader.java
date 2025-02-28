@@ -61,18 +61,6 @@ public class SaveReader {
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses Note from given JSON object and adds to given GameState
-    private void addNote(GameState wr, JSONObject jsonObject) {
-        
-    }
-
-    // MODIFIES: wr
-    // EFFECTS: parses NoteCollection from given JSON object and adds to given GameState
-    private void addNoteCollection(GameState wr, JSONObject jsonObject) {
-        
-    }
-
-    // MODIFIES: wr
     // EFFECTS: parses NoteFolder from given JSON object and adds to given GameState
     private void addNoteFolder(GameState wr, JSONObject jsonObject) {
         

@@ -213,4 +213,45 @@ public class SaveReaderTest extends JsonTest {
             fail("unable to read file");
         }
     }
+
+    @Test
+    void testReadGameState() throws IOException {
+        SaveReader reader = new SaveReader("testSave.json");
+        GameState gameState = reader.readGameState();
+        assertNotNull(gameState);
+    }
+
+    @Test
+    void testAddCharacter() {
+        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        Character character = new Character("Owen", "gaming", 30, new File("data\\charOwen.txt"));
+        gameState.getCharacters().add(character);
+        assertEquals(1, gameState.getCharacters().size());
+    }
+
+    @Test
+    void testAddCharacterManager() {
+        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        CharacterManager manager = gameState.getCharacterManager();
+        assertNotNull(manager);
+    }
+
+    @Test
+    void testAddNoteFolder() {
+        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        NoteFolder folder = gameState.getNoteFolder();
+        assertNotNull(folder);
+    }
+
+    @Test
+    void testAddPlayer() {
+        GameState gameState = new GameState(new Player("Test Player"), new ArrayList<>(), new CharacterManager(), new NoteFolder(), 0);
+        assertEquals("Test Player", gameState.getPlayer().getName());
+    }
+
+    @Test
+    void testAddDay() {
+        GameState gameState = new GameState(null, new ArrayList<>(), new CharacterManager(), new NoteFolder(), 5);
+        assertEquals(5, gameState.getDay());
+    }
 }
