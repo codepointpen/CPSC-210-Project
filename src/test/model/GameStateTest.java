@@ -1,5 +1,6 @@
 package model;
 
+import static org.junit.Assert.assertSame;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -7,7 +8,6 @@ import java.io.File;
 import java.util.ArrayList;
 
 import org.json.JSONObject;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class GameStateTest {
@@ -15,11 +15,11 @@ public class GameStateTest {
     @Test
     void testConstructor() {
         GameState gs = new GameState();
-        Player player = new Player("placeholder");
-        assertEquals("placeholder", gs.getPlayer());
+        assertEquals("placeholder", gs.getPlayer().getName());
         assertEquals(new ArrayList<Character>(), gs.getCharacters());
-        assertEquals(new CharacterManager(), gs.getCharacterManager());
-        assertEquals(new NoteFolder(), gs.getNoteFolder());
+        assertTrue(gs.getCharacterManager().getMetCharacters().isEmpty());
+        assertTrue(gs.getCharacterManager().getNewCharacters().isEmpty());
+        assertTrue(gs.getNoteFolder().getFolder().isEmpty());
         assertEquals(0, gs.getDay());
     }
 
@@ -38,7 +38,9 @@ public class GameStateTest {
     void testAddCharacter() {
         GameState gameState = new GameState();
         Character character = new Character("Tyler", "kindness", 50, new File("data\\charTyler.txt"));
-        gameState.addCharacter(character);
+        ArrayList<Character> characters = new ArrayList<Character>();
+        characters.add(character);
+        gameState.addCharacters(characters);
         assertTrue(gameState.getCharacters().contains(character));
     }
 

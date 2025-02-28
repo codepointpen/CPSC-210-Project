@@ -17,53 +17,62 @@ public class GameState implements JsonObject {
 
     // EFFECTS: constructs game data with provided attributes
     public GameState() {
-        //???
+        player = new Player("placeholder");
+        characters = new ArrayList<Character>();
+        characterManager = new CharacterManager();
+        noteFolder = new NoteFolder();
+        day = 0;
     }
 
     public Player getPlayer() {
-        return null;
+        return player;
     }
 
     public ArrayList<Character> getCharacters() {
-        return null;
+        return characters;
     }
 
     public CharacterManager getCharacterManager() {
-        return null;
+        return characterManager;
     }
 
     public NoteFolder getNoteFolder() {
-        return null;
+        return noteFolder;
     }
 
     public int getDay() {
-        return -1;
+        return day;
     }
 
     // MODIFIES: this
     // EFFECTS: adds plaer to the game data
     public void addPlayer(Player player) {
+        this.player = player;
     }
 
 
     // MODIFIES: this
     // EFFECTS: adds a new character to the game data
-    public void addCharacter(Character character) {
+    public void addCharacters(ArrayList<Character> characters) {
+        this.characters = characters;
     }
 
     // MODIFIES: this
     // EFFECTS: adds new characterManager to the game data
     public void addCharManager(CharacterManager charManager) {
+        this.characterManager = charManager;
     }
 
     // MODIFIES: this
     // EFFECTS: adds noteFolder to the game data
     public void addNoteFolder(NoteFolder noteFolder) {
+        this.noteFolder = noteFolder;
     }
 
     // MODIFIES: this
     // EFFECTS: adds new day to the game data
     public void addDay(int day) {
+        this.day = day;
     }
 
     @Override
@@ -73,32 +82,98 @@ public class GameState implements JsonObject {
         json.put("characters", charactersToJson());
         json.put("characterManager", charManagerToJson());
         json.put("noteFolder", noteFolderToJson());
-        json.put("day", day);
+        json.put("day", day());
         return json;
     }
 
-    // EFFECTS: returns player as a JSON array
-    private JSONArray playerToJson() {
-        return null;
+    // EFFECTS: returns player as a JSON object
+    private JSONObject playerToJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", player.getName());
+        json.put("energy", player.getEnergy());
+        json.put("grade", player.getGrade());
+        json.put("rank", player.getRank());
+        json.put("kindness", player.getKindness());
+        json.put("intimidation", player.getIntimidation());
+        json.put("health", player.getHealth());
+        json.put("charisma", player.getCharisma());
+        json.put("hygiene", player.getHygiene());
+        json.put("intelligence", player.getIntelligence());
+        json.put("winRate", player.getWinRate());
+        json.put("healthMod", player.getHealthMod());
+        json.put("charismaMod", player.getCharismaMod());
+        json.put("intelligenceMod", player.getIntelligenceMod());
+        json.put("winRateMod", player.getWinRateMod());
+        return json;
     }
 
     // EFFECTS: returns characters as a JSON array
     private JSONArray charactersToJson() {
-        return null;
+        JSONArray jsonArray = new JSONArray();
+        for (int x = 0; x < characters.size(); x++) {
+            Character npc = characters.get(x);
+            JSONObject json = new JSONObject();
+            json.put("name", npc.getName());
+            json.put("trait", npc.getTrait());
+            json.put("friendship", npc.getFriendship());
+            json.put("eventCounter", npc.getEventCount());
+            json.put("threshold", npc.getThreshold());
+            json.put("eventsFile", npc.getEvents().getPath()); 
+            jsonArray.put(json);
+        }
+        return jsonArray;
     }
 
-    // EFFECTS: returns CharacterManager as a JSON array
-    private JSONArray charManagerToJson() {
-        return null;
+    // EFFECTS: returns CharacterManager as a JSON object that comprises of two JSON arrays
+    private JSONObject charManagerToJson() {
+        JSONObject json = new JSONObject();
+
+        JSONArray metChar = new JSONArray(); // add met character names to the array!
+        for (int x = 0; x < characterManager.getMetCharacters().size(); x++) {
+            Character npc = characterManager.getMetCharacters().get(x);
+            metChar.put(npc.getName());
+        }
+
+        JSONArray newChar = new JSONArray(); // add met character names to the array!
+        for (int x = 0; x < characterManager.getNewCharacters().size(); x++) {
+            Character npc = characterManager.getNewCharacters().get(x);
+            newChar.put(npc.getName());
+        }
+
+        json.put("metCharacters", metChar);
+        json.put("newCharacters", newChar);
+
+        return json;
     }
 
     // EFFECTS: returns NoteFolder as a JSON array
     private JSONArray noteFolderToJson() {
-        return null;
+        JSONArray folder = new JSONArray();
+
+        for (int x = 0; x < noteFolder.getFolder().size(); x++) {
+            NoteCollection collection = noteFolder.getFolder().get(x);
+            JSONObject collectionJson = new JSONObject();
+            collectionJson.put("title", collection.getTitle());
+
+            JSONArray notes = new JSONArray();
+
+            for (int y = 0; y < collection.getCollection().size(); y++) {
+                Note note = collection.getCollection().get(y);
+                JSONObject noteJson = new JSONObject();
+                noteJson.put("title", note.getTitle());
+                noteJson.put("content", note.getContent());
+                notes.put(noteJson);
+            }
+            collectionJson.put("notes", notes);
+            folder.put(collectionJson);
+        }
+        return folder;
     }
 
-    // EFFECTS: returns day as a JSON array
-    private JSONArray day() {
-        return null;
+    // EFFECTS: returns day as a JSON object
+    private JSONObject day() {
+        JSONObject json = new JSONObject();
+        json.put("day", day);
+        return json;
     }
 }

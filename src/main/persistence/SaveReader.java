@@ -60,6 +60,7 @@ public class SaveReader {
     // EFFECTS: parses Character from given JSON object and adds to given GameState
     private void addCharacters(GameState gs, JSONObject jsonObject) {
         Character npc;
+        ArrayList<Character> characters = new ArrayList<Character>();
         JSONArray jsonArray = jsonObject.getJSONArray("characters"); 
         for (int x = 0; x < jsonArray.length(); x++) {
             Object obj = jsonArray.get(x);
@@ -77,8 +78,9 @@ public class SaveReader {
 
             npc.setFriendship(friendship);
             npc.setEvent(event);
-            gs.addCharacter(npc);
+            characters.add(npc);
         }
+        gs.addCharacters(characters);
     }
 
     // MODIFIES: gs
