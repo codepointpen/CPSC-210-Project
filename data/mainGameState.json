@@ -4,7 +4,7 @@
             "friendship": 0,
             "eventsFile": "data\\charBartholomew.txt",
             "name": "Bartholomew",
-            "eventCounter": 2,
+            "eventCounter": 0,
             "trait": "intelligence",
             "threshold": 30
         },
@@ -50,35 +50,18 @@
         }
     ],
     "characterManager": {
-        "newCharacters": [
-            "Evie",
-            "Minerva",
-            "Tyler"
-        ],
-        "metCharacters": [
-            "Bartholomew",
-            "Medea",
-            "Owen",
-            "Bartholomew",
-            "Medea",
-            "Owen"
-        ]
+        "newCharacters": [],
+        "metCharacters": []
     },
-    "noteFolder": {"collections": [{
-        "notes": [{
-            "title": "sd",
-            "content": "sd"
-        }],
-        "title": "sd"
-    }]},
-    "day": 7,
+    "noteFolder": {"collections": []},
+    "day": 3,
     "player": {
         "health": 15,
         "winRateMod": 1.05,
         "intelligenceMod": 1.05,
         "charisma": 50,
-        "intelligence": 100,
-        "hygiene": 100,
+        "intelligence": 81.4447313388721,
+        "hygiene": 50,
         "grade": 70,
         "name": "sd",
         "healthMod": 1.1,
