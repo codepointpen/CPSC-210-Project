@@ -84,7 +84,7 @@ public class GameGUI extends JFrame {
     //          or exiting
     private void showMainMenu() {
         clearChoices();
-        textArea.setText("welcome!\n");
+        textArea.setText("welcome!\n"); // setText -> displays text in textArea
 
         addChoiceButton("new game", e -> startNewGame());
         addChoiceButton("load game", e -> loadGame());
