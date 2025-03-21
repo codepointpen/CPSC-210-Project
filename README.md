@@ -20,5 +20,25 @@ This application will have the following user stories:
 - As a user, I want to be able to have the option to save the entire state of the application (the notes, note collections, friendships with npcs) to file
 - As a user, I want to be able to have the option to reload that state from file and resume exactly where I left off in the save
 
+## Instructions for End User
+
+Creating a Sticky Note Collection
+- Either click "new game" if there is no save file, or click "load game" if there is already a previous save
+- Click on the button, "manage notes"
+- Click on the button, "add collection" 
+- Write the collection name in the text box provided
+- Congratulations! You added a new Note Collection
+
+Creating a Sticky Note
+- Either click "new game" if there is no save file, or click "load game" if there is already a previous save
+- Click on the button, "manage notes"
+- Click on the button, "add note" 
+- Write the note title in the text box provided
+- Write the note content in the text box provided 
+- Write the collection index (0, 1, 2...) in the text box provided. If no such index exists, no note will be created 
+- Congratulations! You added a new Note 
+
+Viewing 
+
 ## Credits
 - In SaveReader, SaveWriter, and all related Json classes, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo

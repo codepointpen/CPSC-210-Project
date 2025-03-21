@@ -8,23 +8,42 @@ import model.NoteFolder;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+// GameGUI is the main graphical user interface for the game. It displays the game story, choices, and player stats. 
+// The class sets up the game window and updates it based on player actions. 
+//
+// It shows menus with buttons for the player to choose actions like studying, socializing, or managing notes. 
+// It also lets the player interact through input boxes for adding notes and collections.
+//
+// GameGUI works with GameLoop to handle actions, update stats, and move the game forward. It also allows 
+// the player to save and load their progress.
 public class GameGUI extends JFrame {
     private GameLoop gameLoop;
     private JFrame mainFrame;
     private JTextArea textArea;
     private JPanel choicesPanel;
     private JPanel statsPanel;
-    private NoteFolder noteFolder; 
+    private NoteFolder noteFolder;
+    private JLabel imageLabel;
+    private JPanel centerPanel;
+    JScrollPane scrollPane;
 
     // EFFECTS: constructs a gameGUI using a gameLoop
     public GameGUI(GameLoop gameLoop) {
         this.gameLoop = gameLoop;
-        this.noteFolder = new NoteFolder(); 
+        this.noteFolder = new NoteFolder();
         initializeGUI();
+        // stats panel
+        statsPanel = new JPanel(new GridLayout(1, 5, 10, 10));
+        updateStatsPanel();
+        mainFrame.add(statsPanel, BorderLayout.NORTH);
+
+        showMainMenu();
+        mainFrame.setVisible(true);
     }
 
-    // EFFECTS: initializes the main game GUI, sets up the story area, choices panel,
-    //          and stats panel, and displays the main menu
+    // EFFECTS: initializes the main game GUI, sets up the story area, choices
+    // panel,
+    // and stats panel, and displays the main menu
     private void initializeGUI() {
         mainFrame = new JFrame("ranked or rated");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -36,8 +55,19 @@ public class GameGUI extends JFrame {
         textArea.setEditable(false);
         textArea.setLineWrap(true);
         textArea.setWrapStyleWord(true);
-        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane = new JScrollPane(textArea);
         mainFrame.add(scrollPane, BorderLayout.CENTER);
+
+        // Load an image
+        ImageIcon icon = new ImageIcon("data\\tree.png");
+        imageLabel = new JLabel(icon);
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+
+        // Create a panel to hold both text and image
+        centerPanel = new JPanel(new BorderLayout());
+        centerPanel.add(scrollPane, BorderLayout.CENTER);
+        centerPanel.add(imageLabel, BorderLayout.NORTH); // place image above text
+        mainFrame.add(centerPanel, BorderLayout.CENTER); // add panel
 
         // choices panel
         choicesPanel = new JPanel(new GridLayout(0, 2, 10, 10));
@@ -45,16 +75,10 @@ public class GameGUI extends JFrame {
         choicesScroll.setPreferredSize(new Dimension(800, 150));
         mainFrame.add(choicesScroll, BorderLayout.SOUTH);
 
-        // stats panel
-        statsPanel = new JPanel(new GridLayout(1, 5, 10, 10));
-        updateStatsPanel();
-        mainFrame.add(statsPanel, BorderLayout.NORTH);
-
-        showMainMenu();
-        mainFrame.setVisible(true);
     }
 
-    // EFFECTS: displays the main menu with options for a new game, loading a game, or exiting
+    // EFFECTS: displays the main menu with options for a new game, loading a game,
+    // or exiting
     private void showMainMenu() {
         clearChoices();
         textArea.setText("welcome!\n");
@@ -71,6 +95,9 @@ public class GameGUI extends JFrame {
             String name = JOptionPane.showInputDialog(mainFrame, "Enter your name:");
             if (name != null && !name.isEmpty()) {
                 gameLoop.player = new Player(name);
+                centerPanel.remove(imageLabel); // Remove the image when starting the game
+                centerPanel.revalidate();
+                centerPanel.repaint();
                 startDay();
             }
         } catch (Exception ex) {
@@ -82,9 +109,9 @@ public class GameGUI extends JFrame {
     private void startDay() {
         clearChoices();
         updateStatsPanel();
-        
+
         textArea.append("\nday " + gameLoop.day);
-        
+
         addChoiceButton("go to class", e -> performAction(1));
         addChoiceButton("study", e -> performAction(2));
         addChoiceButton("socialize", e -> performAction(3));
@@ -93,7 +120,8 @@ public class GameGUI extends JFrame {
         addChoiceButton("load game", e -> loadGame());
     }
 
-    // EFFECTS: performs the selected action based on the user's choice, updates stats, and checks energy
+    // EFFECTS: performs the selected action based on the user's choice, updates
+    // stats, and checks energy
     private void performAction(int choice) {
         try {
             gameLoop.action(choice);
@@ -104,19 +132,51 @@ public class GameGUI extends JFrame {
         }
     }
 
-    // EFFECTS: displays the notes menu, allowing the user to view, add, or manage notes
+    // EFFECTS: displays the notes menu, allowing the user to view, add, or manage
+    // notes
     private void showNotesMenu() {
         clearChoices();
         textArea.append("\nwhat would you like to do?\n");
 
-        addChoiceButton("view notes", e -> displayNote(2)); 
+        addChoiceButton("view notes", e -> displayNote(2));
         addChoiceButton("add note", e -> addNote());
         addChoiceButton("add collection", e -> addCollection());
+        addChoiceButton("edit note", e -> editNote());
         addChoiceButton("back", e -> startDay());
     }
 
+    // EFFECTS: allows the user to select a note and edit its content
+    private void editNote() {
+        // Ask user for the collection index
+        String collectionIndexStr = JOptionPane.showInputDialog(mainFrame, "enter collection index:");
+        int collectionIndex;
+        try {
+            collectionIndex = Integer.parseInt(collectionIndexStr);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(mainFrame, "invalid input. please enter a number.");
+            return;
+        }
+
+        // ask user for the note index
+        String noteIndexStr = JOptionPane.showInputDialog(mainFrame, "enter note index:");
+        int noteIndex;
+        try {
+            noteIndex = Integer.parseInt(noteIndexStr);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(mainFrame, "invalid input. please enter a number.");
+            return;
+        }
+
+        // retrieve the note and ask for new content
+        String newContent = JOptionPane.showInputDialog(mainFrame, "enter new note content:");
+        if (newContent != null) {
+            noteFolder.getFolder().get(collectionIndex).getCollection().get(noteIndex).replaceContent(newContent);
+            JOptionPane.showMessageDialog(mainFrame, "note updated successfully!");
+        }
+    }
+
     // EFFECTS: adds a new note to the specified collection within the note folder
-    //          prompts user for title, content, and collection index
+    // prompts user for title, content, and collection index
     private void addNote() {
         String title = JOptionPane.showInputDialog(mainFrame, "enter note title:");
         String content = JOptionPane.showInputDialog(mainFrame, "enter note content:");
@@ -127,7 +187,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new collection to the note folder
-    //          prompts user for collection title
+    // prompts user for collection title
     private void addCollection() {
         String collectionTitle = JOptionPane.showInputDialog(mainFrame, "enter collection title:");
         if (collectionTitle != null) {
@@ -136,9 +196,9 @@ public class GameGUI extends JFrame {
         }
     }
 
-    // EFFECTS: displays notes or collections based on user choice 
+    // EFFECTS: displays notes or collections based on user choice
     private void displayNote(int choice) {
-        //textArea.append("\ndisplaying Notes:\n");
+        // textArea.append("\ndisplaying Notes:\n");
         if (choice == 2) {
             int collectionIndex = Integer.parseInt(JOptionPane.showInputDialog(mainFrame, "enter collection index"));
             for (int i = 0; i < noteFolder.getFolder().get(collectionIndex).getCollection().size(); i++) {
@@ -154,7 +214,8 @@ public class GameGUI extends JFrame {
         }
     }
 
-    // EFFECTS: updates the stats panel to reflect the current state of the player's attributes
+    // EFFECTS: updates the stats panel to reflect the current state of the player's
+    // attributes
     private void updateStatsPanel() {
         statsPanel.removeAll();
         if (gameLoop.player != null) {
@@ -173,7 +234,8 @@ public class GameGUI extends JFrame {
         statsPanel.repaint();
     }
 
-    // EFFECTS: checks if the player's energy is depleted, and triggers sleep if necessary
+    // EFFECTS: checks if the player's energy is depleted, and triggers sleep if
+    // necessary
     private void checkEnergy() {
         if (gameLoop.player.getEnergy() <= 0) {
             textArea.append("\nyou're too tired! you need to sleep.");
@@ -183,7 +245,8 @@ public class GameGUI extends JFrame {
         }
     }
 
-    // EFFECTS: adds a new choice button to the choices panel, allowing user to make a selection
+    // EFFECTS: adds a new choice button to the choices panel, allowing user to make
+    // a selection
     private void addChoiceButton(String text, ActionListener action) {
         JButton button = new JButton(text);
         button.addActionListener(action);
@@ -191,7 +254,8 @@ public class GameGUI extends JFrame {
         choicesPanel.revalidate();
     }
 
-    // EFFECTS: adds a new stat label to the stats panel, displaying a player's attribute
+    // EFFECTS: adds a new stat label to the stats panel, displaying a player's
+    // attribute
     private void addStatLabel(String text) {
         JLabel label = new JLabel(text);
         label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
