@@ -32,19 +32,22 @@ public class GameGUI extends JFrame {
         this.gameLoop = gameLoop;
         this.noteFolder = new NoteFolder();
         initializeGUI();
+
         // stats panel
+        // grid layout because stats are binary, also makes it easy to manage
         statsPanel = new JPanel(new GridLayout(1, 5, 10, 10));
         updateStatsPanel();
         mainFrame.add(statsPanel, BorderLayout.NORTH);
 
         showMainMenu();
-        mainFrame.setVisible(true);
+        mainFrame.setVisible(true); // displays frame
     }
 
     // EFFECTS: initializes the main game GUI, sets up the story area, choices
-    // panel,
-    // and stats panel, and displays the main menu
+    //          panel, and stats panel, and displays the main menu
     private void initializeGUI() {
+        // main frame
+        // border layout as things don't need to be as strictly organized
         mainFrame = new JFrame("ranked or rated");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(1200, 600);
@@ -55,15 +58,15 @@ public class GameGUI extends JFrame {
         textArea.setEditable(false);
         textArea.setLineWrap(true);
         textArea.setWrapStyleWord(true);
-        scrollPane = new JScrollPane(textArea);
+        scrollPane = new JScrollPane(textArea); // can scroll text in case there is too much
         mainFrame.add(scrollPane, BorderLayout.CENTER);
 
-        // Load an image
-        ImageIcon icon = new ImageIcon("data\\tree.png");
-        imageLabel = new JLabel(icon);
+        // load an image
+        ImageIcon icon = new ImageIcon("data\\tree.png"); // new image
+        imageLabel = new JLabel(icon); // add image to new label
         imageLabel.setHorizontalAlignment(JLabel.CENTER);
 
-        // Create a panel to hold both text and image
+        // create a panel to hold both text and image
         centerPanel = new JPanel(new BorderLayout());
         centerPanel.add(scrollPane, BorderLayout.CENTER);
         centerPanel.add(imageLabel, BorderLayout.NORTH); // place image above text
@@ -78,7 +81,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: displays the main menu with options for a new game, loading a game,
-    // or exiting
+    //          or exiting
     private void showMainMenu() {
         clearChoices();
         textArea.setText("welcome!\n");
@@ -95,13 +98,13 @@ public class GameGUI extends JFrame {
             String name = JOptionPane.showInputDialog(mainFrame, "Enter your name:");
             if (name != null && !name.isEmpty()) {
                 gameLoop.player = new Player(name);
-                centerPanel.remove(imageLabel); // Remove the image when starting the game
-                centerPanel.revalidate();
-                centerPanel.repaint();
+                centerPanel.remove(imageLabel); // remove the image when starting the game
+                centerPanel.revalidate(); // updates the display so the panel shows up correctly
+                centerPanel.repaint(); // redraws the panel
                 startDay();
             }
-        } catch (Exception ex) {
-            showError("error starting new game: " + ex.getMessage());
+        } catch (Exception e) {
+            showError("error starting new game: " + e.getMessage());
         }
     }
 
@@ -112,7 +115,10 @@ public class GameGUI extends JFrame {
 
         textArea.append("\nday " + gameLoop.day);
 
-        addChoiceButton("go to class", e -> performAction(1));
+        // e = object passed when button is clicked
+        // -> = lamda 
+        // performAction(x) is the body and what happens when the button is clicked 
+        addChoiceButton("go to class", e -> performAction(1)); 
         addChoiceButton("study", e -> performAction(2));
         addChoiceButton("socialize", e -> performAction(3));
         addChoiceButton("manage notes", e -> showNotesMenu());
@@ -121,7 +127,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: performs the selected action based on the user's choice, updates
-    // stats, and checks energy
+    //          stats, and checks energy
     private void performAction(int choice) {
         try {
             gameLoop.action(choice);
@@ -133,7 +139,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: displays the notes menu, allowing the user to view, add, or manage
-    // notes
+    //          notes
     private void showNotesMenu() {
         clearChoices();
         textArea.append("\nwhat would you like to do?\n");
@@ -147,7 +153,7 @@ public class GameGUI extends JFrame {
 
     // EFFECTS: allows the user to select a note and edit its content
     private void editNote() {
-        // Ask user for the collection index
+        // ask user for the collection index
         String collectionIndexStr = JOptionPane.showInputDialog(mainFrame, "enter collection index:");
         int collectionIndex;
         try {
@@ -176,7 +182,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new note to the specified collection within the note folder
-    // prompts user for title, content, and collection index
+    //          prompts user for title, content, and collection index
     private void addNote() {
         String title = JOptionPane.showInputDialog(mainFrame, "enter note title:");
         String content = JOptionPane.showInputDialog(mainFrame, "enter note content:");
@@ -187,7 +193,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new collection to the note folder
-    // prompts user for collection title
+    //          prompts user for collection title
     private void addCollection() {
         String collectionTitle = JOptionPane.showInputDialog(mainFrame, "enter collection title:");
         if (collectionTitle != null) {
@@ -235,7 +241,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: checks if the player's energy is depleted, and triggers sleep if
-    // necessary
+    //          necessary
     private void checkEnergy() {
         if (gameLoop.player.getEnergy() <= 0) {
             textArea.append("\nyou're too tired! you need to sleep.");
@@ -246,19 +252,19 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new choice button to the choices panel, allowing user to make
-    // a selection
+    //          a selection
     private void addChoiceButton(String text, ActionListener action) {
         JButton button = new JButton(text);
-        button.addActionListener(action);
+        button.addActionListener(action);  // action listener: responds to user action
         choicesPanel.add(button);
-        choicesPanel.revalidate();
+        choicesPanel.revalidate(); 
     }
 
     // EFFECTS: adds a new stat label to the stats panel, displaying a player's
-    // attribute
+    //          attribute
     private void addStatLabel(String text) {
         JLabel label = new JLabel(text);
-        label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        label.setBorder(BorderFactory.createLineBorder(Color.BLACK)); // creates a stat label border
         statsPanel.add(label);
     }
 
