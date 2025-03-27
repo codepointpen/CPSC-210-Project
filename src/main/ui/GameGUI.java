@@ -58,7 +58,7 @@ public class GameGUI extends JFrame implements WindowListener {
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(1200, 600);
         mainFrame.setLayout(new BorderLayout());
-        windowListener();
+        this.addWindowListener(this);
 
         // story display area
         textArea = new JTextArea();
@@ -84,11 +84,6 @@ public class GameGUI extends JFrame implements WindowListener {
         JScrollPane choicesScroll = new JScrollPane(choicesPanel);
         choicesScroll.setPreferredSize(new Dimension(800, 150));
         mainFrame.add(choicesScroll, BorderLayout.SOUTH);
-
-    }
-
-    // EFFECTS: add a window listener to check if the program has been quit or not
-    private void windowListener() {
 
     }
 
