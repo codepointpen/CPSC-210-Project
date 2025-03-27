@@ -516,6 +516,7 @@ public class GameLoop {
         return name;
     }
 
+    // EFFECTS: prints the event log when the user exits the program
     private static void printEventLog() {
         System.out.println("application logged events:");
         for (Event event : EventLog.getInstance()) {
