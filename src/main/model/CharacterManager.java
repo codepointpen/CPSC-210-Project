@@ -69,6 +69,7 @@ public class CharacterManager {
     public void checkNewCharacter(int threshold, Player player, Character npc) {
         if (getPlayerStat(player, npc.getTrait()) >= threshold) {
             metCharacters.add(npc);
+            EventLog.getInstance().logEvent(new Event("new character added to metCharacters"));
         }
     }
 
@@ -90,6 +91,7 @@ public class CharacterManager {
     // EFFECTS: adds to metCharacters
     public void addMetCharacters(Character newChar) {
         metCharacters.add(newChar);
+        EventLog.getInstance().logEvent(new Event("new character added to metCharacters"));
     }
 
 }

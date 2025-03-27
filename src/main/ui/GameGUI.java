@@ -2,11 +2,15 @@ package ui;
 
 import javax.swing.*;
 import model.Player;
+import model.EventLog;
 import model.Note;
 import model.NoteCollection;
 import model.NoteFolder;
 import java.awt.*;
 import java.awt.event.ActionListener;
+
+import model.Event;
+import model.EventLog;
 
 // GameGUI is the main graphical user interface for the game. It displays the game story, choices, and player stats. 
 // The class sets up the game window and updates it based on player actions. 
@@ -44,7 +48,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: initializes the main game GUI, sets up the story area, choices
-    //          panel, and stats panel, and displays the main menu
+    // panel, and stats panel, and displays the main menu
     private void initializeGUI() {
         // main frame
         // border layout as things don't need to be as strictly organized
@@ -81,7 +85,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: displays the main menu with options for a new game, loading a game,
-    //          or exiting
+    // or exiting
     private void showMainMenu() {
         clearChoices();
         textArea.setText("welcome!\n"); // setText -> displays text in textArea
@@ -116,9 +120,9 @@ public class GameGUI extends JFrame {
         textArea.append("\nday " + gameLoop.day);
 
         // e = object passed when button is clicked
-        // -> = lamda 
-        // performAction(x) is the body and what happens when the button is clicked 
-        addChoiceButton("go to class", e -> performAction(1)); 
+        // -> = lamda
+        // performAction(x) is the body and what happens when the button is clicked
+        addChoiceButton("go to class", e -> performAction(1));
         addChoiceButton("study", e -> performAction(2));
         addChoiceButton("socialize", e -> performAction(3));
         addChoiceButton("manage notes", e -> showNotesMenu());
@@ -127,7 +131,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: performs the selected action based on the user's choice, updates
-    //          stats, and checks energy
+    // stats, and checks energy
     private void performAction(int choice) {
         try {
             gameLoop.action(choice);
@@ -139,7 +143,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: displays the notes menu, allowing the user to view, add, or manage
-    //          notes
+    // notes
     private void showNotesMenu() {
         clearChoices();
         textArea.append("\nwhat would you like to do?\n");
@@ -182,7 +186,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new note to the specified collection within the note folder
-    //          prompts user for title, content, and collection index
+    // prompts user for title, content, and collection index
     private void addNote() {
         String title = JOptionPane.showInputDialog(mainFrame, "enter note title:");
         String content = JOptionPane.showInputDialog(mainFrame, "enter note content:");
@@ -193,7 +197,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new collection to the note folder
-    //          prompts user for collection title
+    // prompts user for collection title
     private void addCollection() {
         String collectionTitle = JOptionPane.showInputDialog(mainFrame, "enter collection title:");
         if (collectionTitle != null) {
@@ -241,7 +245,7 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: checks if the player's energy is depleted, and triggers sleep if
-    //          necessary
+    // necessary
     private void checkEnergy() {
         if (gameLoop.player.getEnergy() <= 0) {
             textArea.append("\nyou're too tired! you need to sleep.");
@@ -252,16 +256,16 @@ public class GameGUI extends JFrame {
     }
 
     // EFFECTS: adds a new choice button to the choices panel, allowing user to make
-    //          a selection
+    // a selection
     private void addChoiceButton(String text, ActionListener action) {
         JButton button = new JButton(text);
-        button.addActionListener(action);  // action listener: responds to user action
+        button.addActionListener(action); // action listener: responds to user action
         choicesPanel.add(button);
-        choicesPanel.revalidate(); 
+        choicesPanel.revalidate();
     }
 
     // EFFECTS: adds a new stat label to the stats panel, displaying a player's
-    //          attribute
+    // attribute
     private void addStatLabel(String text) {
         JLabel label = new JLabel(text);
         label.setBorder(BorderFactory.createLineBorder(Color.BLACK)); // creates a stat label border
@@ -291,6 +295,13 @@ public class GameGUI extends JFrame {
         gameLoop.load();
         updateStatsPanel();
         startDay();
+    }
+
+    private static void printEventLog() {
+        System.out.println("application logged events:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
     }
 
 }

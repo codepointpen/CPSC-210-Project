@@ -96,6 +96,7 @@ public class Player {
         } else {
             intelligence = 100;
         }
+        EventLog.getInstance().logEvent(new Event("player studied"));
     }
 
     // MODIFIES: this
@@ -118,6 +119,7 @@ public class Player {
         } else {
             winRate = 1;
         }
+        EventLog.getInstance().logEvent(new Event("player gamed"));
     }
 
     // MODIFIES: this
@@ -130,6 +132,7 @@ public class Player {
         } else {
             charisma = 100;
         }
+        EventLog.getInstance().logEvent(new Event("player socialized"));
     }
 
     // MODIFIES: this
@@ -142,6 +145,7 @@ public class Player {
         } else {
             hygiene = 100;
         }
+        EventLog.getInstance().logEvent(new Event("player showered"));
     }
 
     // MODIFIES: this
@@ -154,12 +158,14 @@ public class Player {
         } else {
             health = 100;
         }
+        EventLog.getInstance().logEvent(new Event("player exercised"));
     }
 
     // MODIFIES: this
     // EFFECTS: resets energy to INITIAL_ENERGY
     public void sleep() {
         energy = INITIAL_ENERGY;
+        EventLog.getInstance().logEvent(new Event("player slept"));
     }
 
     public String getName() {

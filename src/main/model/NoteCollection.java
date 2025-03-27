@@ -38,6 +38,7 @@ public class NoteCollection {
     public void addNote(String title, String content) {
         Note note = new Note(title, content);
         noteCollection.add(note);
+        EventLog.getInstance().logEvent(new Event("note added to note collection!"));
     }
 
     // REQUIRES: given index must be within the index of noteCollection
@@ -46,12 +47,14 @@ public class NoteCollection {
     // EFFECTS: removes a note from noteCollection at given index
     public void removeNote(int index) {
         noteCollection.remove(index);
+        EventLog.getInstance().logEvent(new Event("note removed from note collection!"));
     }
 
     // MODIFIES: this
     // EFFECTS: replaces title with newTitle
     public void replaceTitle(String newTitle) {
         title = newTitle;
+        EventLog.getInstance().logEvent(new Event("note collection title replaced"));
     }
 
     // REQUIRES: index1 and index2 must be within the index of noteFolder
@@ -62,6 +65,7 @@ public class NoteCollection {
 
         noteCollection.set(index1, noteCollection.get(index2));
         noteCollection.set(index2, temp);
+        EventLog.getInstance().logEvent(new Event("note indexes swaped"));
 
     }
 

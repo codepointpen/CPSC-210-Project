@@ -29,6 +29,7 @@ public class NoteFolder {
     public void addCollection(String title) {
         NoteCollection noteCollection = new NoteCollection(title);
         noteFolder.add(noteCollection);
+        EventLog.getInstance().logEvent(new Event("note collection added"));
     }
 
     // REQUIRES: given index must be within the index of noteFolder
@@ -37,6 +38,7 @@ public class NoteFolder {
     // EFFECTS: removes a noteCollection from noteFolder at given index
     public void removeCollection(int index) {
         noteFolder.remove(index);
+        EventLog.getInstance().logEvent(new Event("note collection removed!"));
     }
 
     // REQUIRES: index1 and index2 must be within the index of noteFolder
@@ -47,6 +49,7 @@ public class NoteFolder {
 
         noteFolder.set(index1, noteFolder.get(index2));
         noteFolder.set(index2, temp);
+        EventLog.getInstance().logEvent(new Event("note collection indexes swaped"));
     }
 
 }

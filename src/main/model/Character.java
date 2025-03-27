@@ -74,6 +74,7 @@ public class Character {
     public void nextEvent() {
         if (eventCounter < 5) {
             eventCounter++;
+            EventLog.getInstance().logEvent(new Event("character event increased by 1"));
         } else {
             eventCounter = 100;
         }

@@ -10,6 +10,8 @@ import java.util.Scanner;
 
 import model.Character;
 import model.CharacterManager;
+import model.Event;
+import model.EventLog;
 import model.GameState;
 import model.Note;
 import model.NoteCollection;
@@ -67,7 +69,7 @@ public class GameLoop {
     CharacterManager charManager;
     Random ranEvent;
     GameState gs;
-    Player player; 
+    Player player;
     int day;
     NoteFolder noteFolder;
     ArrayList<Character> allChar;
@@ -77,9 +79,9 @@ public class GameLoop {
         text = new DialogueManager();
         charManager = new CharacterManager();
         ranEvent = new Random();
-        gs = new GameState(); 
+        gs = new GameState();
         allChar = new ArrayList<Character>();
-        noteFolder =  new NoteFolder();
+        noteFolder = new NoteFolder();
         allChar.add(BARTHOLOMEW);
         allChar.add(EVIE);
         allChar.add(MEDEA);
@@ -94,9 +96,9 @@ public class GameLoop {
         text = new DialogueManager();
         charManager = new CharacterManager();
         ranEvent = new Random();
-        gs = new GameState(); 
+        gs = new GameState();
         this.player = player;
-        noteFolder =  new NoteFolder();
+        noteFolder = new NoteFolder();
         allChar = new ArrayList<Character>();
         allChar.add(BARTHOLOMEW);
         allChar.add(EVIE);
@@ -121,9 +123,9 @@ public class GameLoop {
                         day = day + 1;
                         return day;
                     } else if (choice == 12) {
-                        saveOrReload(); 
+                        saveOrReload();
                     } else {
-                        handleSpecialChoice(choice); 
+                        handleSpecialChoice(choice);
                     }
                 } else {
                     action(choice); // processes player action
@@ -138,7 +140,7 @@ public class GameLoop {
     }
 
     // EFFECTS: brings user into a menu where they can save their data or reload
-    //          past saved data
+    // past saved data
     public void saveOrReload() {
         System.out.println("What would you like to do?\r\n1. save the game\r\n2. load a save");
         while (true) {
@@ -190,7 +192,7 @@ public class GameLoop {
             this.gs = load; // game state updated to the load
 
             // change all objects to the loaded objects
-            this.player = gs.getPlayer(); 
+            this.player = gs.getPlayer();
             this.day = gs.getDay();
             this.charManager = gs.getCharacterManager();
             this.noteFolder = gs.getNoteFolder();
@@ -213,6 +215,7 @@ public class GameLoop {
         } else if (choice == 11) {
             displayPlayerFriendship(); // displays player friendship
         } else {
+            printEventLog();
             System.exit(0);
         }
     }
@@ -511,6 +514,13 @@ public class GameLoop {
         System.out.println(secondIntro);
         System.out.println();
         return name;
+    }
+
+    private static void printEventLog() {
+        System.out.println("application logged events:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
     }
 
 }

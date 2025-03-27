@@ -34,18 +34,21 @@ public class Note {
     // EFFECTS: adds newContent to content by adding a bullet point to the note
     public void addContent(String newContent) {
         content = content + " " + newContent;
+        EventLog.getInstance().logEvent(new Event("added content to note!"));
     }
 
     // MODIFIES: this
     // EFFECTS: title is replaced with newTitle
     public void replaceTitle(String newTitle) {
         title = newTitle;
+        EventLog.getInstance().logEvent(new Event("replaced note title!"));
     }
 
     // MODIFIES: this
     // EFFECTS: content is replaced with newContent
     public void replaceContent(String newContent) {
         content = newContent;
+        EventLog.getInstance().logEvent(new Event("content replaced with new content!"));
     }
 
 }
