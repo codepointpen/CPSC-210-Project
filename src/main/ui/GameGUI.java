@@ -92,6 +92,50 @@ public class GameGUI extends JFrame implements WindowListener {
 
     }
 
+    // WINDOW METHODS
+    
+    // EFFECTS: checks when the window closes, and prints the event log in the console
+    @Override
+    public void windowClosing(WindowEvent e) {
+
+    }
+
+    // EFFECTS: checks when the window is closed, and prints to console 
+    @Override
+    public void windowClosed(WindowEvent e) {
+        
+    }
+
+    // EFFECTS: checks when the window is opened, and prints to console 
+    @Override
+    public void windowOpened(WindowEvent e) {
+        
+    }
+
+    // EFFECTS: checks when the window is iconed, and prints to console 
+    @Override
+    public void windowIconified(WindowEvent e) {
+        
+    }
+
+    // EFFECTS: checks when the window is un-iconed, and prints to console 
+    @Override
+    public void windowDeiconified(WindowEvent e) {
+        
+    }
+
+    // EFFECTS: checks when the window is activated, and prints to console 
+    @Override
+    public void windowActivated(WindowEvent e) {
+        
+    }
+
+    // EFFECTS: checks when the window is deactivated, and prints to console 
+    @Override
+    public void windowDeactivated(WindowEvent e) {
+        
+    }
+
     // EFFECTS: prints the event log when the user exits the program
     private static void printEventLog() {
         System.out.println("application logged events:");
