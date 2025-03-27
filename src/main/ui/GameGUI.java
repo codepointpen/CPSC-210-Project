@@ -56,7 +56,8 @@ public class GameGUI extends JFrame {
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(1200, 600);
         mainFrame.setLayout(new BorderLayout());
-
+        windowListener();
+        
         // story display area
         textArea = new JTextArea();
         textArea.setEditable(false);
@@ -81,6 +82,16 @@ public class GameGUI extends JFrame {
         JScrollPane choicesScroll = new JScrollPane(choicesPanel);
         choicesScroll.setPreferredSize(new Dimension(800, 150));
         mainFrame.add(choicesScroll, BorderLayout.SOUTH);
+
+    }
+
+    // EFFECTS: add a window listener to check if the program has been quit or not
+    private void windowListener() {
+
+    }
+
+    // EFFECTS: prints the event log when the user exits the program
+    private static void printEventLog() {
 
     }
 
@@ -297,11 +308,5 @@ public class GameGUI extends JFrame {
         startDay();
     }
 
-    private static void printEventLog() {
-        System.out.println("application logged events:");
-        for (Event event : EventLog.getInstance()) {
-            System.out.println(event);
-        }
-    }
 
 }
