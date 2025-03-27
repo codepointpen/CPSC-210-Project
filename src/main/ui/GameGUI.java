@@ -8,6 +8,8 @@ import model.NoteCollection;
 import model.NoteFolder;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 
 import model.Event;
 import model.EventLog;
@@ -20,7 +22,7 @@ import model.EventLog;
 //
 // GameGUI works with GameLoop to handle actions, update stats, and move the game forward. It also allows 
 // the player to save and load their progress.
-public class GameGUI extends JFrame {
+public class GameGUI extends JFrame implements WindowListener {
     private GameLoop gameLoop;
     private JFrame mainFrame;
     private JTextArea textArea;
@@ -57,7 +59,7 @@ public class GameGUI extends JFrame {
         mainFrame.setSize(1200, 600);
         mainFrame.setLayout(new BorderLayout());
         windowListener();
-        
+
         // story display area
         textArea = new JTextArea();
         textArea.setEditable(false);
@@ -92,7 +94,10 @@ public class GameGUI extends JFrame {
 
     // EFFECTS: prints the event log when the user exits the program
     private static void printEventLog() {
-
+        System.out.println("application logged events:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
     }
 
     // EFFECTS: displays the main menu with options for a new game, loading a game,
