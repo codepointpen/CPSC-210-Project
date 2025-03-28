@@ -73,6 +73,8 @@ public class GameLoop {
     int day;
     NoteFolder noteFolder;
     ArrayList<Character> allChar;
+    SaveReader saveReader;
+    SaveWriter saveWriter;
 
     // EFFECTS: constructs a game loop with no player
     public GameLoop() {
@@ -82,6 +84,8 @@ public class GameLoop {
         gs = new GameState();
         allChar = new ArrayList<Character>();
         noteFolder = new NoteFolder();
+        saveReader = new SaveReader(LOCATION);
+        saveWriter = new SaveWriter(LOCATION);
         allChar.add(BARTHOLOMEW);
         allChar.add(EVIE);
         allChar.add(MEDEA);
@@ -163,7 +167,7 @@ public class GameLoop {
     // MODIFIES: this
     // EFFECTS: saves gameState to the file
     public void save() {
-        SaveWriter saveWriter = new SaveWriter(LOCATION);
+        saveWriter = new SaveWriter(LOCATION);
         try {
             // saves the game state at this point
             gs.addPlayer(player);
@@ -185,7 +189,7 @@ public class GameLoop {
     // MODIFIES: this
     // EFFECTS: loads gameState to file
     public void load() {
-        SaveReader saveReader = new SaveReader(LOCATION);
+        saveReader = new SaveReader(LOCATION);
         GameState load = new GameState();
         try {
             load = saveReader.readGameState();

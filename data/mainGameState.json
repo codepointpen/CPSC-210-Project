@@ -54,7 +54,10 @@
         "metCharacters": []
     },
     "noteFolder": {"collections": [{
-        "notes": [],
+        "notes": [{
+            "title": "sdsds",
+            "content": "sdsdsds"
+        }],
         "title": "sd"
     }]},
     "day": 1,
