@@ -4,7 +4,7 @@
             "friendship": 0,
             "eventsFile": "data\\charBartholomew.txt",
             "name": "Bartholomew",
-            "eventCounter": 0,
+            "eventCounter": 1,
             "trait": "intelligence",
             "threshold": 30
         },
@@ -20,7 +20,7 @@
             "friendship": 0,
             "eventsFile": "data\\charMedea.txt",
             "name": "Medea",
-            "eventCounter": 0,
+            "eventCounter": 1,
             "trait": "hygiene",
             "threshold": 30
         },
@@ -50,30 +50,38 @@
         }
     ],
     "characterManager": {
-        "newCharacters": [],
-        "metCharacters": []
+        "newCharacters": [
+            "Evie",
+            "Minerva",
+            "Tyler"
+        ],
+        "metCharacters": [
+            "Bartholomew",
+            "Medea",
+            "Owen"
+        ]
     },
     "noteFolder": {"collections": [{
         "notes": [{
-            "title": "sdsds",
-            "content": "sdsdsds"
+            "title": "bahah",
+            "content": "wowow"
         }],
-        "title": "sd"
+        "title": "ahha"
     }]},
-    "day": 1,
+    "day": 3,
     "player": {
-        "health": 15,
+        "health": 16.5,
         "winRateMod": 1.05,
         "intelligenceMod": 1.05,
-        "charisma": 50,
-        "intelligence": 50,
-        "hygiene": 50,
-        "grade": 70,
+        "charisma": 52.5,
+        "intelligence": 52.5,
+        "hygiene": 70,
+        "grade": 71,
         "name": "sd",
         "healthMod": 1.1,
-        "rank": 70,
+        "rank": 68,
         "charismaMod": 1.05,
-        "winRate": 0.5,
+        "winRate": 0.525,
         "intimidation": 0,
         "kindness": 0,
         "energy": 100

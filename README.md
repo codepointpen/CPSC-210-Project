@@ -61,9 +61,50 @@ Visual Component
 - Open the application
 - The tree photo splash art is the visual component
 
+## Phase 4: Task 2
+Here is an example of what the event log looks like.
 
+application logged events:
+Fri Mar 28 16:02:57 PDT 2025
+    new character added to metCharacters
+Fri Mar 28 16:02:57 PDT 2025
+    new character added to metCharacters
+Fri Mar 28 16:02:59 PDT 2025
+    new character added to metCharacters
+Fri Mar 28 16:02:59 PDT 2025
+    new character added to metCharacters
+Fri Mar 28 16:02:59 PDT 2025
+    new character added to metCharacters
+Fri Mar 28 16:03:00 PDT 2025
+    character event increased by 1
+Fri Mar 28 16:03:03 PDT 2025
+    player studied
+Fri Mar 28 16:03:05 PDT 2025
+    player socialized
+Fri Mar 28 16:03:12 PDT 2025
+    player gamed
+Fri Mar 28 16:03:16 PDT 2025
+    player exercised
+Fri Mar 28 16:03:18 PDT 2025
+    player showered
+Fri Mar 28 16:03:18 PDT 2025
+    player slept
+Fri Mar 28 16:03:20 PDT 2025
+    character event increased by 1
+Fri Mar 28 16:03:23 PDT 2025
+    player slept
+Fri Mar 28 16:03:33 PDT 2025
+    note collection added
+Fri Mar 28 16:03:43 PDT 2025
+    note added to note collection!
+Fri Mar 28 16:03:58 PDT 2025
+    content replaced with new content!
 
-Make sure to save your game if you want to keep your progress.
+## Phase 4: Task 3
+Looking at the UML class diagram, one thing that stands out is that some classes—especially GameLoop—are doing a little too much. It’s handling a bunch of different tasks, which makes things harder to maintain and update. If I had more time, breaking things up a bit would make the design way cleaner and easier to work with.
+
+One improvement I would consider adding would be adding a GameController class. Instead of GameLoop managing everything, GameController could sit between it and other important parts like CharacterManager, GameState, and NoteFolder. This would let GameLoop focus purely on running the game, while GameController handles all the communication between different pieces. Sure, it adds a little extra complexity, but in the long run, it would make updates and debugging way smoother. Definitely a tradeoff worth considering!
+
 ## Credits
 - In SaveReader, SaveWriter, and all related Json classes, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 - In Event and EventLog, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/AlarmSystem 

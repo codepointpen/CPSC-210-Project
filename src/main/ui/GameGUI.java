@@ -214,9 +214,9 @@ public class GameGUI extends JFrame implements WindowListener {
     private void editNote() {
         // ask user for the collection index
         String collectionIndexStr = JOptionPane.showInputDialog(mainFrame, "enter collection index:");
-        int collectionIndex;
+        int collectIndex;
         try {
-            collectionIndex = Integer.parseInt(collectionIndexStr);
+            collectIndex = Integer.parseInt(collectionIndexStr);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(mainFrame, "invalid input. please enter a number.");
             return;
@@ -235,7 +235,7 @@ public class GameGUI extends JFrame implements WindowListener {
         // retrieve the note and ask for new content
         String newContent = JOptionPane.showInputDialog(mainFrame, "enter new note content:");
         if (newContent != null) {
-            gameLoop.noteFolder.getFolder().get(collectionIndex).getCollection().get(noteIndex).replaceContent(newContent);
+            gameLoop.noteFolder.getFolder().get(collectIndex).getCollection().get(noteIndex).replaceContent(newContent);
             JOptionPane.showMessageDialog(mainFrame, "note updated successfully!");
         }
     }
