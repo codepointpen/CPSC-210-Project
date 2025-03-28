@@ -58,7 +58,7 @@ public class GameGUI extends JFrame implements WindowListener {
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(1200, 600);
         mainFrame.setLayout(new BorderLayout());
-        this.addWindowListener(this);
+        mainFrame.addWindowListener(this);
 
         // story display area
         textArea = new JTextArea();
