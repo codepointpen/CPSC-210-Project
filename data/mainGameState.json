@@ -20,7 +20,7 @@
             "friendship": 0,
             "eventsFile": "data\\charMedea.txt",
             "name": "Medea",
-            "eventCounter": 1,
+            "eventCounter": 0,
             "trait": "hygiene",
             "threshold": 30
         },
@@ -50,28 +50,11 @@
         }
     ],
     "characterManager": {
-        "newCharacters": [
-            "Evie",
-            "Minerva",
-            "Tyler"
-        ],
-        "metCharacters": [
-            "Bartholomew",
-            "Medea",
-            "Owen"
-        ]
+        "newCharacters": [],
+        "metCharacters": []
     },
     "noteFolder": {"collections": [{
-        "notes": [
-            {
-                "title": "wowow",
-                "content": "hooray!"
-            },
-            {
-                "title": "yippeeee",
-                "content": "asdgbah"
-            }
-        ],
+        "notes": [],
         "title": "sd"
     }]},
     "day": 1,
@@ -80,8 +63,8 @@
         "winRateMod": 1.05,
         "intelligenceMod": 1.05,
         "charisma": 50,
-        "intelligence": 52.5,
-        "hygiene": 70,
+        "intelligence": 50,
+        "hygiene": 50,
         "grade": 70,
         "name": "sd",
         "healthMod": 1.1,
@@ -90,6 +73,6 @@
         "winRate": 0.5,
         "intimidation": 0,
         "kindness": 0,
-        "energy": 70
+        "energy": 100
     }
 }

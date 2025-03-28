@@ -109,6 +109,11 @@ public class GameLoop {
         day = 1;
     }
 
+    // EFFECTS: returns this game states note folder
+    public NoteFolder getNoteFolder() {
+        return gs.getNoteFolder();
+    }
+
     // MODIFIES: this
     // EFFECTS: the main code loop for one day
     public int dayLoop()

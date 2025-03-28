@@ -28,7 +28,7 @@ public class GameGUI extends JFrame implements WindowListener {
     private JTextArea textArea;
     private JPanel choicesPanel;
     private JPanel statsPanel;
-    private NoteFolder noteFolder;
+    //private NoteFolder noteFolder;
     private JLabel imageLabel;
     private JPanel centerPanel;
     JScrollPane scrollPane;
@@ -36,7 +36,7 @@ public class GameGUI extends JFrame implements WindowListener {
     // EFFECTS: constructs a gameGUI using a gameLoop
     public GameGUI(GameLoop gameLoop) {
         this.gameLoop = gameLoop;
-        this.noteFolder = new NoteFolder();
+        //this.noteFolder = gameLoop.gs.getNoteFolder();
         initializeGUI();
 
         // stats panel
@@ -235,7 +235,7 @@ public class GameGUI extends JFrame implements WindowListener {
         // retrieve the note and ask for new content
         String newContent = JOptionPane.showInputDialog(mainFrame, "enter new note content:");
         if (newContent != null) {
-            noteFolder.getFolder().get(collectionIndex).getCollection().get(noteIndex).replaceContent(newContent);
+            gameLoop.noteFolder.getFolder().get(collectionIndex).getCollection().get(noteIndex).replaceContent(newContent);
             JOptionPane.showMessageDialog(mainFrame, "note updated successfully!");
         }
     }
@@ -247,7 +247,7 @@ public class GameGUI extends JFrame implements WindowListener {
         String content = JOptionPane.showInputDialog(mainFrame, "enter note content:");
         if (title != null && content != null) {
             int collectionIndex = Integer.parseInt(JOptionPane.showInputDialog(mainFrame, "enter collection index:"));
-            noteFolder.getFolder().get(collectionIndex).addNote(title, content);
+            gameLoop.noteFolder.getFolder().get(collectionIndex).addNote(title, content);
         }
     }
 
@@ -256,7 +256,7 @@ public class GameGUI extends JFrame implements WindowListener {
     private void addCollection() {
         String collectionTitle = JOptionPane.showInputDialog(mainFrame, "enter collection title:");
         if (collectionTitle != null) {
-            noteFolder.addCollection(collectionTitle);
+            gameLoop.noteFolder.addCollection(collectionTitle);
             JOptionPane.showMessageDialog(mainFrame, "new collection added!");
         }
     }
@@ -266,14 +266,14 @@ public class GameGUI extends JFrame implements WindowListener {
         // textArea.append("\ndisplaying Notes:\n");
         if (choice == 2) {
             int collectionIndex = Integer.parseInt(JOptionPane.showInputDialog(mainFrame, "enter collection index"));
-            for (int i = 0; i < noteFolder.getFolder().get(collectionIndex).getCollection().size(); i++) {
-                Note note = noteFolder.getFolder().get(collectionIndex).getCollection().get(i);
+            for (int i = 0; i < gameLoop.noteFolder.getFolder().get(collectionIndex).getCollection().size(); i++) {
+                Note note = gameLoop.noteFolder.getFolder().get(collectionIndex).getCollection().get(i);
                 textArea.append("note " + i + " title" + ": " + note.getTitle());
                 textArea.append("\nnote " + i + " content" + ": " + note.getContent() + "\n\n");
             }
         } else if (choice == 1) {
-            for (int i = 0; i < noteFolder.getFolder().size(); i++) {
-                NoteCollection collection = noteFolder.getFolder().get(i);
+            for (int i = 0; i < gameLoop.noteFolder.getFolder().size(); i++) {
+                NoteCollection collection = gameLoop.noteFolder.getFolder().get(i);
                 textArea.append("collection " + i + ": " + collection.getTitle() + "\n");
             }
         }
