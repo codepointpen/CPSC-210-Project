@@ -38,7 +38,32 @@ Creating a Sticky Note
 - Write the collection index (0, 1, 2...) in the text box provided. If no such index exists, no note will be created 
 - Congratulations! You added a new Note 
 
-Viewing 
+Viewing Notes
+- Click on the button, "manage notes"
+- Click on the button, "view notes"
+- Write the collection index you want to view
+- Click on the button, "view notes" to see all notes in the selected collection
+- Congratulations! You can now read the notes stored in that collection
 
+Editing a Note
+- Click on the button, "manage notes"
+- Click on the button, "edit note"
+- Write the collection index and the note index for note you want to edit.
+- Write new content for the note
+- Congratulations! Your note has been updated.
+
+Saving and Loading Notes
+- Click on "save game" to save your current notes, player, and collections.
+- Click on "load game" to load your previously saved notes, player, and collections.
+- This ensures your notes are saved between sessions.
+
+Visual Component
+- Open the application
+- The tree photo splash art is the visual component
+
+
+
+Make sure to save your game if you want to keep your progress.
 ## Credits
 - In SaveReader, SaveWriter, and all related Json classes, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+- In Event and EventLog, I referenced the following github: https://github.students.cs.ubc.ca/CPSC210/AlarmSystem 
